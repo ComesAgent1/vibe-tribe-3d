@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vibe Tribe World</title>
+<style>
+  :root { --ink:#10151D; --paper:#F4F1E9; --gold:#F2C06B; --teal:#72C6BD; --panel:rgba(16,21,29,.92); --line:rgba(244,241,233,.16); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#cfe8ef; color:var(--paper);
+    font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; touch-action:none; user-select:none; -webkit-user-select:none; }
+  canvas { display:block; }
+  .tag, .brand b, #start h1, #profile h2, .drawer h3, #avatarPanel h3, #prompt { font-family:'Patrick Hand', system-ui, sans-serif; letter-spacing:.3px; }
+  .tag { font-size:14px !important; }
+  .brand b { font-size:19px !important; }
+  .hud { position:fixed; top:14px; left:14px; right:14px; display:flex; align-items:flex-start; gap:10px; pointer-events:none; z-index:4; }
+  .brand { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+  .brand b { font-size:15px; }
+  .brand span { display:block; color:#b8c0c9; font-size:12px; }
+  .hud .btns { margin-left:auto; display:flex; gap:6px; pointer-events:auto; flex-wrap:wrap; justify-content:flex-end; }
+  button { font:inherit; color:var(--paper); background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:7px 11px; cursor:pointer; }
+  button:hover { border-color:rgba(244,241,233,.4); }
+  button:disabled { opacity:.5; cursor:default; }
+  button[aria-pressed="true"] { border-color:var(--gold); color:var(--gold); }
+  kbd { font:11px ui-monospace, monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; color:#d8dde3; }
+  #prompt { position:fixed; left:50%; bottom:96px; transform:translateX(-50%); background:var(--panel); border:1px solid var(--gold);
+    border-radius:8px; padding:8px 14px; display:none; pointer-events:auto; cursor:pointer; white-space:nowrap; z-index:3; }
+  #toast { position:fixed; left:50%; top:70px; transform:translateX(-50%); background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:9px 14px; display:none; max-width:min(92vw,560px); text-align:center; z-index:9; }
+  #help { position:fixed; left:14px; bottom:14px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px; color:#c9d0d7; font-size:12.5px; }
+  .tag { background:rgba(16,21,29,.82); color:#fff; border-radius:5px; padding:3px 8px; font-size:12px; white-space:nowrap; pointer-events:none; }
+  .tag small { color:var(--gold); }
+  .tag.room { font-size:13px; font-weight:600; border:1px solid var(--line); }
+  #profile { position:fixed; left:16px; right:16px; bottom:16px; max-height:calc(100% - 90px); overflow:auto; background:#12171f; color:var(--paper);
+    border:1px solid rgba(244,241,233,.22); border-radius:12px; display:none; touch-action:pan-y; user-select:text; z-index:6; }
+  #profile .top { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); color:#b8c0c9; font-size:13px; }
+  #profile .top .sp { margin-left:auto; }
+  #profile .top a { color:var(--gold); cursor:pointer; }
+  #profile .hero { padding:18px 22px 6px; border-left:6px solid var(--c, var(--gold)); }
+  #profile h2 { margin:0; font-size:28px; }
+  #profile .who { color:#b8c0c9; margin-top:2px; }
+  #profile .tagline { font-size:17px; margin:12px 0 4px; max-width:720px; }
+  #profile .about { color:#c9d0d7; max-width:720px; }
+  #profile .facts { display:flex; gap:28px; flex-wrap:wrap; padding:14px 22px; }
+  #profile .facts div span { display:block; color:#9aa4ae; font-size:12px; }
+  #profile .facts div b { font-size:16px; }
+  #profile .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding:6px 22px 20px; }
+  #profile .cta { background:var(--gold); color:#1a1408; font-weight:650; padding:9px 16px; text-decoration:none; border-radius:7px; }
+  #profile .net { color:#b8c0c9; }
+  #ticker { position:fixed; left:14px; bottom:58px; width:min(360px, calc(100vw - 28px)); display:grid; gap:4px; pointer-events:auto; z-index:2; }
+  #ticker div { background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:5px 9px; font-size:12.5px; color:#d9dee4; cursor:pointer; }
+  #ticker div b { color:var(--gold); font-weight:600; }
+  #search { position:fixed; left:50%; top:70px; transform:translateX(-50%); width:min(520px, calc(100vw - 28px)); background:#12171f; border:1px solid rgba(244,241,233,.22);
+    border-radius:12px; padding:10px; display:none; z-index:8; user-select:text; touch-action:pan-y; }
+  #search input { width:100%; font:inherit; font-size:15px; color:var(--paper); background:#1a212b; border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+  #results { max-height:50vh; overflow:auto; margin-top:8px; display:grid; gap:4px; }
+  #results button { text-align:left; display:block; width:100%; }
+  #results small { color:#9aa4ae; }
+  #profile .more { padding:0 22px 18px; display:grid; gap:14px; }
+  #profile .more h4 { margin:0 0 6px; font:600 13px system-ui; color:#9aa4ae; text-transform:uppercase; letter-spacing:.6px; }
+  #profile .more ul { margin:0; padding:0; list-style:none; display:grid; gap:6px; }
+  #profile .more li { background:#171e28; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13.5px; }
+  #profile .more li small { color:#9aa4ae; display:block; }
+  #profile .more a { color:var(--gold); }
+  #profile .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  #profile .row input { flex:1; min-width:180px; font:inherit; color:var(--paper); background:#1a212b; border:1px solid var(--line); border-radius:7px; padding:7px 9px; }
+  #profile textarea.embed { width:100%; font:12px ui-monospace, monospace; color:#d9dee4; background:#1a212b; border:1px solid var(--line); border-radius:7px; padding:7px; height:54px; }
+  #avatarPanel { position:fixed; right:14px; top:64px; width:min(330px, calc(100vw - 28px)); background:var(--panel); border:1px solid var(--line);
+    border-radius:10px; padding:12px 14px; display:none; z-index:5; }
+  #avatarPanel h3 { margin:0 0 8px; font-size:15px; }
+  #apBodies { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; }
+  #apBodies button { padding:5px 8px; font-size:12px; }
+  #avatarPanel label { display:block; font-size:12.5px; color:#c9d0d7; margin:8px 0; }
+  #avatarPanel input[type=range] { width:100%; accent-color:var(--gold); }
+  /* title screen: the world orbits behind it once loaded */
+  #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:10; color:#F4F1E9; text-align:center;
+    background:radial-gradient(ellipse at center, rgba(16,21,29,.25) 0%, rgba(16,21,29,.75) 70%), #10151D; transition:background 1.2s, opacity .7s; }
+  #start.ready { background:radial-gradient(ellipse at center, rgba(16,21,29,.05) 0%, rgba(16,21,29,.6) 75%); }
+  #start.gone { opacity:0; pointer-events:none; }
+  #start .wrap { max-width:680px; padding:20px; }
+  #start .emblem { width:120px; height:120px; margin:0 auto 6px; display:block; }
+  #start .emblem path { fill:none; stroke:#F2C06B; stroke-width:3; stroke-dasharray:400; stroke-dashoffset:400; animation:draw 1.6s .2s cubic-bezier(.6,0,.2,1) forwards; }
+  #start .emblem path.fill { fill:#F4F1E9; fill-opacity:0; animation:draw 1.6s .2s forwards, fillin .6s 1.6s forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } } @keyframes fillin { to { fill-opacity:1; } }
+  #start h1 { margin:0; font-family:'Patrick Hand', system-ui; font-size:clamp(64px, 13vw, 150px); line-height:.95; letter-spacing:6px; color:#fff;
+    text-shadow:0 6px 0 #10151D, 0 0 40px rgba(242,192,107,.55); }
+  #start h1 span { display:inline-block; opacity:0; transform:translateY(40px) scale(.7); animation:pop .7s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes pop { to { opacity:1; transform:none; } }
+  #start .tag2 { font-family:'Patrick Hand', system-ui; font-size:clamp(18px, 2.4vw, 26px); color:#cfe8f2; margin:8px 0 26px; opacity:0; animation:fade 1s 1.6s forwards; }
+  @keyframes fade { to { opacity:1; } }
+  #start .bar { width:min(360px, 80vw); height:6px; margin:0 auto 8px; background:rgba(255,255,255,.15); border-radius:3px; overflow:hidden; }
+  #start .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#72C6BD,#F2C06B); transition:width .2s; }
+  #start .go { margin-top:10px; background:none; border:2px solid #F2C06B; color:#F2C06B; font:700 20px ui-monospace, monospace; letter-spacing:4px; padding:12px 26px; border-radius:10px; }
+  #start .go:not(:disabled) { animation:pulse 1.4s ease-in-out infinite; background:rgba(242,192,107,.08); }
+  #start .go:disabled { border-color:rgba(255,255,255,.25); color:#9aa4ae; animation:none; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 8px rgba(242,192,107,.15), 0 0 30px rgba(242,192,107,.5); transform:scale(1.03); } }
+  #start p { color:#b8c0c9; font-size:13px; margin:22px auto 0; max-width:560px; line-height:1.7; }
+  #start .foot { position:absolute; bottom:14px; left:0; right:0; font:12px ui-monospace, monospace; color:#7f8a96; letter-spacing:1px; }
+  #touch { display:none; }
+  .touch #touch { display:block; }
+  .touch #help { display:none; }
+  #stick { position:fixed; left:22px; bottom:22px; width:124px; height:124px; border-radius:50%; background:rgba(16,21,29,.35); border:1px solid rgba(255,255,255,.35); }
+  #stick i { position:absolute; left:50%; top:50%; width:52px; height:52px; margin:-26px; border-radius:50%; background:rgba(244,241,233,.85); }
+  #tbtns { position:fixed; right:18px; bottom:24px; display:grid; gap:10px; }
+  #tbtns button { width:64px; height:64px; border-radius:50%; padding:0; font-size:12px; }
+  @media (max-width:640px){ .brand span{display:none} .hud .btns button{padding:6px 8px; font-size:12px} #profile h2{font-size:22px} #prompt{bottom:170px} }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/glass.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- liquid glass: a soft, low-frequency displacement of whatever is behind the panel -->
+    <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.013" numOctaves="2" seed="7" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="1.6" result="nb"/>
+      <feDisplacementMap in="SourceGraphic" in2="nb" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.2h2"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 12.5v5M9.5 15h5"/></symbol>
+    <symbol id="i-avatar" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.8 4.3-5.8 7.5-5.8s6.1 2 7.5 5.8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+    <symbol id="i-tour" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1Z"/></symbol>
+    <symbol id="i-random" viewBox="0 0 24 24"><path d="M3 7h3.2c2 0 3 1.2 4.3 3.4l1.9 3.2C13.7 15.8 14.8 17 16.8 17H21"/><path d="M3 17h3.2c1 0 1.7-.3 2.4-.9M14.5 7.9c.7-.6 1.4-.9 2.3-.9H21"/><path d="m18.2 4.2 2.8 2.8-2.8 2.8M18.2 14.2l2.8 2.8-2.8 2.8"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.2l1.9-2.8h5.8L16.8 8H20v11H4Z"/><circle cx="12" cy="13.3" r="3.4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8L13 19V5L7.8 9.2Z"/><path d="M16.4 8.8a4.6 4.6 0 0 1 0 6.4M18.9 6.2a8.2 8.2 0 0 1 0 11.6"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8L13 19V5L7.8 9.2Z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/></symbol>
+    <symbol id="i-arch" viewBox="0 0 24 24"><path d="M5 20v-8.5a7 7 0 0 1 14 0V20"/><path d="M9 20v-8a3 3 0 0 1 6 0v8M3 20h18"/></symbol>
+    <symbol id="i-admin" viewBox="0 0 24 24"><path d="M12 3 5 6v5.8c0 4.4 2.9 7.6 7 9.2 4.1-1.6 7-4.8 7-9.2V6Z"/><path d="m9 12 2.1 2.1L15.2 10"/></symbol>
+  </defs>
+</svg>
+<div class="hud">
+  <div class="brand">
+    <svg class="emb" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#F2C06B" stroke-width="5" stroke-linejoin="round" fill="#F4F1E9">
+      <path d="M60 18 96 38 60 58 24 38Z"/><path d="M24 46 60 66v36L24 82Z" fill="#cfe8ef"/><path d="M96 46 60 66v36l36-20Z" fill="#72C6BD"/></g></svg>
+    <div><b>Vibe Tribe</b><span id="stats">Loading…</span></div>
+  </div>
+  <div class="toolbar" role="toolbar" aria-label="Tools">
+    <button id="bSearch" data-tip="Search   /" aria-label="Search"><svg class="ico"><use href="#i-search"/></svg></button>
+    <button id="bTour" class="wide" aria-pressed="false" data-tip="Guided tour   T" aria-label="Guided tour"><svg class="ico"><use href="#i-tour"/></svg></button>
+    <button id="bRandom" class="wide" data-tip="Random island" aria-label="Jump to a random island"><svg class="ico"><use href="#i-random"/></svg></button>
+    <button id="bSnap" class="wide" data-tip="Snapshot" aria-label="Save a picture of the map"><svg class="ico"><use href="#i-camera"/></svg></button>
+    <button id="bCenter" style="display:none" data-tip="Tribe Center   G" aria-label="Back to Tribe Center"><svg class="ico"><use href="#i-arch"/></svg></button>
+    <button id="bSound" aria-pressed="true" data-tip="Sound" aria-label="Sound"><svg class="ico on"><use href="#i-sound"/></svg><svg class="ico off"><use href="#i-mute"/></svg></button>
+    <span class="sep"></span>
+    <button id="bAdmin" data-tip="Approve drafts" aria-label="Admin"><svg class="ico"><use href="#i-admin"/></svg><span>Admin</span><span class="badge" id="bAdminN"></span></button>
+  </div>
+</div>
+<nav class="wdock" aria-label="Main">
+  <button id="bMap" aria-pressed="false"><svg class="ico"><use href="#i-map"/></svg><span>Map</span><kbd>M</kbd></button>
+  <button id="bPhone"><svg class="ico"><use href="#i-phone"/></svg><span>Phone</span><kbd>P</kbd></button>
+  <button id="bBuild" class="primary" aria-pressed="false" title="Build your room with an agent: MCP, API key, or PDF brief + transparent PNG"><svg class="ico"><use href="#i-build"/></svg><span id="bBuildL">Build my room</span><kbd>B</kbd></button>
+  <button id="bAvatar"><svg class="ico"><use href="#i-avatar"/></svg><span>Avatar</span><kbd>C</kbd></button>
+</nav>
+<div id="toast"></div>
+<div id="fade" style="position:fixed;inset:0;background:#10151D;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9"></div>
+<div id="prompt"></div>
+<div id="ticker"></div>
+<div id="search"><input id="q" placeholder="Search by name, skill, industry or country" autocomplete="off"><div id="results"></div></div>
+<div id="help"><kbd>WASD</kbd> move &nbsp;<kbd>Shift</kbd> run &nbsp;<kbd>Space</kbd> jump &nbsp;<kbd>E</kbd> interact &nbsp;<kbd>H</kbd> my room &nbsp;drag to look, scroll to zoom</div>
+<div id="touch"><div id="stick"><i></i></div><div id="tbtns"><button id="tTalk">Talk</button><button id="tJump">Jump</button></div></div>
+<div id="avatarPanel"><h3>Your look</h3><div id="apBodies"></div>
+  <label>Outfit colour <input type="range" id="apHue" min="0" max="345" step="15"></label>
+  <label>Vibrance <input type="range" id="apSat" min="40" max="180" step="5"></label>
+  <button id="apDone">Done</button></div>
+
+<div id="profile" role="dialog" aria-label="Public profile">
+  <div class="top"><span id="crumb">World map</span><span class="sp"></span><a id="copyLink">Copy profile link</a><button id="closeProfile" aria-label="Close">×</button></div>
+  <div class="hero" id="pHero"><h2 id="pName"></h2><div class="who" id="pWho"></div><div class="tagline" id="pTag"></div><div class="about" id="pAbout"></div></div>
+  <div class="facts" id="pFacts"></div>
+  <div class="actions">
+    <a class="cta" id="pCta" target="_blank" rel="noopener"></a>
+    <button id="pContact">Contact</button>
+    <button id="up">↑ Upvote</button><button id="down">↓ Downvote</button>
+    <span class="net" id="pNet"></span>
+    <button id="pFollow" aria-pressed="false">+ Follow</button>
+    <button id="pBookmark">☆ Bookmark</button>
+    <button id="pShare">Share</button>
+  </div>
+  <div id="pShareBox" class="more" style="display:none"></div>
+  <div id="pMore"></div>
+</div>
+
+<div id="start"><div class="wrap">
+  <svg class="emblem" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M60 18 L96 38 L60 58 L24 38 Z"/><path class="fill" d="M60 18 L96 38 L60 58 L24 38 Z"/>
+    <path d="M24 46 L60 66 L60 102 L24 82 Z"/><path class="fill" d="M24 46 L60 66 L60 102 L24 82 Z"/>
+    <path d="M96 46 L60 66 L60 102 L96 82 Z"/><path class="fill" d="M96 46 L60 66 L60 102 L96 82 Z"/>
+  </svg>
+  <h1 aria-label="Vibe Tribe"><span style="animation-delay:0.50s">V</span><span style="animation-delay:0.57s">I</span><span style="animation-delay:0.64s">B</span><span style="animation-delay:0.71s">E</span><span style="animation-delay:0.78s">&nbsp;</span><span style="animation-delay:0.85s">T</span><span style="animation-delay:0.92s">R</span><span style="animation-delay:0.99s">I</span><span style="animation-delay:1.06s">B</span><span style="animation-delay:1.13s">E</span></h1>
+  <div class="tag2">Every business opens a room. Every room is an island.</div>
+  <div class="bar"><i id="load"></i></div>
+  <button class="go" id="go" disabled>Loading…</button>
+  <p><kbd>WASD</kbd> move · <kbd>E</kbd> talk, vote, sail · <kbd>P</kbd> phone · <kbd>M</kbd> map · <kbd>R</kbd> build your island with an agent · <kbd>Z</kbd> wave</p>
+</div><div class="foot">A DOLLARVIBECLUB BUILDATHON WORLD · CC0 + ORIGINAL ASSETS</div></div>
+
+<script>
+  // shows a startup error on the loading card (instead of a page that never finishes loading)
+  function vtFail(msg){ const b = document.getElementById('go'); if (b && b.disabled) { b.textContent = 'Could not start'; const p = document.querySelector('#start p'); if (p) p.innerHTML = '<b style="color:#ff8a7a">Error:</b> ' + String(msg).replace(/[<&]/g, '') + '<br><small>Reload with Ctrl+F5. If it repeats, close other Vibe Tribe tabs.</small>'; } }
+  addEventListener('error', e => vtFail(e.message || e.error));
+  addEventListener('unhandledrejection', e => vtFail(e.reason?.message || e.reason));
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { createInstancer } from './js/instancer.js';
+import { PITCH, PLAZA_CELLS, PLAZA_CENTER, key, nextCell, openCells, parentDir, isPlaza, cellCenter } from './js/grid.js';
+import { buildRoom, tilesFor } from './js/rooms.js';
+import { createIslands, LAND, BEACH as BEACH_Y, PLAZA_R, SHORE, ISLAND_R } from './js/islands.js';
+import { buildPlaza } from './js/plaza.js';
+import { buildServerHQ } from './js/serverhq.js';
+import { createGame } from './js/game.js';
+import { buildArcade } from './js/arcade.js';
+import { createArcadeOverlay } from './js/minigames.js';
+import { createPhone } from './js/phone.js';
+import { createIntro } from './js/intro.js';
+import { createCola } from './js/cola.js';
+import { createBackpack, ITEMS, PRIZES } from './js/backpack.js';
+import { createLaptop } from './js/laptop.js';
+import { buildGym, buildClub } from './js/places.js';
+import { createActivities } from './js/activities.js';
+import { createFireworks } from './js/fireworks.js';
+import { buildAirport, AIRPORT_SIZE } from './js/airport.js';
+import { createProjects } from './js/projects.js';
+import { createFlow } from './js/flow.js';
+import { createVehicles } from './js/vehicles.js';
+import { paintCharacter } from './js/avatar.js';
+
+const V3 = THREE.Vector3;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
+function rnd(seed){ return () => (seed = (seed*16807) % 2147483647) / 2147483647; }
+const rand = rnd(4721);
+const hueOf = id => { const h = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7); return h - h % 30; };
+
+// ------------------------------------------------------------------ the ten demo rooms (brief p.5, square layout p.10)
+const DEMO = [
+  { id:'colateral', building:'gallery', name:'CoLateral', cell:[-1,0], color:'#4f8fe6', style:'house_kk_a', owner:'Nic', avatar:'avatar_male_c',
+    tagline:'A shared canvas for AI-built tools.', about:'A project can end up scattered across notes, files and chats. Nic brings them onto one canvas and builds it live on YouTube, where viewers suggest what he should tackle next.',
+    who:'Nic Vandewetering · Ontario, Canada', facts:[['Sold','10 licenses as of 3 Dec 2026'],['Price','CA$139 one-time license']], cta:['Explore the tools','https://colateralai.com'],
+    props:[['whiteboard',-3.6,2.6,0],['desk_corner',1.6,2.6,0],['chair_desk',1.8,4.0,180],['potted_plant',-6,1.6,0]] },
+  { id:'hey-quad', building:'tower', name:'Hey Quad', cell:[-1,1], color:'#8a6cf0', style:'house_kk_b', owner:'Hey Quad', avatar:'avatar_female_b',
+    tagline:'Business phones with an AI receptionist.', about:'Every call gets answered, routed and summarised, even after hours.', who:'heyquad.com', facts:[], cta:['Try Hey Quad','https://heyquad.com'],
+    props:[['desk',-2,3,0],['desk_phone',-2.4,3,0,0.78,1.6],['speaker_small',-1.3,3,0,0.78],['chair_desk',-2,1.9,0],['plant_small',-4.3,2.2,0]] },
+  { id:'breezedeploy', building:'dome', name:'breezedeploy', cell:[0,-1], color:'#3fb6e8', style:'house_kk_e', owner:'breezedeploy', avatar:'avatar_robot',
+    tagline:'Deploy a web app from a chat command.', about:'Type one message, get a live URL. Watch the rocket: it ships every few seconds.', who:'breezedeploy.dev', facts:[], cta:['Deploy something','https://breezedeploy.dev'],
+    props:[['landing_pad',-3,3.6,0,0,3],['rocket',-3,3.6,0,0.75,1.6],['satellite_dish',1.2,2.2,-30]] },
+  { id:'vital', building:'garden', name:'VITAL', cell:[1,-1], color:'#e85d5d', style:'house_kk_g', owner:'VITAL', avatar:'avatar_female_d',
+    tagline:'Track workouts, food and water together.', about:'One log for training, meals and hydration.', who:'vital-web-sigma.vercel.app', facts:[], cta:['Open VITAL','https://vital-web-sigma.vercel.app'],
+    props:[['mat',-2.4,3.6,0,0,1.4],['dumbbell',-3,3.4,30,0.02,1.5],['dumbbell',-1.8,3.9,-20,0.02,1.5],['water_bottle',0.2,4.2,0,0,1.6],['fridge_small',1.4,1.9,0]] },
+  { id:'novafront', building:'glassbox', name:'NovaFront', cell:[2,0], color:'#f29b38', style:'house_kk_f', owner:'NovaFront', avatar:'avatar_female_e',
+    tagline:'Portfolio sites and bookings for freelancers.', about:'A site that shows the work and takes the booking.', who:'novafront.cc', facts:[], cta:['See portfolios','https://novafront.cc'],
+    props:[['easel',-3,3,20],['picture_large',-0.6,2.2,0],['chair_modern',1.4,3.6,200],['tree_small',-6,5.8,0]] },
+  { id:'dollarvibeclub', building:'market', name:'DollarVibeClub', cell:[2,1], color:'#35b46b', style:'house_kk_d', owner:'DollarVibeClub', avatar:'avatar_male_a',
+    tagline:'A virtual square for the Vibe Club community.', about:'Where builders hang out, ship together and run buildathons like this one.', who:'dollarvibeclub.com', facts:[], cta:['Join the club','https://dollarvibeclub.com'],
+    props:[['market_stall',-2.8,3,0,0,1.3],['bench',-2.4,5.6,180],['arcade_machine',1.4,2,0]] },
+  { id:'tommyyipxyz', building:'loft', name:'TOMMYYIPXYZ', cell:[0,2], color:'#e8473f', style:'house_kk_c', owner:'Tommy', avatar:'avatar_male_d',
+    tagline:'YouTube channel for people building with AI.', about:'Watch a build from first prompt to working app, including the fixes that short tutorials skip.',
+    who:'Tommy · Belgium', facts:[['Country','Belgium'],['Channel reach on 3 Dec 2026','305K YouTube subscribers']], cta:['Watch the channel','https://youtube.com/@TOMMYYIPXYZ'],
+    props:[['tv_modern',-3,2.2,0,0,1.4],['tripod',-1,4.2,0],['video_camera',-1,4.2,180,1.2],['lamp_floor',-5,3.6,0],['speaker',0.9,2.2,0]], onAir:true },
+  { id:'b2g-pomodoro', building:'cabin', name:'B2G Pomodoro', cell:[1,2], color:'#e9784a', style:'house_kk_h', owner:'B2G', avatar:'avatar_female_f',
+    tagline:'A focus timer set in painted scenery.', about:'Twenty-five minutes of focus, somewhere nicer than your desk.', who:'b2gpomodoro.me', facts:[], cta:['Start a session','https://b2gpomodoro.me'],
+    props:[['tree',-4.8,2.6,0,0,1.3],['tree_autumn',-5.4,5.4,40,0,1.3],['tomato',-1.2,4,0,0,2.4],['stopwatch',1.4,4,-25,0,1.6]] },
+  { id:'yiplabs', building:'workshop', name:'YipLabs.be', cell:[0,3], color:'#2f9c95', style:'house_kk_a', owner:'Hunter', avatar:'avatar_male_f',
+    tagline:'Hunter builds custom WordPress websites.', about:'Custom WordPress sites, built and looked after by one developer.', who:'Hunter · yiplabs.be', facts:[], cta:['Visit YipLabs','https://yiplabs.be'],
+    props:[['desk',-2,3,0],['laptop',-2.4,3,180,0.78,1.4],['computer_screen',-1.5,2.8,180,0.78],['chair_desk',-2,4,180],['coffee_machine',1.2,2.4,0,0,1.5]] },
+  { id:'vestige', building:'classic', name:'Vestige', cell:[0,-2], color:'#c9a23f', style:'none', owner:'Vestige', avatar:'avatar_worker',
+    tagline:'Read or hear stories of history and myth.', about:'Old stories, told well, in text or audio.', who:'learnvestige.app', facts:[], cta:['Start reading','https://learnvestige.app'],
+    props:[['arch_stone',0,-2.5,0,0,1.3],['column',-4.5,-3.5,0,0,1.4],['column',4.5,-3.5,0,0,1.4],['column',-4.5,1.5,0,0,1.4],['column',1.8,1.5,0,0,1.4],
+           ['bookcase',-2.2,-0.5,0],['book_set',0.4,2.5,30,0,1.6],['rock',-1.4,4.6,0,0,1.6]] },
+];
+const SEED_VOTES = { colateral:14, 'hey-quad':6, breezedeploy:22, vital:11, novafront:8, dollarvibeclub:31, tommyyipxyz:9, 'b2g-pomodoro':12, yiplabs:5, vestige:17 };
+const AVATARS = ['visitor_a','visitor_b','visitor_c','visitor_d','avatar_female_b','avatar_female_d','avatar_female_e','avatar_female_f',
+  'avatar_male_a','avatar_male_c','avatar_male_d','avatar_male_f','avatar_male_g','avatar_worker','avatar_robot','avatar_alien'];
+const NAMES = { visitor_a:'Ava', visitor_b:'Ben', visitor_c:'Cleo', visitor_d:'Dev', avatar_female_b:'Bea', avatar_female_d:'Dina', avatar_female_e:'Eve',
+  avatar_female_f:'Fay', avatar_male_a:'Alex', avatar_male_c:'Carl', avatar_male_d:'Dan', avatar_male_f:'Finn', avatar_male_g:'Gus', avatar_worker:'Builder', avatar_robot:'Robot', avatar_alien:'Alien' };
+
+// ------------------------------------------------------------------ renderer
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+const PR_MAX = Math.min(devicePixelRatio, 1.5); let pixelRatio = PR_MAX;
+renderer.setPixelRatio(pixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;   // refreshed every 3rd frame in the loop
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.prepend(renderer.domElement);
+const labels = new CSS2DRenderer();
+labels.setSize(innerWidth, innerHeight);
+Object.assign(labels.domElement.style, { position:'fixed', top:0, left:0, pointerEvents:'none' });
+document.body.appendChild(labels.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#cfe8ef');
+scene.fog = new THREE.Fog('#cfe8ef', 120, 420);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.3, 460);
+const DRAW_DIST = 220;     // anything further than this (or behind the camera) is not drawn
+const hemi = new THREE.HemisphereLight('#fff6e8', '#6d8f5a', 1.7); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff1dc', 2.2);
+sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left:-32, right:32, top:32, bottom:-32, near:1, far:120 });
+sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+
+// ------------------------------------------------------------------ assets
+const loader = new GLTFLoader();
+const manifest = await (await fetch('models/manifest.json')).json();
+const byId = Object.fromEntries(manifest.props.map(p => [p.id, p]));
+// Live mode: when the Vibe Tribe server is reachable on this origin, the islands are its real,
+// approved rooms; otherwise the world runs on the ten demo rooms with a simulated flow.
+let serverWorld = await fetch('api/world', { headers: { accept: 'application/json' } })
+  .then(r => r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : null).catch(() => null);
+const LIVE = !!serverWorld;
+const me = LIVE ? await fetch('api/me').then(r => r.json()).catch(() => ({})) : {};
+const cache = {};
+let done = 0;
+const failed = [];
+await Promise.all(manifest.props.map(async p => {
+  cache[p.id] = await loader.loadAsync('models/' + p.file).catch(e => { failed.push(p.id); console.warn('model failed', p.file, e); return { scene: new THREE.Group(), animations: [] }; });
+  $('load').style.width = (++done / manifest.props.length * 100) + '%';
+  $('go').textContent = `Loading ${done}/${manifest.props.length}`;
+}));
+if (failed.length) console.warn('models missing:', failed.join(', '));
+// Cel shading: every lit material becomes a 3-band toon material (shared per source material).
+const toonRamp = new THREE.DataTexture(new Uint8Array([95, 175, 255]), 3, 1, THREE.RedFormat);
+toonRamp.minFilter = toonRamp.magFilter = THREE.NearestFilter; toonRamp.needsUpdate = true;
+const toonCache = new Map();
+function toToon(m){
+  if (!m || !(m.isMeshStandardMaterial || m.isMeshPhongMaterial || m.isMeshLambertMaterial)) return m;
+  if (!toonCache.has(m.uuid)) toonCache.set(m.uuid, new THREE.MeshToonMaterial({ name:m.name, color:m.color, map:m.map, gradientMap:toonRamp,
+    emissive:m.emissive, emissiveMap:m.emissiveMap, emissiveIntensity:m.emissiveIntensity, transparent:m.transparent, opacity:m.opacity,
+    alphaTest:m.alphaTest, side:m.side, vertexColors:m.vertexColors, polygonOffset:m.polygonOffset, polygonOffsetFactor:m.polygonOffsetFactor }));
+  return toonCache.get(m.uuid);
+}
+function toonify(root){ root.traverse(o => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(toToon) : toToon(o.material); }); }
+for (const g of Object.values(cache)) toonify(g.scene);
+function spawn(id){
+  const g = cache[id];
+  const o = g.animations.length ? SkeletonUtils.clone(g.scene) : g.scene.clone(true);
+  o.userData.model = id;
+  o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  return o;
+}
+function tag(text, cls = 'tag'){ const d = document.createElement('div'); d.className = cls; d.innerHTML = text; return new CSS2DObject(d); }
+function place(id, x, z, rotDeg = 0, y = 0, s = 1){ const o = spawn(id); o.position.set(x, y, z); o.rotation.y = THREE.MathUtils.degToRad(rotDeg); o.scale.setScalar(s); scene.add(o); return o; }
+
+// ------------------------------------------------------------------ collision: axis-aligned boxes in a spatial hash
+const boxes = new Map(); let boxId = 0;
+const HASH = 8, hash = new Map();
+const hkey = (i, j) => i + ',' + j;
+function addBox(b){
+  b.id = ++boxId; boxes.set(b.id, b); b.cells = [];
+  for (let i = Math.floor(b.minX/HASH); i <= Math.floor(b.maxX/HASH); i++)
+    for (let j = Math.floor(b.minZ/HASH); j <= Math.floor(b.maxZ/HASH); j++) {
+      const k = hkey(i,j); if (!hash.has(k)) hash.set(k, new Set()); hash.get(k).add(b); b.cells.push(k);
+    }
+  return b;
+}
+function removeBox(b){ if (!b) return; boxes.delete(b.id); for (const k of b.cells || []) hash.get(k)?.delete(b); }
+function nearBoxes(x, z){ return hash.get(hkey(Math.floor(x/HASH), Math.floor(z/HASH))) || []; }
+function boxFrom(obj, shrink = 1){
+  const bb = new THREE.Box3().setFromObject(obj);
+  const cx = (bb.min.x+bb.max.x)/2, cz = (bb.min.z+bb.max.z)/2, hx = (bb.max.x-bb.min.x)/2*shrink, hz = (bb.max.z-bb.min.z)/2*shrink;
+  return addBox({ minX:cx-hx, maxX:cx+hx, minZ:cz-hz, maxZ:cz+hz, bottom:bb.min.y, top:bb.max.y });
+}
+const R = 0.38, STEP = 0.55, HEIGHT = 1.6;
+function blocked(x, z, y){
+  if (islands.landHeight(x, z) === 0) return true;   // the river
+  if (Math.hypot(x - PC.x, z - PC.z) > SHORE + 160) return true;
+  for (const b of nearBoxes(x, z))
+    if (b.top > y + STEP && b.bottom < y + HEIGHT && x+R > b.minX && x-R < b.maxX && z+R > b.minZ && z-R < b.maxZ) return true;
+  return false;
+}
+function groundAt(x, z, y){
+  let g = islands.landHeight(x, z);
+  for (const b of nearBoxes(x, z))
+    if (x+R*0.5 > b.minX && x-R*0.5 < b.maxX && z+R*0.5 > b.minZ && z-R*0.5 < b.maxZ && b.top <= y + STEP + 0.01 && b.top > g) g = b.top;
+  return g;
+}
+
+// ------------------------------------------------------------------ the river, islands, far shore, forest, hills, clouds
+const islands = createIslands({ scene, tag, addBox, removeBox });
+const PC = PLAZA_CENTER;
+islands.addIsland('tribe-center', PC.x, PC.z, PLAZA_R, '#a7d775');
+const inst = createInstancer(scene, cache);
+// the server campus sits on the far bank, diagonally off the plaza (never on the island grid)
+const HQ_NAME = 'AI HQ';
+const HQ_ANGLE = -Math.PI / 4, HQ_DIR = new V3(Math.cos(HQ_ANGLE), 0, Math.sin(HQ_ANGLE));
+const HQ_CENTER = PC.clone().addScaledVector(HQ_DIR, SHORE + 32);
+const ARC_ANGLE = 3 * Math.PI / 4, ARC_DIR = new V3(Math.cos(ARC_ANGLE), 0, Math.sin(ARC_ANGLE));
+const ARC_CENTER = PC.clone().addScaledVector(ARC_DIR, SHORE + 24);
+const GYM_ANGLE = Math.PI / 4, GYM_DIR = new V3(Math.cos(GYM_ANGLE), 0, Math.sin(GYM_ANGLE));
+const GYM_CENTER = PC.clone().addScaledVector(GYM_DIR, SHORE + 26);
+const CLUB_ANGLE = -3 * Math.PI / 4, CLUB_DIR = new V3(Math.cos(CLUB_ANGLE), 0, Math.sin(CLUB_ANGLE));
+const CLUB_CENTER = PC.clone().addScaledVector(CLUB_DIR, SHORE + 26);
+for (let i = 0; i < 420; i++) {   // forest on the far bank of the river
+  const a = rand()*Math.PI*2, d = SHORE + 8 + rand()*140, x = PC.x + Math.cos(a)*d, z = PC.z + Math.sin(a)*d;
+  if (Math.hypot(x - HQ_CENTER.x, z - HQ_CENTER.z) < 48 || Math.hypot(x - ARC_CENTER.x, z - ARC_CENTER.z) < 36 || Math.hypot(x - GYM_CENTER.x, z - GYM_CENTER.z) < 40 || Math.hypot(x - CLUB_CENTER.x, z - CLUB_CENTER.z) < 40) continue;   // clearings for the campus and the arcade
+  inst.add(rand() < 0.6 ? 'tree_large' : 'tree_small', x, LAND, z, rand()*360, 0.8 + rand()*0.9);
+  addBox({ minX:x-.4, maxX:x+.4, minZ:z-.4, maxZ:z+.4, bottom:0, top:4 });
+}
+inst.flush({ shadows:false });   // far trees: no shadow pass
+const hillMat = new THREE.MeshStandardMaterial({ color:'#79b863', roughness:1, flatShading:true });
+for (let i = 0; i < 18; i++) { const a = i/18*Math.PI*2, h = new THREE.Mesh(new THREE.IcosahedronGeometry(70 + rand()*40, 1), hillMat);
+  h.position.set(PC.x + Math.cos(a)*400, -25 - rand()*10, PC.z + Math.sin(a)*400); h.scale.y = 0.6; if (h.position.distanceTo(HQ_CENTER.clone().setY(h.position.y)) < 150 || [ARC_CENTER, GYM_CENTER, CLUB_CENTER].some(c => h.position.distanceTo(c.clone().setY(h.position.y)) < 140)) continue; scene.add(h); }
+const clouds = new THREE.Group(); scene.add(clouds);
+{ const m = new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:1, flatShading:true });
+  for (let i = 0; i < 8; i++) { const c = new THREE.Group();
+    for (let k = 0; k < 4; k++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(3 + rand()*3, 0), m); s.position.set(k*3.5 - 5, rand()*2, rand()*3); c.add(s); }
+    c.position.set(-250 + rand()*550, 55 + rand()*25, -250 + rand()*550); c.userData.v = 1 + rand()*1.5; clouds.add(c); } }
+
+// ------------------------------------------------------------------ Tribe Center: the plaza on the middle island (js/plaza.js)
+const L = LAND;
+const plazaActions = [];
+const plaza = buildPlaza({ scene, spawn, addBox, boxFrom, tag, PC, L, actions: plazaActions });
+// the server campus, facing the river (yaw snapped to 90° so its walls collide exactly)
+const hqYaw = Math.round(Math.atan2(PC.x - HQ_CENTER.x, PC.z - HQ_CENTER.z) / (Math.PI / 2)) * (Math.PI / 2);
+const HQ = buildServerHQ({ scene, spawn, cache, addBox, tag, L, center: HQ_CENTER, yaw: hqYaw, name: HQ_NAME, actions: plazaActions, paint: paintCharacter });
+// shuttle pier on the plaza beach, pointing at the campus, with a boat waiting
+const SHUTTLE_PLAZA = PC.clone().addScaledVector(HQ_DIR, PLAZA_R - 0.6).setY(L);
+{ const pier = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 7), new THREE.MeshStandardMaterial({ color:'#b07a44' }));
+  pier.position.copy(PC.clone().addScaledVector(HQ_DIR, PLAZA_R + 4)).setY(BEACH_Y + 0.1); pier.rotation.y = Math.atan2(HQ_DIR.x, HQ_DIR.z); pier.castShadow = pier.receiveShadow = true; scene.add(pier);
+  const t = tag(`Shuttle · <small>${HQ_NAME}</small>`); t.position.copy(SHUTTLE_PLAZA).setY(L + 2.6); scene.add(t); }
+plazaActions.push({ pos: SHUTTLE_PLAZA, radius: 3.5, label: `Shuttle to ${HQ_NAME}`, action: 'to-hq' });
+plazaActions.push({ pos: HQ.dock, radius: 6, label: 'Shuttle back to Tribe Center', action: 'to-plaza' });
+// the Vibe Arcade on the opposite bank
+const arcYaw = Math.round(Math.atan2(PC.x - ARC_CENTER.x, PC.z - ARC_CENTER.z) / (Math.PI / 2)) * (Math.PI / 2);
+const ARC = buildArcade({ scene, spawn, byId, cache, addBox, tag, L, center: ARC_CENTER, yaw: arcYaw, actions: plazaActions, paint: paintCharacter });
+const SHUTTLE_ARC = PC.clone().addScaledVector(ARC_DIR, PLAZA_R - 0.6).setY(L);
+for (const [from, toward, label] of [[SHUTTLE_ARC, ARC_DIR, 'Shuttle · <small>Vibe Arcade</small>'], [ARC.dock, PC.clone().sub(ARC.dock).setY(0).normalize(), 'Shuttle · <small>Tribe Center</small>']]) {
+  const pier = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 8), new THREE.MeshStandardMaterial({ color:'#b07a44' }));
+  pier.position.copy(from.clone().addScaledVector(toward, 4.6)).setY(BEACH_Y + 0.1); pier.rotation.y = Math.atan2(toward.x, toward.z); pier.castShadow = pier.receiveShadow = true; scene.add(pier);
+  const boat = makeBoat('#ff4fa3'); boat.position.copy(from.clone().addScaledVector(toward, 7.5).add(new V3(toward.z, 0, -toward.x).multiplyScalar(2.4))).setY(0); boat.rotation.y = Math.atan2(toward.x, toward.z); scene.add(boat);
+  const t = tag(label); t.position.copy(from).setY(L + 2.6); scene.add(t);
+}
+plazaActions.push({ pos: SHUTTLE_ARC, radius: 3.5, label: 'Shuttle to the Vibe Arcade', action: 'to-arcade' });
+plazaActions.push({ pos: ARC.dock, radius: 6, label: 'Shuttle back to Tribe Center', action: 'from-arcade' });
+// Vibe Gym & Spa and Club Vibe: same shape as the arcade (shuttle pier on the plaza beach, a return pier, a boat)
+const PLACES = {};
+function addPlace(id, name, short, color, dir, center, build, welcome, opts = {}) {
+  const yawP = Math.round(Math.atan2(PC.x - center.x, PC.z - center.z) / (Math.PI / 2)) * (Math.PI / 2);
+  opts.before?.(yawP);
+  const P = build({ scene, spawn, cache, addBox, tag, L, center, yaw: yawP, paint: paintCharacter });
+  const shuttleAt = PC.clone().addScaledVector(dir, PLAZA_R - 0.6).setY(L);
+  for (const [from, toward, label] of [[shuttleAt, dir, `Shuttle · <small>${name}</small>`], [P.dock, PC.clone().sub(P.dock).setY(0).normalize(), 'Shuttle · <small>Tribe Center</small>']]) {
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 8), new THREE.MeshStandardMaterial({ color:'#b07a44' }));
+    pier.position.copy(from.clone().addScaledVector(toward, 4.6)).setY(BEACH_Y + 0.1); pier.rotation.y = Math.atan2(toward.x, toward.z); pier.castShadow = pier.receiveShadow = true; scene.add(pier);
+    const boat = makeBoat(color); boat.position.copy(from.clone().addScaledVector(toward, 7.5).add(new V3(toward.z, 0, -toward.x).multiplyScalar(2.4))).setY(0); boat.rotation.y = Math.atan2(toward.x, toward.z); scene.add(boat);
+    const t = tag(label); t.position.copy(from).setY(L + 2.6); scene.add(t);
+  }
+  plazaActions.push({ pos: shuttleAt, radius: 3.5, label: `Shuttle to ${name.replace('&', '&amp;')}`, action: 'to:' + id });
+  plazaActions.push({ pos: P.dock, radius: 6, label: 'Shuttle back to Tribe Center', action: 'from:' + id });
+  PLACES[id] = { ...P, id, name, short, color, dir, center, shuttleAt, radius: opts.radius || 36,
+    go: () => shuttle(P.dock, Math.atan2(-dir.x, -dir.z) + Math.PI, welcome),
+    back: () => shuttle(shuttleAt.clone().addScaledVector(dir, -3), Math.atan2(dir.x, dir.z), 'Back at Tribe Center.') };
+}
+addPlace('gym', 'Vibe Gym & Spa', 'GYM', '#2f9c95', GYM_DIR, GYM_CENTER, buildGym, 'Welcome to Vibe Gym & Spa. Lift, box, run, then shower or soak in the hot tub.');
+addPlace('club', 'Club Vibe', 'CLUB', '#b0359a', CLUB_DIR, CLUB_CENTER, buildClub, 'Welcome to Club Vibe. DJ a set, sing karaoke, dance, or order at the bar.');
+// Tribe International: an airport on its own island out in the river, due east (between the plaza bridges)
+const AIRPORT_DIR = new V3(1, 0, 0), AIRPORT_CENTER = PC.clone().addScaledVector(AIRPORT_DIR, 185);
+addPlace('airport', 'Tribe International', 'TRB', '#4f8fe6', AIRPORT_DIR, AIRPORT_CENTER, buildAirport, 'Welcome to Tribe International. Walk into the terminal: check in, browse the shop, or watch the planes from the gates.',
+  { radius: 80, before: yaw => islands.addLand('airport', AIRPORT_CENTER.x, AIRPORT_CENTER.z, AIRPORT_SIZE.w, AIRPORT_SIZE.d, yaw) });
+// grid cells under or next to the airport never get an island
+const airportCells = new Set();
+for (let i = -12; i <= 12; i++) for (let j = -12; j <= 12; j++) {
+  const c = cellCenter([i, j]), dx = c.x - AIRPORT_CENTER.x, dz = c.z - AIRPORT_CENTER.z, a = PLACES.airport.root.rotation.y;
+  const lx = dx * Math.cos(a) - dz * Math.sin(a), lz = dx * Math.sin(a) + dz * Math.cos(a);
+  if (Math.abs(lx) < AIRPORT_SIZE.w / 2 + 22 && Math.abs(lz) < AIRPORT_SIZE.d / 2 + 22) airportCells.add(key([i, j]));
+}
+const placeAct = act => { const [k, id] = String(act).split(':'); const p = PLACES[id]; return p ? (k === 'to' ? p.go : k === 'from' ? p.back : null) : null; };
+{ // return pier at the campus: planks out over the water towards the plaza, a boat and a sign
+  const back = PC.clone().sub(HQ.dock).setY(0).normalize();
+  const pier = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 9), new THREE.MeshStandardMaterial({ color:'#b07a44' }));
+  pier.position.copy(HQ.dock.clone().addScaledVector(back, 5)).setY(L - 0.05); pier.rotation.y = Math.atan2(back.x, back.z); pier.castShadow = pier.receiveShadow = true; scene.add(pier);
+  const boat = makeBoat('#f2c06b');   // function declaration further down, hoisted boat.position.copy(HQ.dock.clone().addScaledVector(back, 8).add(new V3(back.z, 0, -back.x).multiplyScalar(2.4))).setY(0); boat.rotation.y = Math.atan2(back.x, back.z); scene.add(boat);
+  const post = spawn('signpost'); post.position.copy(HQ.dock).setY(L); post.rotation.y = Math.atan2(back.x, back.z); post.scale.setScalar(1.3); scene.add(post);
+  const t = tag('Shuttle · <small>Tribe Center</small>'); t.position.copy(HQ.dock).setY(L + 2.8); scene.add(t);
+}
+// a ring of trees and bushes on the grass between the promenade and the beach
+for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2 + 0.2, r = 23.6 + (k % 3) * 0.5; place(k % 2 ? 'bush' : 'tree_small', PC.x + Math.cos(a)*r, PC.z + Math.sin(a)*r, rand()*360, L, k % 2 ? 2.2 : 0.9); }
+
+// Static things never move: skip their per-frame matrix maths.
+function freeze(obj){ obj.traverse(o => { o.updateMatrix(); o.matrixAutoUpdate = false; }); }
+for (const o of scene.children) if (o !== plaza.root && o !== HQ.root && o !== ARC.root && !Object.values(PLACES).some(p => p.root === o) && o !== clouds && o !== sun && o !== sun.target && !o.isLight) freeze(o);
+
+// ------------------------------------------------------------------ the growing town: every building is a member's room
+const votes = store.get('vt-votes', {});
+const vehicles = createVehicles({ scene, spawn, addBox, removeBox, nearBoxes, groundAt, onCrash: () => toast('Bump!', 1200),
+  allowed: (kind, x, z) => kind === 'boat' ? islands.inWater(x, z) : islands.landHeight(x, z) >= LAND - 0.01 });
+const roomCtx = { scene, spawn, byId, cache, addBox, removeBox, tag, store, toast };
+const game = createGame({ scene, store, toast, camera });
+let tickets = store.get('vt-tickets', 0);
+const cola = createCola({ scene, sfx: game.sfx, groundAt });
+const backpack = createBackpack({ store });
+const activities = createActivities({ scene, store, sfx: game.sfx, toast, game, backpack, spawn, toonify, groundAt, blocked });
+for (const p of Object.values(PLACES)) activities.addSpots(p.spots);
+{ // Tribe Center: a snack at the café tables, naps on the benches, sweeping, and litter to pick up
+  const at = (x, z) => new V3(PC.x + x, L, PC.z + z);
+  activities.addSpots([[-9, 7.5], [-11, 10], [-7, 10.5]].map(([x, z]) => ({ kind: 'eat', pos: at(x + 1.15, z), face: -Math.PI / 2, label: 'Grab a snack at the café' })));
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2 + Math.PI / 8, r = 14.2; if (Math.abs(Math.cos(a)) > 0.9) continue;
+    activities.addSpots([{ kind: 'nap', pos: at(Math.cos(a) * r, Math.sin(a) * r), face: Math.atan2(-Math.cos(a), -Math.sin(a)), label: 'Nap on the bench', radius: 1.8, returnTo: true }]); }
+  activities.addSpots([{ kind: 'sweep', pos: at(-6.5, -6.5), face: Math.PI / 4, label: 'Sweep the plaza' }, { kind: 'sweep', pos: at(6.5, 6.5), face: -Math.PI * 0.75, label: 'Sweep the plaza' }]);
+  activities.setLitterArea(new V3(PC.x, L, PC.z), 6.5, 17.5);
+  // the community goal jar beside the live board: everyone's coins add up to a goal, then fireworks
+  const jar = new THREE.Group(); jar.position.copy(at(-11.6, -3.6));
+  const glassJ = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.9, 18), new THREE.MeshStandardMaterial({ color: '#bfe9ff', transparent: true, opacity: 0.35, roughness: 0.05 })); glassJ.position.y = 1.15;
+  const coinsJ = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.34, 0.4, 18), new THREE.MeshStandardMaterial({ color: '#F2C06B', metalness: 0.6, roughness: 0.3 })); coinsJ.position.y = 0.92;
+  const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.4, 0.7, 12), new THREE.MeshStandardMaterial({ color: '#cdbb98' })); stand.position.y = 0.35;
+  jar.add(stand, coinsJ, glassJ); jar.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(jar);
+  addBox({ minX: jar.position.x - 0.45, maxX: jar.position.x + 0.45, minZ: jar.position.z - 0.45, maxZ: jar.position.z + 0.45, bottom: 0, top: L + 1.6 });
+  const jt = tag('Community goal · <small>add coins</small>'); jt.position.copy(jar.position).setY(L + 2.3); scene.add(jt);
+  plazaActions.push({ pos: at(-10.4, -3.6), radius: 1.8, label: 'Community goal jar · add 10 coins', action: 'goal' });
+}
+const fireworks = createFireworks({ scene, sfx: game.sfx });
+const projects = createProjects({ store, toast, sfx: game.sfx, game });
+backpack.addOnce('starter-laptop', 'laptop');   // everyone starts with a laptop in the bag
+let vendingSpots = [], colaBoost = 0;
+const arcadeUI = createArcadeOverlay({ store, sfx: game.sfx, onScore: (kind, score, record) => {
+  const won = Math.floor(score / 5) + 1; tickets += won; store.set('vt-tickets', tickets);
+  game.event('arcade'); game.xp(Math.min(60, Math.floor(score / 2)));
+  if (kind === 'dash' && score >= 30) game.event('dash30', 'done');
+  if (kind === 'pong' && score >= 50) game.event('pongwin', 'done');
+  ARC.drawScores(arcadeUI.scores(), tickets);
+  toast(`${record ? 'New record! ' : ''}${score} points · +${won} tickets (${tickets} total)`, 3500);
+} });
+const cooldown = {};
+function ready(k, s){ const now = Date.now(); if (now - (cooldown[k] || 0) < s * 1000) { toast('Give it a few seconds…', 1500); return false; } cooldown[k] = now; return true; }
+function addTickets(n){ tickets += n; store.set('vt-tickets', tickets); ARC.drawScores(arcadeUI.scores(), tickets); }
+let gameIslands = [];
+const handles = new Map();      // id -> { h, sig }
+const growIds = new Set();
+let flow = null;
+const netVotes = room => LIVE ? room.net ?? 0 : (SEED_VOTES[room.id] ?? 0) + (votes[room.id] || 0);
+// server room (8 × 8 spec + profile) -> island room
+function toRoom(sr){
+  const p = sr.profile, h = [...sr.slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 3);
+  const facts = [];
+  if (p.stat?.value) facts.push([p.stat.label || 'Traction', `${p.stat.value}${p.stat.date ? ' as of ' + p.stat.date : ''}`]);
+  if (p.price) facts.push(['Price', p.price]);
+  if (p.location) facts.push(['Location', p.location]);
+  if (p.availability) facts.push(['Availability', p.availability]);
+  return { id: sr.slug, name: p.name, tagline: p.tagline, about: p.story || p.subheadline || '', who: [p.owner, p.location || p.category].filter(Boolean).join(' · '),
+    owner: p.owner || p.name, color: sr.room.accent || '#F2C06B', cell: [sr.x + 1, sr.z + 1], spec: sr.room, png: sr.room.image || null, net: sr.net,
+    cta: [p.cta?.label || 'Visit', p.cta?.url || p.website || ''], facts, featured: p.featured || [], contact: p.contact || {}, category: p.category, location: p.location,
+    avatar: AVATARS[h % AVATARS.length], profile: p, approvedAt: sr.approvedAt, availability: p.availability };
+}
+
+function entries(){
+  if (LIVE) return serverWorld.rooms.map(sr => ({ id: sr.slug, room: toRoom(sr), approved: true, isNew: sr.approvedAt && Date.now() - sr.approvedAt < 3*864e5 }));
+  // what this visitor sees: demo rooms, approved rooms (their last approved version), your own room, drafts an admin is previewing
+  const out = DEMO.map(d => ({ id:d.id, room:d, approved:true }));
+  let moved = false;
+  for (const e of flow?.reg.rooms || []) if (e.cell && airportCells.has(key(e.cell))) { e.cell = null; moved = true; }
+  if (moved) { for (const e of flow.reg.rooms) if (!e.cell) e.cell = nextFreeCell(); store.set('vt-registry-v1', flow.reg); }
+  for (const e of flow?.reg.rooms || []) {
+    if (!e.cell) continue;
+    if (e.mine) out.push({ id:e.id, room:{ ...e.data, cell:e.cell }, approved:e.status === 'approved', mine:true, entry:e });
+    else if (e.status === 'approved') out.push({ id:e.id, room:{ ...e.approvedData, cell:e.cell }, approved:true, entry:e, isNew: Date.now() - e.approvedAt < 3*864e5 });
+    else out.push({ id:e.id, room:{ ...e.data, cell:e.cell }, approved:false, entry:e, preview:true });
+  }
+  return out;
+}
+const approvedKeys = () => LIVE ? new Set(serverWorld.rooms.map(r => key([r.x + 1, r.z + 1]))) : new Set([...DEMO.map(d => key(d.cell)), ...(flow?.reg.rooms || []).filter(e => e.status === 'approved' && e.cell).map(e => key(e.cell))]);
+const reservedKeys = () => new Set([...airportCells, ...(LIVE ? [] : (flow?.reg.rooms || []).filter(e => e.status !== 'approved' && e.cell).map(e => key(e.cell)))]);
+function nextFreeCell(){ return nextCell(approvedKeys(), reservedKeys()); }
+
+let walkRoutes = [], statsBase = '', online = 0, mapLinks = [], mapOpen = [];
+const tick = [];   // live ticker lines (also shown on the plaza board)
+function renderStats(){
+  $('stats').textContent = statsBase + (LIVE ? ` · ${Math.max(1, online)} online` : ' · demo mode');
+  const rooms = [...handles.values()].map(v => v.h.room);
+  const newest = LIVE ? [...serverWorld.rooms].sort((a, b) => (b.approvedAt || 0) - (a.approvedAt || 0))[0]?.profile.name
+    : (flow?.reg.rooms.filter(e => e.status === 'approved').sort((a, b) => b.approvedAt - a.approvedAt)[0]?.data.name || 'CoLateral');
+  HQ?.drawScreens({ islands: rooms.filter(r => r.id !== 'my-room').length, online: Math.max(1, online), mcp: me.mcpUrl, seed: rooms.length });
+  plaza.drawBoard({ islands: rooms.filter(r => r.id !== 'my-room').length, online: Math.max(1, online), open: islands.openSigns().length, newest, latest: tick.map(e => e.text), goal: backpack.goal() });
+}
+function renderWorld(){
+  // islands closest to the plaza first, so every island knows which neighbour it hangs off
+  const list = entries().sort((p, q) => cellCenter(p.room.cell).distanceTo(PC) - cellCenter(q.room.cell).distanceTo(PC));
+  const grown = new Set(PLAZA_CELLS.map(key)), seen = new Set(), links = [];
+  // how far each island is from the plaza along the bridges: islands behind others stand higher (amphitheatre)
+  const depth = new Map(PLAZA_CELLS.map(c => [key(c), 0])), TERRACE = 2.6;
+  walkRoutes = [];
+  for (const en of list) {
+    seen.add(en.id);
+    const cell = en.room.cell, dir = parentDir(cell, grown) || new THREE.Vector3(1, 0, 0);
+    if (en.approved) grown.add(key(cell));
+    const parent = [cell[0] + dir.x, cell[1] + dir.z];
+    const d = (depth.get(key(parent)) ?? 0) + 1; depth.set(key(cell), d);
+    const base = Math.max(0, d - 1) * TERRACE, parentBase = Math.max(0, d - 2) * TERRACE;
+    const link = islands.bridgeLink(cellCenter(cell), ISLAND_R, dir, isPlaza(parent) ? 'plaza' : { c: cellCenter(parent), r: ISLAND_R }, LAND + base, LAND + parentBase);
+    link.plaza = isPlaza(parent); links.push(link);
+    const draft = en.mine && !en.approved ? (en.entry.status === 'pending' ? 'Waiting for approval · only you see this' : 'Draft · only you can see this') : en.preview ? 'Draft preview · admins only' : false;
+    const sig = JSON.stringify([en.room, draft, dir, base]);
+    const cur = handles.get(en.id);
+    if (!cur || cur.sig !== sig) {
+      if (cur) cur.h.dispose();
+      const c = cellCenter(cell);
+      islands.addIsland(en.id, c.x, c.z, ISLAND_R, new THREE.Color('#9fd46c').lerp(new THREE.Color(en.room.color), 0.18).getStyle(), base);
+      const h = buildRoom(roomCtx, en.room, { mine: en.mine, net: netVotes(en.room), hue: hueOf(en.id), isNew: en.isNew, grow: growIds.delete(en.id), draft, dir, base });
+      h.id = en.id; h.mine = !!en.mine;
+      if (en.room.onAir) addOnAir(h);
+      handles.set(en.id, { h, sig });
+    }
+    if (isPlaza(parent) && en.approved) walkRoutes.push([link.to, link.from, handles.get(en.id).h.frontPos()]);
+  }
+  for (const [id, { h }] of handles) if (!seen.has(id)) { h.dispose(); handles.delete(id); islands.removeIsland(id); }
+  islands.setBridges(links);
+  const live = list.filter(e => e.approved && !e.mine);
+  plaza.setRooms(live.map(e => ({ id: e.id, name: e.room.name, color: e.room.color, center: cellCenter(e.room.cell) })),
+    links.filter(l => l.plaza).map(l => l.to));
+  const open = (LIVE ? serverWorld.open.map(o => [o.x + 1, o.z + 1]) : openCells(approvedKeys(), reservedKeys())).filter(c => !airportCells.has(key(c)));
+  islands.setOpen(open);
+  mapLinks = links; mapOpen = open;
+  // every vending machine in the world sells Vibe-Cola: remember the spot in front of each one
+  vendingSpots = [];
+  scene.traverse(o => { if (o.userData.model !== 'vending_machine') return; o.updateWorldMatrix(true, false);
+    const at = o.getWorldPosition(new V3()), dir = o.getWorldDirection(new V3()).setY(0).normalize();
+    vendingSpots.push({ pos: at.clone().addScaledVector(dir, 1.3), machine: at.clone().addScaledVector(dir, 0.45) }); });
+  { // vibes to collect: round the promenade, one through the arch, three round every island, one on every bridge, six at AI HQ
+    const spots = [];
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 + 0.26; spots.push({ id: 'tc:' + k, pos: new V3(PC.x + Math.cos(a) * 20.6, L, PC.z + Math.sin(a) * 20.6) }); }
+    spots.push({ id: 'tc:arch', pos: new V3(PC.x, L + 0.54, PC.z) });
+    for (const { h } of handles.values()) for (const [k, [x, z]] of [[10.6, 0], [-10.6, 0], [0, -10.6]].entries()) { const p = h.frame.at(x, z); spots.push({ id: h.id + ':' + k, pos: p.setY(islands.landHeight(p.x, p.z)) }); }
+    links.forEach(l => { const m = l.from.clone().add(l.to).multiplyScalar(0.5); spots.push({ id: 'br:' + Math.round(m.x) + ',' + Math.round(m.z), pos: m.setY(islands.landHeight(m.x, m.z)) }); });
+    for (const [k, [x, z]] of [[-24, 20], [24, 20], [-14, 16], [14, 16], [0, 24], [-30, 6]].entries()) spots.push({ id: 'hq:' + k, pos: HQ.root.localToWorld(new V3(x, 0, z)).setY(L) });
+    game.setSpots(spots);
+    gameIslands = [{ id: 'tribe-center', name: 'Tribe Center', x: PC.x, z: PC.z, r: PLAZA_R, color: '#F2C06B' },
+      ...[...handles.values()].map(({ h }) => ({ id: h.id, name: h.room.name, x: h.center.x, z: h.center.z, r: ISLAND_R + 1, color: h.room.color }))];
+  }
+  toonify(scene);
+  refreshFishing();
+  statsBase = `${list.filter(e => e.approved).length} islands · ${open.length} open spots`; renderStats();
+}
+// fishing spots: on the Tribe Center beach and one on each project island's shore, with open water in front
+function refreshFishing(){
+  const list = [], dirs = [];
+  const near = p => plazaActions.some(a => a.pos.distanceTo(p) < 5);
+  for (let deg = 0; deg < 360 && list.length < 6; deg += 4) {
+    const a = deg * Math.PI / 180, d = new V3(Math.cos(a), 0, Math.sin(a));
+    if (dirs.some(b => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < 0.6)) continue;
+    for (const rr of [PLAZA_R - 0.6, PLAZA_R - 1.4]) {
+      const p = PC.clone().addScaledVector(d, rr), g = islands.landHeight(p.x, p.z);
+      if (g <= 0 || blocked(p.x, p.z, g)) continue;
+      const cast = PC.clone().addScaledVector(d, rr + 4.5);
+      if (islands.landHeight(cast.x, cast.z) > 0 || islands.landHeight(PC.x + d.x * (rr + 2.5), PC.z + d.z * (rr + 2.5)) > 0 || near(p.clone().setY(L))) continue;
+      p.y = g; list.push({ kind: 'fish', pos: p, face: Math.atan2(d.x, d.z), cast, label: 'Fish here', radius: 1.8 }); dirs.push(a); break;
+    }
+  }
+  for (const i of gameIslands) {
+    if (i.id === 'tribe-center') continue;
+    for (let k = 0; k < 12; k++) {
+      const a = k / 12 * Math.PI * 2 + 0.13, d = new V3(Math.cos(a), 0, Math.sin(a)), c = new V3(i.x, 0, i.z);
+      const p = c.clone().addScaledVector(d, ISLAND_R - 1.6), g = islands.landHeight(p.x, p.z);
+      if (g <= 0 || blocked(p.x, p.z, g)) continue;
+      const cast = c.clone().addScaledVector(d, ISLAND_R + 4);
+      if (islands.landHeight(cast.x, cast.z) > 0 || islands.landHeight(i.x + d.x * (ISLAND_R + 1.5), i.z + d.z * (ISLAND_R + 1.5)) > 0) continue;
+      p.y = g; list.push({ kind: 'fish', pos: p, face: Math.atan2(d.x, d.z), cast, label: 'Fish here', radius: 1.8 }); break;
+    }
+  }
+  activities.setFishingSpots(list);
+}
+const onAirMats = [];
+function addOnAir(h){
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 80; const x = cv.getContext('2d');
+  x.fillStyle = '#3a0d0d'; x.fillRect(0,0,256,80); x.strokeStyle = '#ff5a4a'; x.lineWidth = 6; x.strokeRect(5,5,246,70);
+  x.fillStyle = '#ff5a4a'; x.font = '800 46px system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ON AIR', 128, 42);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({ map:t, transparent:true }); onAirMats.push(mat);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 0.62), mat); m.position.set(3.9, 2.3, 7.07); h.root.children[1].add(m); m.updateMatrix();
+}
+
+flow = LIVE ? { reg: { rooms: [] }, open: which => { location.href = which === 'admin' ? 'admin' : 'studio'; } } : createFlow({ store, toast, byId, nextFreeCell, onChange: () => renderWorld(), travel: e => travelTo(e.id), playerLook: () => AVATARS[look.body],
+  onGrow: e => { growIds.add(e.id); const cur = handles.get(e.id); if (cur) { cur.h.dispose(); handles.delete(e.id); } renderWorld(); } });
+
+// ------------------------------------------------------------------ player (created before the first render so the look is known)
+const look = Object.assign({ body:0, hue:0, sat:1 }, store.get('vt-look', {}));
+const player = { pos:new V3(PC.x, LAND, PC.z + 15), vy:0, ground:true, face:Math.PI, obj:null, mixer:null, acts:{}, cur:null };
+function setAvatar(i){
+  if (player.obj) { cola.dropHeld(); scene.remove(player.obj); }
+  look.body = i; store.set('vt-look', look);
+  const id = AVATARS[i]; const o = spawn(id); o.scale.setScalar(2.1); paintCharacter(o, look.hue, look.sat); scene.add(o);
+  backpack.attach(o, toonify); if (backpack.hidden) backpack.setWorn(false);
+  player.obj = o; player.mixer = new THREE.AnimationMixer(o); player.acts = {};
+  for (const n of ['idle','walk','sprint','jump','emote-yes','emote-no','drive','holding-right','holding-both','sit','pick-up','interact-right','interact-left','attack-melee-right','attack-melee-left','attack-kick-right','attack-kick-left']) { const clip = THREE.AnimationClip.findByName(cache[id].animations, n) || THREE.AnimationClip.findByName(cache[id].animations, n === 'drive' ? 'sit' : 'idle'); player.acts[n] = player.mixer.clipAction(clip); }
+  player.cur = null; play('idle');
+}
+function play(n){ if (player.cur === n) return; const a = player.acts[n]; a.reset().fadeIn(0.15).play(); if (player.cur) player.acts[player.cur].fadeOut(0.15); player.cur = n; }
+setAvatar(look.body % AVATARS.length);
+const myHandle = () => handles.get('my-room')?.h;
+renderWorld();
+
+// ------------------------------------------------------------------ traffic: cars round the ring road, boats round the river
+function makeBoat(color){
+  const g = new THREE.Group();
+  const hullGeo = new THREE.BoxGeometry(1.7, 0.6, 3.8, 1, 1, 2), p = hullGeo.attributes.position;
+  for (let i = 0; i < p.count; i++) { if (p.getZ(i) > 1) p.setX(i, p.getX(i) * 0.2); if (p.getY(i) < 0) p.setX(i, p.getX(i) * 0.7); }
+  hullGeo.computeVertexNormals();
+  const hull = new THREE.Mesh(hullGeo, new THREE.MeshStandardMaterial({ color })); hull.position.y = 0.3;
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.08, 3.0), new THREE.MeshStandardMaterial({ color:'#f4f1e9' })); rim.position.set(0, 0.62, -0.3);
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.12, 0.4), new THREE.MeshStandardMaterial({ color:'#8a5a32' })); seat.position.set(0, 0.6, -0.4);
+  const motor = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.55, 0.4), new THREE.MeshStandardMaterial({ color:'#30343c' })); motor.position.set(0, 0.7, -2.0);
+  const pole = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.7, 0.05), new THREE.MeshStandardMaterial({ color:'#30343c' })); pole.position.set(0, 0.95, -1.6);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.25), new THREE.MeshStandardMaterial({ color:'#f2c06b', side:THREE.DoubleSide })); flag.position.set(0, 1.2, -1.8); flag.rotation.y = Math.PI/2;
+  g.add(hull, rim, seat, motor, pole, flag); g.traverse(m => { if (m.isMesh) m.castShadow = true; });
+  return g;
+}
+const traffic = [
+  ...['#e8473f','#4f8fe6'].map((c, i) => { const o = makeBoat(c); scene.add(o); return { o, a: i*Math.PI + 1, r: 35, w: -0.2, y: 0, dir: -1, boat: true }; }),
+];
+// four boats moored round the island
+['#f29b38','#35b46b','#8a6cf0','#2fb6a3'].forEach((c, k) => { const a = Math.PI/4 + k*Math.PI/2 + 0.34; /* beside each shuttle pier */ vehicles.add(PC.x + Math.cos(a)*30.5, PC.z + Math.sin(a)*30.5, THREE.MathUtils.radToDeg(Math.atan2(-Math.sin(a), Math.cos(a))), 0, makeBoat(c), 'boat'); });
+toonify(scene);
+
+// ------------------------------------------------------------------ wandering visitors
+const walkers = [];
+for (let i = 0; i < 4; i++) {
+  const id = AVATARS[Math.floor(rand()*AVATARS.length)], o = spawn(id); o.scale.setScalar(2.1); paintCharacter(o, Math.floor(rand()*12)*30, 1.2);
+  o.position.set(PC.x - 10 + rand()*20, L, PC.z - 10 + rand()*20); scene.add(o);
+  const mx = new THREE.AnimationMixer(o), clips = cache[id].animations;
+  const walk = mx.clipAction(THREE.AnimationClip.findByName(clips, 'walk')), idle = mx.clipAction(THREE.AnimationClip.findByName(clips, 'idle'));
+  idle.play(); walkers.push({ o, mx, walk, idle, goal:null, wait:rand()*3 });
+}
+function wanderGoal(w){
+  if (w.route?.length) return w.route.shift();
+  if (rand() < 0.5 || !walkRoutes.length) { const a = rand()*Math.PI*2, r = 4 + rand()*12; return new V3(PC.x + Math.cos(a)*r, L, PC.z + Math.sin(a)*r); }
+  const route = walkRoutes[Math.floor(rand()*walkRoutes.length)];
+  // walk to the bridge, cross it, visit the island, then come back the same way
+  w.route = [route[1].clone(), route[2].clone(), route[1].clone(), route[0].clone()];
+  return route[0].clone();
+}
+
+// ------------------------------------------------------------------ input
+const keys = new Set();
+let camYaw = 0, camPitch = 0.5, camDist = 15, mapMode = false, started = false, avatarOpen = false, night = false;
+const mapTarget = new V3(PC.x, 0, PC.z);
+addEventListener('keydown', e => {
+  if (!started || e.target.closest?.('#profile, #avatarPanel, .drawer, #search, input, textarea, select')) return;
+  if (laptop.isOpen()) return;
+  const k = e.key.toLowerCase(); keys.add(k);
+  if (k === 'e' || k === 'f') interact();
+  if (k === 'm') toggleMap();
+  if (k === 'b') openBuilder();
+  if (k === 'c') toggleAvatar();
+  if (k === 'p') phone.toggle();
+  if (k === 'i') phone.openApp('backpack');
+  if (k === 'l') { phone.toggle(false); laptop.toggle(true); }
+  if (k === 'z') { emoteT = 1.6; game.burst(player.pos, 10, '#ffffff'); }
+  if (k === 'h') travelTo(LIVE ? me.room?.slug : 'my-room');
+  if (k === 'g') goToCenter();
+  if (k === 'r') { if (myHandle()?.home?.editing) myHandle().home.rotate(); else openBuilder(); }
+  if (k === 'escape') { phone.toggle(false); closeProfile(); toggleSearch(false); if (tour) toggleTour(); }
+  if (k === '/' || (k === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); toggleSearch(true); return; }
+  if (k === 't') toggleTour();
+  if (k === ' ' || k.startsWith('arrow')) e.preventDefault();
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+addEventListener('blur', () => keys.clear());
+
+const stick = { x:0, y:0, id:null };
+{ const el = $('stick'), knob = el.firstElementChild;
+  const upd = e => { const r = el.getBoundingClientRect(); let dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+    const m = Math.hypot(dx, dy), max = r.width/2 - 10; if (m > max) { dx *= max/m; dy *= max/m; }
+    stick.x = dx/max; stick.y = dy/max; knob.style.transform = `translate(${dx}px,${dy}px)`; };
+  el.addEventListener('pointerdown', e => { stick.id = e.pointerId; el.setPointerCapture(e.pointerId); upd(e); });
+  el.addEventListener('pointermove', e => { if (e.pointerId === stick.id) upd(e); });
+  const end = () => { stick.id = null; stick.x = stick.y = 0; knob.style.transform = ''; };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); }
+let touchJump = false;
+$('tJump').addEventListener('pointerdown', () => touchJump = true);
+$('tTalk').addEventListener('click', () => interact());
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const el = renderer.domElement, ptrs = new Map(); let dragMoved = 0, pinch = 0, last = null, pressTimer = null, hoveredRoom = null;
+const setRay = e => { ndc.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1); ray.setFromCamera(ndc, camera); };
+const roomRoots = () => [...handles.values()].map(v => v.h.root);
+function roomUnder(e){
+  setRay(e); const hit = ray.intersectObjects(roomRoots(), true)[0]; if (!hit) return null;
+  for (const { h } of handles.values()) { let p = hit.object; while (p) { if (p === h.root) return h; p = p.parent; } }
+  return null;
+}
+el.addEventListener('contextmenu', e => e.preventDefault());
+el.addEventListener('pointerdown', e => {
+  ptrs.set(e.pointerId, e); el.setPointerCapture(e.pointerId); dragMoved = 0; last = { x:e.clientX, y:e.clientY };
+  if (ptrs.size === 2) { const [a,b] = [...ptrs.values()]; pinch = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); }
+});
+el.addEventListener('pointermove', e => {
+  const home = myHandle()?.home; if (home?.editing) { setRay(e); home.hover(ray); }
+  if (mapMode && !ptrs.size) { hoveredRoom = roomUnder(e); el.style.cursor = hoveredRoom ? 'pointer' : 'grab'; }
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, e);
+  if (ptrs.size === 2) { const [a,b] = [...ptrs.values()]; const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); zoomBy(pinch / d); pinch = d; dragMoved = 99; return; }
+  const dx = e.clientX - last.x, dy = e.clientY - last.y; last = { x:e.clientX, y:e.clientY };
+  dragMoved += Math.abs(dx) + Math.abs(dy);
+  if (dragMoved > 6) clearTimeout(pressTimer);
+  if (dragMoved < 6) return;
+  if (mapMode) { const k = camDist / innerHeight * 1.2;
+    mapTarget.x -= (Math.cos(camYaw)*dx + Math.sin(camYaw)*dy*1.4) * k; mapTarget.z -= (-Math.sin(camYaw)*dx + Math.cos(camYaw)*dy*1.4) * k; }
+  else { camYaw -= dx * 0.006; camPitch = THREE.MathUtils.clamp(camPitch + dy * 0.004, 0.12, 1.3); }
+});
+el.addEventListener('pointerup', e => {
+  clearTimeout(pressTimer); ptrs.delete(e.pointerId);
+  if (dragMoved > 6 || ptrs.size) return;
+  const home = myHandle()?.home;
+  if (home?.editing) { setRay(e); return home.click(ray, e.button === 2); }
+  if (mapMode) {
+    const h = roomUnder(e); if (h) { travelTo(h.id); return; }
+    setRay(e); const placeRoots = Object.values(PLACES).map(p => p.root); const hit = ray.intersectObjects([plaza.root, HQ.root, ARC.root, ...placeRoots], true)[0];
+    if (hit) { let o = hit.object; while (o && o !== HQ.root && o !== ARC.root && !placeRoots.includes(o)) o = o.parent;
+      const pl = Object.values(PLACES).find(p => p.root === o); if (pl) { pl.go(); toggleMap(); return; }
+      if (o === HQ.root) shuttle(HQ.dock, Math.atan2(-HQ_DIR.x, -HQ_DIR.z) + Math.PI, `Welcome to ${HQ_NAME}.`);
+      else if (o === ARC.root) shuttle(ARC.dock, Math.atan2(-ARC_DIR.x, -ARC_DIR.z) + Math.PI, 'Welcome to the Vibe Arcade!');
+      else goToCenter(); toggleMap(); }
+    return;
+  }
+  setRay(e);
+  const hit = ray.intersectObjects(roomRoots(), true)[0];
+  if (hit?.object.userData.room) openProfile(hit.object.userData.room);   // clicked a mainframe
+});
+el.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.1 : 0.9); }, { passive:false });
+function zoomBy(f){ camDist = THREE.MathUtils.clamp(camDist * f, mapMode ? 30 : 4, mapMode ? 300 : 45); }
+
+// ------------------------------------------------------------------ build: your room is built by an agent
+// "Build" in the brief means an agent builds your room (MCP, API key, or PDF brief + transparent PNG) as a
+// private draft that an admin approves. Inside your own house, B toggles moving the furniture instead.
+try { localStorage.removeItem('vt-blocks'); } catch {}   // blocks from the old sandbox mode
+function openBuilder(){
+  const home = myHandle()?.home;
+  if (home && !vehicles.driving && (home.inside(player.pos) || home.editing)) {
+    const on = !home.editing; home.setEditing(on); $('bBuild').setAttribute('aria-pressed', on);
+    if (on) toast('Moving furniture: click a piece to pick it up, click again to drop it, R to rotate. B to finish.', 4500);
+    return;
+  }
+  game.event('builder', 'open');
+  flow.open('mine');
+}
+
+// ------------------------------------------------------------------ map, travel, profile, votes, links
+function toggleMap(){
+  mapMode = !mapMode;
+  $('bMap').setAttribute('aria-pressed', mapMode);
+  if (mapMode) { mapTarget.set(PC.x, 0, PC.z); camDist = 150; } else { camDist = 15; hoveredRoom = null; }
+  camera.far = mapMode ? 900 : 460; camera.updateProjectionMatrix(); scene.fog.far = mapMode ? 900 : 420; scene.fog.near = mapMode ? 400 : 120;
+}
+function travelTo(id){
+  const h = handles.get(id)?.h; if (!h) return;
+  if (vehicles.driving) exitCar();
+  const p = h.frontPos(); player.pos.set(p.x, groundAt(p.x, p.z, 1), p.z); player.vy = 0;
+  player.face = h.frame.yaw + Math.PI; camYaw = h.frame.yaw;
+  if (mapMode) toggleMap();
+}
+let openRoom = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+function openProfile(r){
+  game.event('profile', r.id);
+  openRoom = r;
+  $('crumb').textContent = `World map / ${r.name}`;
+  $('pHero').style.setProperty('--c', r.color);
+  $('pName').textContent = r.name; $('pWho').textContent = r.who || r.owner || '';
+  $('pTag').textContent = r.tagline || ''; $('pAbout').textContent = r.about || '';
+  $('pFacts').innerHTML = (r.facts || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+  $('pFacts').style.display = r.facts?.length ? '' : 'none';
+  $('pCta').textContent = r.cta?.[0] || 'Visit'; $('pCta').href = r.cta?.[1] || '#'; $('pCta').style.display = r.cta?.[1] ? '' : 'none';
+  $('pContact').textContent = `Contact ${r.owner || 'owner'}`;
+  $('pShareBox').style.display = 'none';
+  renderMore(r, null);
+  renderVotes();
+  $('profile').style.display = 'block';
+  history.replaceState(null, '', '#/p/' + r.id);
+  keys.clear();
+  if (LIVE) loadDetail(r);
+}
+async function loadDetail(r){
+  const d = await fetch('api/rooms/' + r.id).then(x => x.ok ? x.json() : null).catch(() => null);
+  if (!d || openRoom !== r) return;
+  r.net = d.net; r.myVote = d.myVote; r.bookmarked = d.bookmarked;
+  renderVotes(); renderMore(r, d);
+}
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+let profTab = 'story', profTabRoom = null;
+function renderMore(r, d){
+  $('pBookmark').textContent = r.bookmarked ? '★ Bookmarked' : '☆ Bookmark';
+  $('pBookmark').style.display = LIVE ? '' : 'none';
+  $('pFollow').textContent = projects.isFollowing(r.id) ? '✓ Following' : '+ Follow'; $('pFollow').setAttribute('aria-pressed', projects.isFollowing(r.id));
+  if (profTabRoom !== r.id) { profTab = 'story'; profTabRoom = r.id; }
+  const pj = projects.tabs(r, d, { isMine: x => x.id === 'my-room' || (LIVE && x.id === me.room?.slug), demo: !LIVE && DEMO.some(x => x.id === r.id), net: netVotes(r),
+    collectionUrl: code => `${location.origin}${location.pathname}#/c/${code}`, openCollection });
+  const work = [], community = [];
+  if (r.featured?.length) work.push(`<div><h4>Featured work</h4><ul>${r.featured.map(f => `<li>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a>` : esc(f.title)}<small>${esc(f.description || '')}</small></li>`).join('')}</ul></div>`);
+  if (d?.updates?.length) work.push(`<div><h4>Launch updates</h4><ul>${d.updates.slice(0, 5).map(u => `<li>${esc(u.text)}${u.url ? ` <a href="${esc(u.url)}" target="_blank" rel="noopener">link</a>` : ''}<small>${ago(u.created_at)}</small></li>`).join('')}</ul></div>`);
+  if (!work.length) work.push(`<div><small>${esc(r.name)} has not listed featured work yet.${r.cta?.[1] ? ` <a href="${esc(r.cta[1])}" target="_blank" rel="noopener">Visit the project</a>.` : ''}</small></div>`);
+  work.push(`<div><button data-tab="demo">▶ Try the demo</button></div>`);
+  community.push(pj.community);
+  if (d?.neighbors?.length) community.push(`<div><h4>Next door</h4><div class="row">${d.neighbors.map(n => `<button data-go="${esc(n)}">${esc(handles.get(n)?.h.room.name || n)}</button>`).join('')}</div></div>`);
+  if (LIVE) community.push(`<div><h4>Guestbook</h4><div class="row"><input id="gbText" maxlength="280" placeholder="Leave a note for ${esc(r.owner || r.name)}"><button id="gbSign">Sign</button></div>
+    <ul style="margin-top:8px">${(d?.guestbook || []).slice(0, 8).map(g => `<li>${esc(g.text)}<small>${esc(g.name || g.username || 'Visitor')} · ${ago(g.created_at)}</small></li>`).join('') || '<li><small>No notes yet. Be the first.</small></li>'}</ul></div>`);
+  const sup = backpack.supporters(r.id), have = backpack.coins(game.status());
+  const support = `<div><h4>Support ${esc(r.name)}</h4>
+      <div class="row" id="supAmt">${[5, 10, 25, 50].map((n, i) => `<button data-amt="${n}" aria-pressed="${i === 1}">${n} coins</button>`).join('')}</div>
+      <div class="row" style="margin-top:8px"><input id="supNote" maxlength="80" placeholder="Add a note for ${esc(r.owner || r.name)} (optional)"><button id="supSend" class="cta" style="border:0">Send coins</button></div>
+      <small style="color:#9aa4ae">You have ${have} coins. Earn them by collecting vibes, finding islands, finishing quests, fishing and selling what you catch.</small>
+      <h4 style="margin-top:12px">Supporter wall</h4><ul>${sup.list.slice(0, 6).map(d => `<li>You gave ${d.amount} coins${d.note ? `: "${esc(d.note)}"` : ''}<small>${ago(d.at)}</small></li>`).join('') || '<li><small>No supporters yet. Be the first.</small></li>'}</ul>
+      ${sup.total ? `<small style="color:#9aa4ae">${sup.total} coins from you so far.</small>` : ''}</div>`;
+  const TABS = [['story', 'Story', pj.story], ['work', 'Work', work.join('')], ['demo', 'Demo', pj.demo], ['community', 'Community', community.join('')], ['support', 'Support', support]];
+  $('pMore').className = 'more';
+  $('pMore').innerHTML = `<div class="ptabs" role="tablist">${TABS.map(([id, n]) => `<button role="tab" data-ptab="${id}" aria-selected="${id === profTab}">${n}</button>`).join('')}</div>`
+    + TABS.map(([id, , html]) => `<div class="ppane" data-pane="${id}" ${id === profTab ? '' : 'hidden'}>${html}</div>`).join('');
+  const box = $('pMore');
+  const showTab = id => { profTab = id; box.querySelectorAll('[data-ptab]').forEach(b => b.setAttribute('aria-selected', b.dataset.ptab === id)); box.querySelectorAll('[data-pane]').forEach(p => p.hidden = p.dataset.pane !== id); if (id === 'demo') pj.loadDemo(box); };
+  box.querySelectorAll('[data-ptab]').forEach(b => b.onclick = () => showTab(b.dataset.ptab));
+  box.querySelectorAll('button[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  if (profTab === 'demo') pj.loadDemo(box);
+  pj.bind(box, () => renderMore(r, d));
+  { let amt = 10;
+    box.querySelectorAll('[data-amt]').forEach(b => b.onclick = () => { amt = +b.dataset.amt; box.querySelectorAll('[data-amt]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    $('supSend').onclick = () => {
+      const thanks = backpack.donate(r, amt, $('supNote').value.trim(), game.status());
+      if (!thanks) { toast(`You need ${amt} coins. You have ${backpack.coins(game.status())}.`, 3500); return; }
+      game.event('support', r.id); game.sfx.quest(); game.burst(player.pos, 18, '#F2C06B');
+      toast(`${thanks.from}: "${thanks.text}"`, 6000); renderMore(r, d);
+    }; }
+  box.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const h = handles.get(b.dataset.go)?.h; if (h) { closeProfile(); travelTo(h.id); openProfile(h.room); } });
+  const sign = $('gbSign'); if (sign) sign.onclick = async () => {
+    const text = $('gbText').value.trim(); if (!text) return;
+    const res = await fetch('api/rooms/' + r.id + '/guestbook', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }) });
+    if (res.status === 401) return toast('Sign in (My room) to sign the guestbook.');
+    if (!res.ok) return toast((await res.json().catch(() => ({}))).error || 'Could not sign right now.');
+    toast('Signed. Thanks for visiting!'); loadDetail(r); game.event('guestbook', r.id);
+  };
+}
+// a shared collection: a list of rooms anyone can open from a link (#/c/...)
+function openCollection(col){
+  let p = $('collection');
+  if (!p) { p = document.createElement('div'); p.id = 'collection'; document.body.appendChild(p); }
+  const rooms = col.ids.map(id => handles.get(id)?.h.room).filter(Boolean);
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><b style="font-size:17px">${esc(col.name)}</b><button id="colClose" aria-label="Close">×</button></div>
+    <small style="color:var(--g-muted)">A collection of ${rooms.length} Vibe Tribe rooms</small>
+    <div style="display:grid;gap:6px;margin-top:10px">${rooms.map(r => `<button data-colgo="${esc(r.id)}" style="text-align:left"><b>${esc(r.name)}</b><br><small style="color:var(--g-muted)">${esc(r.tagline || '')}</small></button>`).join('') || '<small>These rooms are not on the map any more.</small>'}</div>`;
+  p.style.display = 'block';
+  p.querySelector('#colClose').onclick = () => { p.style.display = 'none'; };
+  p.querySelectorAll('[data-colgo]').forEach(b => b.onclick = () => { const h = handles.get(b.dataset.colgo)?.h; if (h) { p.style.display = 'none'; travelTo(h.id); openProfile(h.room); } });
+}
+const shareUrl = r => LIVE ? `${location.origin}/p/${r.id}` : `${location.origin}${location.pathname}#/p/${r.id}`;
+$('pShare').onclick = () => {
+  const r = openRoom, u = shareUrl(r), t = encodeURIComponent(`${r.name}: ${r.tagline || ''} · on Vibe Tribe`), e = encodeURIComponent(u), box = $('pShareBox');
+  if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+  box.innerHTML = `<div class="row">
+      <a href="https://twitter.com/intent/tweet?text=${t}&url=${e}" target="_blank" rel="noopener">X</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=${e}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://wa.me/?text=${t}%20${e}" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=${e}" target="_blank" rel="noopener">Facebook</a>
+      <button id="shCopy">Copy link</button></div>
+    ${LIVE ? `<div class="row"><img src="api/qr.svg?text=${e}" alt="QR code for ${esc(r.name)}" width="120" height="120" style="border-radius:6px"><small style="color:#9aa4ae">Scan to open this profile.<br>${esc(u)}</small></div>` : ''}
+    <div><h4>Embed on your site</h4><textarea class="embed" readonly>&lt;iframe src="${esc(u)}" width="720" height="480" style="border:0;border-radius:12px" title="${esc(r.name)} on Vibe Tribe"&gt;&lt;/iframe&gt;</textarea></div>`;
+  box.style.display = 'grid';
+  $('shCopy').onclick = () => $('copyLink').click();
+};
+$('pBookmark').onclick = async () => {
+  const r = openRoom, res = await fetch('api/rooms/' + r.id + '/bookmark', { method: 'POST' });
+  if (res.status === 401) return toast('Sign in (My room) to bookmark islands.');
+  const j = await res.json().catch(() => ({})); r.bookmarked = !!j.bookmarked; renderMore(r, null); loadDetail(r);
+  toast(r.bookmarked ? 'Bookmarked.' : 'Bookmark removed.');
+};
+$('pFollow').onclick = () => { if (!openRoom) return; const on = projects.toggleFollow(openRoom); $('pFollow').textContent = on ? '✓ Following' : '+ Follow'; $('pFollow').setAttribute('aria-pressed', on); if (on) toast(`Following ${openRoom.name}. Their news shows up in your phone.`, 3000); };
+function closeProfile(){ if (!openRoom) return; projects.stopIntro(); $('profile').style.display = 'none'; openRoom = null; history.replaceState(null, '', location.pathname + location.search); }
+function renderVotes(){
+  const v = LIVE ? openRoom.myVote || 0 : votes[openRoom.id] || 0;
+  $('up').setAttribute('aria-pressed', v === 1); $('down').setAttribute('aria-pressed', v === -1);
+  const n = netVotes(openRoom), t = tilesFor(n);
+  $('pNet').textContent = `${n} net votes · ${t} ${t === 1 ? 'tile' : 'tiles'} high`;
+}
+async function vote(d){
+  const r = openRoom, h = handles.get(r.id)?.h, before = tilesFor(netVotes(r));
+  if (LIVE) {   // one vote per member, stored on the server; the tower change also reaches every open map
+    const value = (r.myVote || 0) === d ? 0 : d;
+    const res = await fetch('api/rooms/' + r.id + '/vote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ value }) });
+    if (res.status === 401) return toast('Sign in (My room) to vote. One vote per member.');
+    if (!res.ok) return toast('Vote failed, try again.');
+    const j = await res.json(); if (value === 1) game.event('vote', r.id); r.net = j.net; r.myVote = j.myVote; renderVotes(); applyTiles(r.id, j.tiles, j.net, true);
+    return;
+  }
+  votes[r.id] = (votes[r.id] || 0) === d ? 0 : d; store.set('vt-votes', votes); renderVotes();
+  if (votes[r.id] === 1) game.event('vote', r.id);
+  const after = tilesFor(netVotes(r));
+  if (h && after !== before) {
+    h.setTiles(after, true);
+    toast(after > before ? `${netVotes(r)} net votes · ${after} tiles high. ${r.name} just grew.` : `${r.name} dropped to ${after} ${after === 1 ? 'tile' : 'tiles'}.`);
+  }
+}
+$('up').onclick = () => vote(1); $('down').onclick = () => vote(-1);
+$('closeProfile').onclick = closeProfile;
+$('pContact').onclick = () => toast(`Messages to ${openRoom.owner} would go to their inbox here.`);
+$('copyLink').onclick = async () => { const url = shareUrl(openRoom); try { await navigator.clipboard.writeText(url); toast('Profile link copied: ' + url); } catch { toast(url, 6000); } };
+$('bMap').onclick = toggleMap; $('bBuild').onclick = openBuilder; $('bAvatar').onclick = () => toggleAvatar();
+function goToCenter(){
+  const to = PC.clone().add(new V3(0, 0, 15));
+  shuttle(to, Math.PI, 'Back at Tribe Center.');
+  if (mapMode) toggleMap();
+}
+$('bCenter').onclick = () => goToCenter();
+$('bAdmin').onclick = () => flow.open('admin');
+function applyTiles(slug, tiles, net, mine){
+  const h = handles.get(slug)?.h; if (!h) return;
+  const before = h.tiles; h.room.net = net;
+  if (tiles !== before) { h.setTiles(tiles, true); toast(tiles > before ? `${h.room.name} grew to ${tiles} tiles high.` : `${h.room.name} dropped to ${tiles} ${tiles === 1 ? 'tile' : 'tiles'}.`); }
+  if (openRoom?.id === slug) { openRoom.net = net; renderVotes(); }
+}
+let toastT;
+function toast(msg, ms = 3500){ const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => t.style.display = 'none', ms); }
+
+// ------------------------------------------------------------------ interactions
+let nearest = null;
+function interact(){ if (openRoom) return closeProfile(); if (nearest) nearest.action(); }
+function shuttle(to, faceYaw, msg){
+  if (vehicles.driving) vehicles.exit(() => true);   // fast travel leaves the boat moored where it is
+  const f = $('fade'); f.style.opacity = 1;
+  game.sfx.click();
+  setTimeout(() => { player.pos.set(to.x, groundAt(to.x, to.z, 5), to.z); player.vy = 0; player.face = faceYaw; camYaw = faceYaw + Math.PI; f.style.opacity = 0; toast(msg); game.event('shuttle', 'ride'); }, 350);
+}
+function exitCar(){
+  const spot = vehicles.exit(p => { const g = islands.landHeight(p.x, p.z); return g > 0 && !blocked(p.x, p.z, g); });
+  if (!spot) return toast('Steer closer to a shore or a bridge to get out.', 2200);
+  player.pos.set(spot.x, groundAt(spot.x, spot.z, 3), spot.z); player.vy = 0;
+}
+function setNight(on){
+  night = on;
+  const sky = new THREE.Color(on ? '#1c2440' : '#cfe8ef');
+  scene.background = sky; scene.fog.color = sky; document.body.style.background = sky.getStyle();
+  hemi.intensity = on ? 0.35 : 1.5; sun.intensity = on ? 0.25 : 2.6; sun.color.set(on ? '#9fb4ff' : '#fff4e0');
+  toast(on ? 'Good night.' : 'Good morning!');
+}
+function findNearest(){
+  if (activities.isActive()) return activities.reelAction(player);
+  if (vehicles.driving) return { label:'Get off the boat', action: exitCar };
+  let best = null, bd = 1e9;
+  // ring: measure from a circle of that radius round p (e.g. the fountain's rim) instead of its centre
+  const consider = (p, r, label, action, ring = 0) => { const d = Math.max(0, Math.hypot(p.x - player.pos.x, p.z - player.pos.z) - ring); if (d < r && d < bd) { bd = d; best = { label, action }; } };
+  for (const { h } of handles.values()) {
+    if (Math.abs(h.center.x - player.pos.x) > 30 || Math.abs(h.center.z - player.pos.z) > 30) continue;
+    const r = h.room;
+    if (h.mine) consider(h.mainframePos(), 3.6, 'Edit my room', () => flow.open('mine'));
+    else { consider(h.mainframePos(), 3.6, `Open ${r.name} profile`, () => openProfile(r)); consider(h.ownerPos(), 2.6, `Talk to ${r.owner}`, () => { openProfile(r); projects.speak(r); });
+      if (h.doorPos && !h.inBuilding) consider(h.doorPos(), 2.6, `${r.name} · walk in, or press E for the profile`, () => openProfile(r)); }
+    const home = h.home;
+    if (home) {
+      consider(home.deskWorld(), 1.8, 'Use your computer', () => flow.open('mine'));
+      const bdw = home.bedWorld(); if (bdw) consider(bdw, 2, night ? 'Wake up' : 'Sleep until night', () => setNight(!night));
+    }
+  }
+  for (const v of vendingSpots) consider(v.pos, 1.9, cola.isHolding() ? 'Finish your Vibe-Cola first' : 'Buy a Vibe-Cola', () => {
+    if (!cola.buy(v.machine)) return;
+    game.xp(3); toast('Vibe-Cola! Ice cold.', 1800);
+  });
+  for (const s of activities.spots()) consider(s.pos, s.radius, s.label, () => activities.start(s, player));
+  for (const a of plazaActions) consider(a.pos, a.radius, a.label, () => (placeAct(a.action) || ({
+    welcome: () => toast('Tribe Center: every island around you is a project. Cross a bridge, walk into an HQ and click its mainframe. Each flag here is one island; the ring grows as new rooms are approved.', 7000),
+    search: () => toggleSearch(true), tour: () => toggleTour(), join: () => flow.open('mine'),
+    'to-hq': () => shuttle(HQ.dock, Math.atan2(-HQ_DIR.x, -HQ_DIR.z) + Math.PI, `Welcome to ${HQ_NAME}. Walk into the hall to see the servers.`),
+    'to-plaza': () => shuttle(SHUTTLE_PLAZA.clone().addScaledVector(HQ_DIR, -3), Math.atan2(HQ_DIR.x, HQ_DIR.z), 'Back at Tribe Center.'),
+    'hq-desk': () => toast(`${HQ_NAME}: ${[...handles.values()].length} islands on the map, ${Math.max(1, online)} online. Every room here was built by an agent through MCP, an API key, or a PDF brief and a PNG.`, 7000),
+    'hq-screen': () => flow.open('mine'),
+    'to-arcade': () => shuttle(ARC.dock, Math.atan2(-ARC_DIR.x, -ARC_DIR.z) + Math.PI, 'Welcome to the Vibe Arcade! Walk up to a machine and press E.'),
+    'from-arcade': () => shuttle(SHUTTLE_ARC.clone().addScaledVector(ARC_DIR, -3), Math.atan2(ARC_DIR.x, ARC_DIR.z), 'Back at Tribe Center.'),
+    'play:dash': () => arcadeUI.open('dash'), 'play:snake': () => arcadeUI.open('snake'), 'play:breakout': () => arcadeUI.open('breakout'), 'play:pong': () => arcadeUI.open('pong'),
+    claw: () => { if (!ready('claw', 4)) return; game.sfx.click(); const win = Math.random() < 0.35;
+      setTimeout(() => { if (win) { game.sfx.quest(); game.burst(player.pos, 24, '#ff7cc0'); game.xp(20); addTickets(5); const pl = backpack.randomPlush(); backpack.add(pl); toast(`The claw grabbed ${ITEMS[pl].name}! It's in your backpack. +20 XP · +5 tickets`); } else toast('So close! It slipped out of the claw.'); }, 900); },
+    wheel: () => { if (!ready('wheel', 15)) return; const prizes = [5, 5, 10, 10, 20, 50], p = prizes[Math.floor(Math.random() * prizes.length)];
+      game.sfx.discover(); setTimeout(() => { addTickets(p); game.xp(p); game.burst(player.pos, 20, '#F2C06B'); if (p === 50) backpack.add('golden-ticket'); toast(`The wheel stopped on ${p}! +${p} tickets · +${p} XP${p === 50 ? ' · a Golden ticket for your backpack' : ''}`); }, 1200); },
+    hoops: () => { if (!ready('hoops', 6)) return; const n = 3 + Math.floor(Math.random() * 13); addTickets(n); game.xp(n); game.sfx.vibe(); toast(`You sank ${n} baskets! +${n} tickets`); },
+    dance: () => { if (!ready('dance', 10)) return; emoteT = 3; game.burst(player.pos, 30, '#4ff0ff'); game.xp(10); game.sfx.level(); toast('Nice moves! +10 XP'); },
+    wish: () => { if (!ready('wish', 3)) return;
+      if (!backpack.spend(1, game.status())) { toast('You need a coin to make a wish. Collect vibes, find islands or finish quests to earn coins.', 4500); return; }
+      game.sfx.clink();
+      const T = plaza.wish(player.pos);
+      const wishes = ['10 more votes for every island', 'a bug-free deploy', 'an agent that writes the tests', 'your island on the front page', 'a bigger room', 'infinite Vibe-Cola', 'the buildathon trophy'];
+      setTimeout(() => { game.sfx.splash(); game.xp(2); toast(`Plop! You wished for ${wishes[Math.floor(Math.random() * wishes.length)]}. +2 XP`, 3200); }, T * 1000); },
+    prizes: () => { const pr = PRIZES.find(x => tickets >= x.cost);
+      if (!pr) { toast(`You have ${tickets} tickets. Prizes start at ${PRIZES.at(-1).cost}: play the machines to win more.`, 4000); return; }
+      const id = pr.id === 'plush' ? backpack.randomPlush() : pr.id; addTickets(-pr.cost); backpack.add(id); game.sfx.quest(); game.burst(player.pos, 18, '#F2C06B');
+      toast(`Traded ${pr.cost} tickets for ${ITEMS[id].name}. It's in your backpack (I).`, 4000); },
+    goal: () => { if (!ready('goal', 1)) return; const r = backpack.addToGoal(10, game.status());
+      if (!r) { toast(`The goal takes 10 coins at a time. You have ${backpack.coins(game.status())}. Fish, collect vibes or sell catches for more.`, 4500); return; }
+      game.event('goal'); game.sfx.clink(); renderStats();
+      if (r !== 'ok') { toast(`Goal reached: ${r}! Fireworks over the arch!`, 5000); fireworks.show(PC.clone().setY(L + 1), 12); game.xp(50); }
+      else { const g = backpack.goal(); toast(`+10 coins to "${g.name}": ${g.raised} of ${g.target}.`, 3000); } },
+    scores: () => { const sc = arcadeUI.scores(); toast(`Tickets: ${tickets} · Best: Dash ${sc.dash || 0} · Snake ${sc.snake || 0} · Breakout ${sc.breakout || 0} · Pong ${sc.pong || 0}`, 6000); },
+  })[a.action])(), a.ring);
+  for (const s of islands.openSigns())
+    consider(s.position, 23, 'Read the buoy', () => (game.event('buoy', 'read'), toast)(LIVE ? 'Open island. Join, pay the $10 listing and let your agent build your room (MCP, API key, or PDF brief + transparent PNG). Once an admin approves it, your island rises here.' : 'Open island. A project’s island appears here once an admin approves it. Open My room (R) to build yours, or have your agent send it by MCP or API key.', 7000));
+  if (!best) { const c = vehicles.nearest(player.pos); if (c) best = { label: 'Take the boat', action: () => { vehicles.enter(c); game.event('boat', 'ride'); toast('W/S throttle, A/D steer, Space to slow down, E to get off at a shore or bridge.', 3500); } }; }
+  return best;
+}
+$('prompt').onclick = interact;
+
+// avatar editor
+{ const row = $('apBodies');
+  AVATARS.forEach((id, i) => { const b = document.createElement('button'); b.textContent = NAMES[id] || id; b.onclick = () => { setAvatar(i); markBody(); }; row.appendChild(b); });
+  $('apHue').oninput = e => { look.hue = +e.target.value; store.set('vt-look', look); paintCharacter(player.obj, look.hue, look.sat); };
+  $('apSat').oninput = e => { look.sat = +e.target.value / 100; store.set('vt-look', look); paintCharacter(player.obj, look.hue, look.sat); };
+  $('apDone').onclick = () => toggleAvatar(false); }
+function markBody(){ [...$('apBodies').children].forEach((b, i) => b.setAttribute('aria-pressed', i === look.body)); }
+function toggleAvatar(force){
+  avatarOpen = force ?? !avatarOpen; $('avatarPanel').style.display = avatarOpen ? 'block' : 'none';
+  $('apHue').value = look.hue; $('apSat').value = Math.round(look.sat * 100); markBody();
+  if (avatarOpen) { camDist = 6; camPitch = 0.25; camYaw = player.face; } else camDist = 15;
+}
+
+// ------------------------------------------------------------------ live: presence, votes, new islands, launch updates (server-sent events)
+function pushTicker(text, slug){
+  tick.unshift({ text, slug }); tick.length = Math.min(tick.length, 4);
+  renderStats();
+  $('ticker').innerHTML = tick.map((e, i) => `<div data-i="${i}">${esc(e.text)}</div>`).join('');
+  $('ticker').querySelectorAll('div').forEach(d => d.onclick = () => { const e = tick[+d.dataset.i]; const h = e.slug && handles.get(e.slug)?.h; if (h) { travelTo(h.id); openProfile(h.room); } });
+}
+if (LIVE) {
+  for (const e of [...serverWorld.events].reverse().slice(-4)) pushTicker(e.text, e.slug);
+  online = serverWorld.online; renderStats();
+  async function refetch(){ serverWorld = await fetch('api/world').then(r => r.json()); renderWorld(); }
+  let es = null;
+  const handlers = [];
+  const on = (name, fn) => { handlers.push([name, fn]); es?.addEventListener(name, ev => fn(JSON.parse(ev.data))); };
+  function connectLive(){
+    if (es || document.hidden) return;
+    es = new EventSource('api/live');
+    for (const [name, fn] of handlers) es.addEventListener(name, ev => fn(JSON.parse(ev.data)));
+  }
+  function dropLive(){ es?.close(); es = null; }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) dropLive(); else { connectLive(); refetch(); } });
+  addEventListener('pagehide', dropLive);
+  on('hello', d => { online = d.online; renderStats(); });
+  on('presence', d => { online = d.online; renderStats(); });
+  on('votes', d => applyTiles(d.slug, d.tiles, d.net));
+  on('room', async d => {
+    if (d.kind === 'arrival') growIds.add(d.slug);
+    await refetch();
+    if (d.kind === 'arrival') { const h = handles.get(d.slug)?.h; toast(`New island: ${h?.room.name || d.slug} just moved in!`, 5000); pushTicker(`New island: ${h?.room.name || d.slug}`, d.slug); }
+  });
+  on('update', d => { const n = handles.get(d.slug)?.h.room.name || d.slug; pushTicker(`${n}: ${d.text}`, d.slug); toast(`Launch update · ${n}: ${d.text}`, 5000); });
+  on('guestbook', d => { if (openRoom?.id === d.slug) loadDetail(openRoom); });
+  on('queue', d => { if (me.user?.role === 'admin') $('bAdminN').textContent = d.pending || ''; });
+  if (me.user?.role === 'admin' && me.pending) $('bAdminN').textContent = me.pending;
+  if (!me.user) $('bBuildL').textContent = 'Join and build';
+  connectLive();
+}
+
+// search by name, skill, industry or country
+const searchBox = $('search');
+function toggleSearch(force){
+  const show = force ?? searchBox.style.display !== 'block';
+  searchBox.style.display = show ? 'block' : 'none';
+  if (show) { $('q').value = ''; renderResults(''); setTimeout(() => $('q').focus(), 0); }
+}
+function renderResults(q){
+  q = q.toLowerCase().trim();
+  const rooms = [...handles.values()].map(v => v.h.room).filter(r => !q || [r.name, r.tagline, r.about, r.who, r.category, r.location, r.owner].join(' ').toLowerCase().includes(q));
+  $('results').innerHTML = rooms.map(r => `<button data-id="${esc(r.id)}"><b>${esc(r.name)}</b> <small>${esc([r.category, r.location || r.who].filter(Boolean).join(' · '))}</small><br><small>${esc(r.tagline || '')}</small></button>`).join('') || '<small style="color:#9aa4ae">No island matches that yet.</small>';
+  $('results').querySelectorAll('button').forEach(b => b.onclick = () => { toggleSearch(false); const h = handles.get(b.dataset.id)?.h; travelTo(h.id); openProfile(h.room); });
+}
+$('q').oninput = e => renderResults(e.target.value);
+$('q').onkeydown = e => { if (e.key === 'Escape') toggleSearch(false); if (e.key === 'Enter') $('results').querySelector('button')?.click(); };
+$('bSearch').onclick = () => toggleSearch();
+
+// a guided tour: hop island to island with a caption
+let tour = null;
+function toggleTour(){
+  if (tour) { clearInterval(tour); tour = null; $('bTour').setAttribute('aria-pressed', false); toast('Tour ended.'); return; }
+  const stops = [...handles.values()].map(v => v.h).filter(h => !h.mine).sort((a, b) => Math.atan2(a.center.z - PC.z, a.center.x - PC.x) - Math.atan2(b.center.z - PC.z, b.center.x - PC.x));
+  let i = 0; closeProfile();
+  const step = () => { if (!stops.length) return; const h = stops[i++ % stops.length]; travelTo(h.id); toast(`${h.room.name} · ${h.room.tagline || ''}`, 5600); };
+  game.event('tour', 'go');
+  step(); tour = setInterval(step, 6500); $('bTour').setAttribute('aria-pressed', true);
+}
+$('bTour').onclick = toggleTour;
+$('bRandom').onclick = () => { const hs = [...handles.values()].map(v => v.h).filter(h => !h.mine); const h = hs[Math.floor(Math.random() * hs.length)]; if (h) { travelTo(h.id); openProfile(h.room); } };
+// snapshot of the map as a PNG
+let snapRequested = false;
+$('bSnap').onclick = () => { snapRequested = true; };
+
+// ------------------------------------------------------------------ the phone (P): map, islands, games, quests, travel, news, camera, settings
+const phone = createPhone({
+  sfx: game.sfx,
+  greeting: () => { const h = new Date().getHours(); return `${h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening'} · Lv ${game.status().level}`; },
+  islands: () => gameIslands,
+  bridges: () => mapLinks,
+  world: () => ({ PC, shore: SHORE, open: mapOpen.map(c => cellCenter(c)) }),
+  heading: () => Math.atan2(player.pos.x - camera.position.x, -(player.pos.z - camera.position.z)),
+  player: () => player.pos,
+  life: b => activities.render(b, { goPlace: id => { phone.toggle(false); id === 'center' ? goToCenter() : PLACES[id]?.go(); } }),
+  following: () => projects.following().map(id => handles.get(id)?.h.room).filter(Boolean),
+  meetups: () => projects.rsvps().map(e => ({ ...e, name: handles.get(e.room)?.h.room.name || e.room, when: projects.when(e.at), until: projects.until(e.at) })),
+  places: () => [...Object.values(PLACES).map(p => ({ id: p.id, name: p.name, short: p.short, color: p.color, x: p.center.x, z: p.center.z })), { id: 'hq', name: HQ_NAME, short: 'AI', color: '#2c3039', x: HQ_CENTER.x, z: HQ_CENTER.z }, { id: 'arcade', name: 'Vibe Arcade', short: '★', color: '#ff4fa3', x: ARC_CENTER.x, z: ARC_CENTER.z }],
+  travel: id => id === 'tribe-center' ? goToCenter() : travelTo(id),
+  goPlace: id => PLACES[id] ? PLACES[id].go() : ({
+    center: () => goToCenter(),
+    hq: () => shuttle(HQ.dock, Math.atan2(-HQ_DIR.x, -HQ_DIR.z) + Math.PI, `Welcome to ${HQ_NAME}.`),
+    arcade: () => shuttle(ARC.dock, Math.atan2(-ARC_DIR.x, -ARC_DIR.z) + Math.PI, 'Welcome to the Vibe Arcade!'),
+    mine: () => { const id = LIVE ? me.room?.slug : 'my-room'; if (id && handles.has(id)) travelTo(id); else flow.open('mine'); },
+  })[id]?.(),
+  rooms: () => [...handles.values()].map(v => v.h.room).filter(r => r.id !== 'my-room').map(r => ({ ...r, net: netVotes(r) })).sort((a, b) => b.net - a.net),
+  visit: id => { const h = handles.get(id)?.h; if (h) { travelTo(id); openProfile(h.room); } },
+  backpack: b => backpack.render(b, { status: () => game.status(), tickets: () => tickets, use: id => { if (id === 'laptop') { phone.toggle(false); laptop.toggle(true); } },
+    roomNames: () => [...handles.values()].map(v => v.h.room).filter(r => r.id !== 'my-room').map(r => ({ id: r.id, name: r.name, color: r.color })) }),
+  scores: () => arcadeUI.scores(), tickets: () => tickets, play: k => arcadeUI.open(k),
+  status: () => game.status(), online: () => Math.max(1, online), feed: () => tick,
+  snap: () => { snapRequested = true; },
+  settings: () => ({ sound: !game.muted, night }),
+  toggleSound: () => $('bSound').click(), toggleNight: () => setNight(!night),
+  avatar: () => toggleAvatar(true), myRoom: () => flow.open('mine'),
+});
+$('bPhone').onclick = () => phone.toggle();
+
+// ------------------------------------------------------------------ start (a shared link skips the intro: centred on the room, profile open)
+$('go').disabled = false; $('go').textContent = 'PRESS ANY KEY'; $('start').classList.add('ready');
+// opening cinematic: down from the sky, past AI HQ, the arcade, low over the islands, through the arch, behind you
+const behind = player.pos.clone().add(new V3(Math.sin(camYaw) * Math.cos(camPitch) * camDist, 1.3 + Math.sin(camPitch) * camDist, Math.cos(camYaw) * Math.cos(camPitch) * camDist));
+const intro = createIntro({ camera, PC, sfx: game.sfx, keyframes: [
+  { pos: PC.clone().add(new V3(60, 150, 210)), look: PC.clone() },
+  { pos: HQ_CENTER.clone().add(new V3(-70, 45, 70)), look: HQ_CENTER.clone().setY(12) },
+  { pos: PC.clone().add(new V3(70, 26, -60)), look: PC.clone().add(new V3(0, 4, -30)) },
+  { pos: ARC_CENTER.clone().add(new V3(60, 22, 40)), look: ARC_CENTER.clone().setY(6) },
+  { pos: PC.clone().add(new V3(-45, 10, 30)), look: PC.clone().add(new V3(0, 4, 0)) },
+  { pos: PC.clone().add(new V3(0, 4.2, -16)), look: PC.clone().add(new V3(0, 4.2, 0)) },
+  { pos: PC.clone().add(new V3(0, 4.0, 2)), look: PC.clone().add(new V3(0, 3.2, 20)) },
+  { pos: behind, look: player.pos.clone().setY(player.pos.y + 1.3) },
+], onDone: () => { started = true; camera.position.copy(behind); openFromHash(); } });
+function openFromHash(){
+  const cm = location.hash.match(/^#\/c\/(.+)$/); if (cm) { const col = projects.decode(cm[1]); if (col) openCollection(col); return; }
+  const m = location.hash.match(/^#\/p\/(.+)$/); const h = m && handles.get(m[1])?.h;
+  if (h) { travelTo(h.id); openProfile(h.room); }
+}
+$('go').onclick = () => {
+  if ($('go').disabled || intro.state !== 'title') return;
+  $('start').classList.add('gone'); setTimeout(() => $('start').style.display = 'none', 700);
+  game.unlock(); game.music(!game.muted); $('bSound').setAttribute('aria-pressed', !game.muted);
+  intro.start();
+};
+addEventListener('keydown', e => { if (intro.state === 'title' && !$('go').disabled) { e.preventDefault(); $('go').click(); } });
+$('start').addEventListener('pointerdown', e => { if (e.target.id !== 'go' && intro.state === 'title') $('go').click(); });
+$('bSound').onclick = () => { const m = !game.muted; game.setMuted(m); game.music(!m); $('bSound').setAttribute('aria-pressed', !m); };
+if (/^#\/p\//.test(location.hash)) { $('go').click(); intro.finish(); }   // shared links skip straight to the room
+addEventListener('hashchange', openFromHash);
+addEventListener('resize', () => { camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); labels.setSize(innerWidth, innerHeight); resizeRT(); });
+
+// ------------------------------------------------------------------ the drawn look: ink outlines, a little hatching, paper grain
+// The scene renders to a texture with a depth buffer; one full-screen pass draws ink lines where depth
+// or colour changes sharply, wobbles them like a hand-drawn animation and adds paper grain.
+const rt = new THREE.WebGLRenderTarget(1, 1, { depthTexture: new THREE.DepthTexture(1, 1), colorSpace: THREE.SRGBColorSpace });
+const ink = new THREE.ShaderMaterial({
+  uniforms: { tColor:{ value:rt.texture }, tDepth:{ value:rt.depthTexture }, res:{ value:new THREE.Vector2(1, 1) },
+    cNear:{ value:0.3 }, cFar:{ value:460 }, time:{ value:0 }, inkCol:{ value:new THREE.Color('#2b2633') } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+  fragmentShader: `
+    uniform sampler2D tColor; uniform sampler2D tDepth; uniform vec2 res; uniform float cNear; uniform float cFar; uniform float time; uniform vec3 inkCol;
+    varying vec2 vUv;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float invZ(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return (cFar + cNear - z * (cFar - cNear)) / (2.0 * cNear * cFar); }
+    void main(){
+      vec2 px = 1.0 / res;
+      float th = max(1.0, res.y / 1000.0);
+      vec2 cell = floor(vUv * res / 7.0);   // fixed wobble: sketchy lines without per-frame movement
+      vec2 uv = vUv + (vec2(hash(cell), hash(cell + 17.0)) - 0.5) * px * 1.6;
+      vec2 dx = vec2(px.x * th, 0.0), dy = vec2(0.0, px.y * th);
+      float w = invZ(uv);
+      float lap = (abs(invZ(uv - dx) + invZ(uv + dx) - 2.0 * w) + abs(invZ(uv + dy) + invZ(uv - dy) - 2.0 * w)) / max(w, 1e-6);
+      float depthEdge = smoothstep(0.04, 0.14, lap);
+      vec3 cl = texture2D(tColor, uv - dx).rgb, cr = texture2D(tColor, uv + dx).rgb, cu = texture2D(tColor, uv + dy).rgb, cd = texture2D(tColor, uv - dy).rgb;
+      float colEdge = smoothstep(0.10, 0.30, length(cl - cr) + length(cu - cd));
+      vec3 col = texture2D(tColor, vUv).rgb;
+      float sky = step(0.99999, texture2D(tDepth, vUv).x);
+      float fade = 1.0 - smoothstep(70.0, 230.0, 1.0 / w);
+      float edge = clamp(max(depthEdge, colEdge * 0.7), 0.0, 1.0) * fade * (1.0 - sky);
+      float l = dot(col, vec3(0.299, 0.587, 0.114));
+      float hatch = step(0.55, fract((gl_FragCoord.x + gl_FragCoord.y) / (5.0 * th))) * (1.0 - smoothstep(0.06, 0.2, l)) * (1.0 - sky) * fade;
+      col = mix(col, col * 0.7, hatch * 0.6);
+      col *= 0.965 + 0.05 * hash(floor(gl_FragCoord.xy / 1.5));
+      col = mix(col, inkCol, edge * 0.85);
+      gl_FragColor = vec4(col, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+  depthTest: false, depthWrite: false,
+});
+const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+{ const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), ink); q.frustumCulled = false; postScene.add(q); }
+function resizeRT(){ const w = Math.max(1, Math.floor(innerWidth * pixelRatio)), h = Math.max(1, Math.floor(innerHeight * pixelRatio)); rt.setSize(w, h); ink.uniforms.res.value.set(w, h); }
+resizeRT();
+
+// ------------------------------------------------------------------ view culling + adaptive resolution
+// Only what the camera is looking at, within DRAW_DIST, is drawn and animated. Behind you is empty.
+const drawers = [...document.querySelectorAll('.drawer')];
+const frustum = new THREE.Frustum(), projView = new THREE.Matrix4(), sphere = new THREE.Sphere();
+function inView(x, y, z, r, maxDist){
+  if (!mapMode && Math.hypot(x - camera.position.x, z - camera.position.z) > maxDist) return false;
+  sphere.center.set(x, y, z); sphere.radius = r;
+  return frustum.intersectsSphere(sphere);
+}
+let fpsT = 0, fpsN = 0;
+function adaptQuality(dt){
+  fpsT += dt; fpsN++;
+  if (fpsT < 1.5) return;
+  const fps = fpsN / fpsT; fpsT = 0; fpsN = 0;
+  if (fps < 40 && pixelRatio > 0.75) { pixelRatio = Math.max(0.75, pixelRatio - 0.25); renderer.setPixelRatio(pixelRatio); resizeRT(); }
+  else if (fps > 57 && pixelRatio < PR_MAX) { pixelRatio = Math.min(PR_MAX, pixelRatio + 0.25); renderer.setPixelRatio(pixelRatio); resizeRT(); }
+  if (fps < 28 && pixelRatio <= 0.75) sun.castShadow = false;
+}
+
+// ------------------------------------------------------------------ loop
+const clock = new THREE.Clock(), tmp = new V3();
+let frameNo = 0, emoteT = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  frameNo++;
+  if (frameNo % 3 === 0) renderer.shadowMap.needsUpdate = true;
+  let ix = 0, iz = 0;
+  const panelOpen = drawers.some(d => d.style.display === 'flex');
+  if (started && !openRoom && !mapMode && !avatarOpen && !panelOpen && !arcadeUI.isOpen() && !phone.isOpen() && !laptop.isOpen()) {
+    if (keys.has('w') || keys.has('arrowup')) iz += 1;
+    if (keys.has('s') || keys.has('arrowdown')) iz -= 1;
+    if (keys.has('a') || keys.has('arrowleft')) ix -= 1;
+    if (keys.has('d') || keys.has('arrowright')) ix += 1;
+  }
+  ix += stick.x; iz -= stick.y;
+  const actAnim = vehicles.driving ? null : activities.update(dt, player, Math.hypot(ix, iz) > 0.2 || keys.has(' '));
+  if (activities.isActive()) { ix = 0; iz = 0; }
+  const car = vehicles.driving;
+  if (car) {
+    vehicles.update(dt, { throttle: THREE.MathUtils.clamp(iz, -1, 1), steer: THREE.MathUtils.clamp(ix, -1, 1), brake: keys.has(' ') || touchJump });
+    touchJump = false;
+    player.pos.copy(car.o.position);
+    // sit in the boat, at the helm behind the middle seat, rocking with it
+    const h = car.heading, seatBack = -0.95;
+    player.obj.visible = true; player.obj.rotation.z = 0;
+    player.obj.position.set(car.o.position.x + Math.sin(h) * seatBack, car.o.position.y + 0.32, car.o.position.z + Math.cos(h) * seatBack);
+    player.obj.rotation.set(0, h, car.o.rotation.z);
+    play('drive'); player.mixer.update(dt);
+    if (Math.abs(car.speed) > 1.5) { let d = (car.heading + Math.PI) - camYaw; d = Math.atan2(Math.sin(d), Math.cos(d)); camYaw += d * Math.min(1, dt * 2.5); }
+    if (camDist < 11) camDist += (11 - camDist) * Math.min(1, dt * 3);
+  } else {
+    player.obj.visible = true;
+    const mag = Math.min(1, Math.hypot(ix, iz));
+    const run = keys.has('shift') || mag > 0.95 && stick.id !== null;
+    const speed = (run ? 8 : 4.4) * mag * (colaBoost > 0 ? 1.35 : 1);
+    if (mag > 0.05) {
+      const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw), rx = Math.cos(camYaw), rz = -Math.sin(camYaw);
+      let mx = fx*iz + rx*ix, mz = fz*iz + rz*ix; const l = Math.hypot(mx, mz); mx /= l; mz /= l;
+      const nx = player.pos.x + mx*speed*dt, nz = player.pos.z + mz*speed*dt;
+      if (!blocked(nx, player.pos.z, player.pos.y)) player.pos.x = nx;
+      if (!blocked(player.pos.x, nz, player.pos.y)) player.pos.z = nz;
+      const want = Math.atan2(mx, mz); let d = want - player.face; d = Math.atan2(Math.sin(d), Math.cos(d)); player.face += d * Math.min(1, dt*12);
+    }
+    if ((keys.has(' ') || touchJump) && player.ground && started && !openRoom) { player.vy = 8.6; player.ground = false; game.sfx.jump(); }
+    touchJump = false;
+    player.vy -= 24*dt; player.pos.y += player.vy*dt;
+    const g = groundAt(player.pos.x, player.pos.z, Math.max(player.pos.y, player.pos.y - player.vy*dt));
+    if (player.pos.y <= g) { player.pos.y = g; player.vy = 0; player.ground = true; } else if (player.pos.y > g + 0.05) player.ground = false;
+    player.obj.position.copy(player.pos); player.obj.position.y += activities.yOffset(); player.obj.rotation.y = player.face;
+    emoteT -= dt;
+    if (actAnim) play(actAnim); else play(!player.ground ? 'jump' : mag > 0.05 ? (run ? 'sprint' : 'walk') : emoteT > 0 ? 'emote-yes' : laptop.isOpen() ? 'holding-both' : phone.isOpen() || cola.isHolding() ? 'holding-right' : 'idle');
+    player.mixer.update(dt);
+  }
+
+  // camera
+  const focus = mapMode ? mapTarget : tmp.copy(player.pos).setY(player.pos.y + (car ? 1.6 : 1.3));
+  const pitch = mapMode ? 0.95 : camPitch;
+  const want = new V3(focus.x + Math.sin(camYaw)*Math.cos(pitch)*camDist, focus.y + Math.sin(pitch)*camDist, focus.z + Math.cos(camYaw)*Math.cos(pitch)*camDist);
+  if (!intro.update(dt)) { camera.position.lerp(want, Math.min(1, dt*8)); camera.lookAt(focus); }
+  camera.updateMatrixWorld(); projView.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(projView);
+  adaptQuality(dt);
+  sun.position.set(focus.x - 30, focus.y + 55, focus.z + 20); sun.target.position.copy(focus);
+
+  // rooms: owners, screens, rockets, growth, your house
+  for (const { h } of handles.values()) {
+    const vis = inView(h.center.x, 8, h.center.z, 20, DRAW_DIST) || h.home?.inside(player.pos);
+    h.root.visible = vis;
+    const inHouse = h.update(dt, t, player.pos, mapMode, mapMode && hoveredRoom === h, vis);
+    if (h.mine && h.home?.editing && !inHouse) { h.home.setEditing(false); $('bBuild').setAttribute('aria-pressed', false); }
+  }
+  for (const m of onAirMats) m.opacity = 0.55 + 0.45*(0.5 + 0.5*Math.sin(t*3.2));
+
+  nearest = started && !mapMode && !openRoom && !avatarOpen ? findNearest() : null;
+  const pr = $('prompt');
+  if (nearest) { pr.style.display = 'block'; pr.innerHTML = document.body.classList.contains('touch') ? nearest.label : `<kbd>E</kbd> ${nearest.label}`; } else pr.style.display = 'none';
+
+  islands.update(t, player.pos, mapMode);
+  for (const i of islands.islands.values()) i.group.visible = inView(i.x, 0, i.z, i.r + 4, DRAW_DIST + 30);
+  for (const c of vehicles.cars) c.o.visible = c === car || inView(c.o.position.x, 1, c.o.position.z, 3, DRAW_DIST);
+  for (const w of walkers) {
+    w.o.visible = inView(w.o.position.x, 1, w.o.position.z, 2, 120);
+    if (!w.goal) { w.wait -= dt; if (w.wait <= 0) { w.goal = wanderGoal(w); w.walk.reset().fadeIn(0.2).play(); w.idle.fadeOut(0.2); } }
+    else { const d = tmp.copy(w.goal).sub(w.o.position).setY(0), l = d.length();
+      if (l < 0.3) { w.goal = null; w.wait = w.route?.length ? 0 : 2 + rand()*5; w.idle.reset().fadeIn(0.2).play(); w.walk.fadeOut(0.2); }
+      else { d.multiplyScalar(Math.min(l, 2.2*dt)/l); w.o.position.add(d); w.o.position.y = groundAt(w.o.position.x, w.o.position.z, w.o.position.y); w.o.rotation.y = Math.atan2(d.x, d.z); } }
+    w.acc = (w.acc || 0) + dt;
+    if (w.o.visible && frameNo % 2 === 0) { w.mx.update(w.acc); w.acc = 0; }
+  }
+  for (const c of traffic) {   // cars brake for you; boats just bob along
+    const tang = new V3(-Math.sin(c.a) * c.dir, 0, Math.cos(c.a) * c.dir), toP = tmp.copy(player.pos).sub(c.o.position);
+    const along = toP.dot(tang), stop = !c.boat && along > 0 && along < 9 && Math.abs(toP.x*tang.z - toP.z*tang.x) < 2.2;
+    c.v = THREE.MathUtils.lerp(c.v ?? Math.abs(c.w), stop ? 0 : Math.abs(c.w), Math.min(1, dt * (stop ? 4 : 1.2)));
+    c.a += c.v * c.dir * dt;
+    c.o.position.set(PC.x + Math.cos(c.a)*c.r, c.boat ? Math.sin(t*2 + c.a)*0.08 : c.y, PC.z + Math.sin(c.a)*c.r);
+    c.o.rotation.y = Math.atan2(tang.x, tang.z);
+    c.o.visible = inView(c.o.position.x, 1, c.o.position.z, 3, DRAW_DIST);
+  }
+  plaza.update(t);
+  if (cola.update(dt, player)) { if (Math.random() < 0.4) { backpack.add('ring-pull'); setTimeout(() => toast('You kept the ring pull. It is in your backpack.', 2600), 2700); } colaBoost = 15; game.burst(player.pos, 16, '#3fd3c3'); toast('Ahh! Vibe rush: you run faster for 15 s.', 2600); }
+  colaBoost = Math.max(0, colaBoost - dt);
+  if (started) {
+    game.update(dt, t, player.pos, gameIslands, { hq: HQ_CENTER, arcade: ARC_CENTER, places: Object.values(PLACES).map(p => ({ x: p.center.x, z: p.center.z, color: p.color, short: p.short })) });
+    if (Math.abs(player.pos.x - PC.x) < 1.6 && Math.abs(player.pos.z - PC.z) < 0.7) game.event('arch', 'walk');
+  }
+  HQ.root.visible = mapMode || inView(HQ_CENTER.x, 10, HQ_CENTER.z, 45, 420);
+  { const far = Math.hypot(player.pos.x - PC.x, player.pos.z - PC.z) > 70; const b = $('bCenter'); if ((b.style.display === 'none') === far) b.style.display = far ? '' : 'none'; }
+  if (HQ.root.visible && HQ.update(dt, t, player.pos)) { game.event('hq', 'visit'); if (backpack.addOnce('hq', 'server-pin')) toast('The AI HQ team gave you a pin. It is in your backpack.', 3500); }
+  ARC.root.visible = mapMode || inView(ARC_CENTER.x, 6, ARC_CENTER.z, 32, 420);
+  if (ARC.root.visible) ARC.update(dt, t, player.pos);
+  fireworks.update(dt);
+  for (const p of Object.values(PLACES)) { p.root.visible = mapMode || inView(p.center.x, 6, p.center.z, p.radius, 460); if (p.root.visible) p.update(dt, t, player.pos); p.tick?.(dt, t, player.pos, game.sfx); }
+  for (const c of clouds.children) { c.position.x += c.userData.v*dt; if (c.position.x > 320) c.position.x = -260; }
+
+  ink.uniforms.cNear.value = camera.near; ink.uniforms.cFar.value = camera.far; ink.uniforms.time.value = t;
+  renderer.setRenderTarget(rt); renderer.render(scene, camera);
+  renderer.setRenderTarget(null); renderer.render(postScene, postCam);
+  if (snapRequested) { snapRequested = false; const a = document.createElement('a'); a.download = 'vibe-tribe-map.png'; a.href = renderer.domElement.toDataURL('image/png'); a.click(); backpack.addPhoto(renderer.domElement); toast('Snapshot saved, and added to the photos in your backpack.'); }
+  labels.render(scene, camera);
+});
+// ------------------------------------------------------------------ the laptop from your backpack
+let heldLaptop = null;
+const laptop = createLaptop({ store, sfx: game.sfx, toast,
+  games: () => { const sc = arcadeUI.scores(); return [['dash', 'Vibe Dash'], ['snake', 'Snake'], ['breakout', 'Breakout'], ['pong', 'Air hockey']].map(([id, name]) => ({ id, name, best: sc[id] || 0 })); },
+  play: k => arcadeUI.open(k),
+  agentInfo: () => ({ live: LIVE, mcp: location.origin + '/mcp', api: location.origin + '/api/v1/drafts' }),
+  whoami: () => (LIVE && me.user ? me.user.username || me.user.login : 'guest') || 'guest',
+  builder: () => openBuilder(),
+  onShip: title => { game.event('vibecode', title); game.burst(player.pos, 20, '#72C6BD'); toast(`Shipped "${title}". It is in Projects on your laptop.`, 3500); },
+  onToggle: on => {
+    keys.clear();
+    if (on && !heldLaptop && cache.laptop) { heldLaptop = spawn('laptop'); heldLaptop.rotation.y = Math.PI; toonify(heldLaptop); }
+    if (!heldLaptop || !player.obj) return;
+    if (on) { player.obj.add(heldLaptop); heldLaptop.scale.setScalar(1.15 / 2.1); heldLaptop.position.set(0, 0.27, 0.25); }   // in the character's own units, in front of the chest
+    else heldLaptop.removeFromParent();
+  } });
+if (window.chrome && CSS.supports('backdrop-filter', 'blur(1px)')) document.body.classList.add('lg-refract');
+window.__vt = { scene, player, handles, flow, vehicles, cola, backpack, phone, laptop, activities, PLACES, groundAt, islands, fireworks, openProfile, closeProfile, projects, openCollection, vendingSpots: () => vendingSpots, blocked };
+</script>
+</body>
+</html>

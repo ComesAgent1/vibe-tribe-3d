@@ -1,0 +1,3233 @@
+{
+  "units": "meters, +Y up, origin bottom-center",
+  "props": [
+    {
+      "id": "tribe_arch",
+      "room": "tribe-center",
+      "file": "tribe-center/tribe_arch.glb",
+      "size_m": [
+        3.078,
+        2.6,
+        0.786
+      ],
+      "tags": [
+        "landmark",
+        "arch",
+        "plaza"
+      ],
+      "author": "Vibe Tribe entrant (made in Blender for this project)",
+      "license": "Owned by the entrant, transferable",
+      "source": "tools/make_originals.py",
+      "animated": false
+    },
+    {
+      "id": "arch_stone",
+      "room": "tribe-center",
+      "file": "tribe-center/arch_stone.glb",
+      "size_m": [
+        2.485,
+        2.6,
+        0.453
+      ],
+      "tags": [
+        "landmark",
+        "arch",
+        "ancient"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/uS8wgBVxOL",
+      "animated": false
+    },
+    {
+      "id": "mainframe",
+      "room": "shared",
+      "file": "shared/mainframe.glb",
+      "size_m": [
+        0.591,
+        1.3,
+        0.827
+      ],
+      "tags": [
+        "mainframe",
+        "clickable",
+        "profile"
+      ],
+      "author": "Vibe Tribe entrant (made in Blender for this project)",
+      "license": "Owned by the entrant, transferable",
+      "source": "tools/make_originals.py",
+      "animated": false
+    },
+    {
+      "id": "computer_large",
+      "room": "shared",
+      "file": "shared/computer_large.glb",
+      "size_m": [
+        0.76,
+        1.4,
+        0.405
+      ],
+      "tags": [
+        "mainframe",
+        "computer",
+        "retro"
+      ],
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/or4LLmesjq",
+      "animated": false
+    },
+    {
+      "id": "whiteboard",
+      "room": "colateral",
+      "file": "colateral/whiteboard.glb",
+      "size_m": [
+        1.454,
+        1.6,
+        0.586
+      ],
+      "tags": [
+        "canvas",
+        "board",
+        "ideas"
+      ],
+      "author": "Vibe Tribe entrant (made in Blender for this project)",
+      "license": "Owned by the entrant, transferable",
+      "source": "tools/make_originals.py",
+      "animated": false
+    },
+    {
+      "id": "desk_corner",
+      "room": "colateral",
+      "file": "colateral/desk_corner.glb",
+      "size_m": [
+        1.977,
+        0.78,
+        1.977
+      ],
+      "tags": [
+        "desk"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "picture_standing",
+      "room": "colateral",
+      "file": "colateral/picture_standing.glb",
+      "size_m": [
+        0.283,
+        0.35,
+        0.215
+      ],
+      "tags": [
+        "frame",
+        "canvas"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "rocket",
+      "room": "breezedeploy",
+      "file": "breezedeploy/rocket.glb",
+      "size_m": [
+        1.44,
+        2.4,
+        1.44
+      ],
+      "tags": [
+        "rocket",
+        "deploy",
+        "launch"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/space-kit",
+      "animated": false
+    },
+    {
+      "id": "landing_pad",
+      "room": "breezedeploy",
+      "file": "breezedeploy/landing_pad.glb",
+      "size_m": [
+        0.95,
+        0.25,
+        0.95
+      ],
+      "tags": [
+        "pad",
+        "launch"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Space-Base-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "video_camera",
+      "room": "tommyyipxyz",
+      "file": "tommyyipxyz/video_camera.glb",
+      "size_m": [
+        0.77,
+        0.42,
+        0.224
+      ],
+      "tags": [
+        "camera",
+        "video",
+        "studio"
+      ],
+      "author": "Vibe Tribe entrant (made in Blender for this project)",
+      "license": "Owned by the entrant, transferable",
+      "source": "tools/make_originals.py",
+      "animated": false
+    },
+    {
+      "id": "tripod",
+      "room": "tommyyipxyz",
+      "file": "tommyyipxyz/tripod.glb",
+      "size_m": [
+        1.387,
+        1.25,
+        1.287
+      ],
+      "tags": [
+        "tripod",
+        "studio"
+      ],
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/sVTKUSz3m2",
+      "animated": false
+    },
+    {
+      "id": "tv_modern",
+      "room": "tommyyipxyz",
+      "file": "tommyyipxyz/tv_modern.glb",
+      "size_m": [
+        1.355,
+        0.9,
+        0.254
+      ],
+      "tags": [
+        "screen",
+        "play"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "speaker",
+      "room": "tommyyipxyz",
+      "file": "tommyyipxyz/speaker.glb",
+      "size_m": [
+        0.209,
+        0.9,
+        0.209
+      ],
+      "tags": [
+        "audio"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "lamp_floor",
+      "room": "tommyyipxyz",
+      "file": "tommyyipxyz/lamp_floor.glb",
+      "size_m": [
+        0.223,
+        1.6,
+        0.223
+      ],
+      "tags": [
+        "light"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "dumbbell",
+      "room": "vital",
+      "file": "vital/dumbbell.glb",
+      "size_m": [
+        0.645,
+        0.22,
+        0.254
+      ],
+      "tags": [
+        "fitness",
+        "workout"
+      ],
+      "author": "CreativeTrio",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/PW9q10xh5g",
+      "animated": false
+    },
+    {
+      "id": "water_bottle",
+      "room": "vital",
+      "file": "vital/water_bottle.glb",
+      "size_m": [
+        0.176,
+        0.35,
+        0.204
+      ],
+      "tags": [
+        "water",
+        "hydration"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/survival-kit",
+      "animated": false
+    },
+    {
+      "id": "fridge_small",
+      "room": "vital",
+      "file": "vital/fridge_small.glb",
+      "size_m": [
+        0.645,
+        0.9,
+        0.438
+      ],
+      "tags": [
+        "food"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "mat",
+      "room": "vital",
+      "file": "vital/mat.glb",
+      "size_m": [
+        1.8,
+        0.011,
+        1.055
+      ],
+      "tags": [
+        "mat",
+        "floor"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "storefront",
+      "room": "dollarvibeclub",
+      "file": "dollarvibeclub/storefront.glb",
+      "size_m": [
+        2.909,
+        2.4,
+        2.909
+      ],
+      "tags": [
+        "building",
+        "square",
+        "community"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "market_stall",
+      "room": "dollarvibeclub",
+      "file": "dollarvibeclub/market_stall.glb",
+      "size_m": [
+        2.6,
+        0.803,
+        1.672
+      ],
+      "tags": [
+        "market",
+        "square"
+      ],
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/4ZAhRv2tLG",
+      "animated": false
+    },
+    {
+      "id": "bench",
+      "room": "dollarvibeclub",
+      "file": "dollarvibeclub/bench.glb",
+      "size_m": [
+        2.2,
+        0.55,
+        0.825
+      ],
+      "tags": [
+        "seat",
+        "square"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "streetlight",
+      "room": "dollarvibeclub",
+      "file": "dollarvibeclub/streetlight.glb",
+      "size_m": [
+        0.673,
+        2.4,
+        0.173
+      ],
+      "tags": [
+        "light",
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "stopwatch",
+      "room": "b2g-pomodoro",
+      "file": "b2g-pomodoro/stopwatch.glb",
+      "size_m": [
+        0.57,
+        0.6,
+        0.123
+      ],
+      "tags": [
+        "timer",
+        "focus"
+      ],
+      "author": "scaranto",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/wZOaCBBiJ9",
+      "animated": false
+    },
+    {
+      "id": "alarm_clock",
+      "room": "b2g-pomodoro",
+      "file": "b2g-pomodoro/alarm_clock.glb",
+      "size_m": [
+        0.227,
+        0.35,
+        0.115
+      ],
+      "tags": [
+        "clock",
+        "timer"
+      ],
+      "author": "CreativeTrio",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/y5f363OS9C",
+      "animated": false
+    },
+    {
+      "id": "tomato",
+      "room": "b2g-pomodoro",
+      "file": "b2g-pomodoro/tomato.glb",
+      "size_m": [
+        0.536,
+        0.5,
+        0.536
+      ],
+      "tags": [
+        "pomodoro",
+        "tomato"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "tree",
+      "room": "b2g-pomodoro",
+      "file": "b2g-pomodoro/tree.glb",
+      "size_m": [
+        0.862,
+        2.2,
+        0.821
+      ],
+      "tags": [
+        "nature",
+        "scenery"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/survival-kit",
+      "animated": false
+    },
+    {
+      "id": "tree_autumn",
+      "room": "b2g-pomodoro",
+      "file": "b2g-pomodoro/tree_autumn.glb",
+      "size_m": [
+        0.784,
+        2.0,
+        0.746
+      ],
+      "tags": [
+        "nature",
+        "scenery"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/survival-kit",
+      "animated": false
+    },
+    {
+      "id": "easel",
+      "room": "novafront",
+      "file": "novafront/easel.glb",
+      "size_m": [
+        0.581,
+        1.7,
+        0.782
+      ],
+      "tags": [
+        "portfolio",
+        "art",
+        "presentation"
+      ],
+      "author": "reyshapes",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/DzrGZz1LRo",
+      "animated": false
+    },
+    {
+      "id": "picture_large",
+      "room": "novafront",
+      "file": "novafront/picture_large.glb",
+      "size_m": [
+        0.842,
+        1.0,
+        0.167
+      ],
+      "tags": [
+        "portfolio",
+        "frame"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "chair_modern",
+      "room": "novafront",
+      "file": "novafront/chair_modern.glb",
+      "size_m": [
+        0.37,
+        0.85,
+        0.37
+      ],
+      "tags": [
+        "seat",
+        "booking"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "desk_phone",
+      "room": "hey-quad",
+      "file": "hey-quad/desk_phone.glb",
+      "size_m": [
+        0.535,
+        0.2,
+        0.425
+      ],
+      "tags": [
+        "phone",
+        "receptionist",
+        "ai"
+      ],
+      "author": "Vibe Tribe entrant (made in Blender for this project)",
+      "license": "Owned by the entrant, transferable",
+      "source": "tools/make_originals.py",
+      "animated": false
+    },
+    {
+      "id": "phone_mobile",
+      "room": "hey-quad",
+      "file": "hey-quad/phone_mobile.glb",
+      "size_m": [
+        0.075,
+        0.16,
+        0.011
+      ],
+      "tags": [
+        "phone"
+      ],
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/k2kgBepoMU",
+      "animated": false
+    },
+    {
+      "id": "desk",
+      "room": "hey-quad",
+      "file": "hey-quad/desk.glb",
+      "size_m": [
+        1.49,
+        0.78,
+        0.796
+      ],
+      "tags": [
+        "desk",
+        "office"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "chair_desk",
+      "room": "hey-quad",
+      "file": "hey-quad/chair_desk.glb",
+      "size_m": [
+        0.551,
+        1.0,
+        0.517
+      ],
+      "tags": [
+        "seat",
+        "office"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "speaker_small",
+      "room": "hey-quad",
+      "file": "hey-quad/speaker_small.glb",
+      "size_m": [
+        0.149,
+        0.3,
+        0.134
+      ],
+      "tags": [
+        "audio",
+        "voice"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "laptop",
+      "room": "yiplabs",
+      "file": "yiplabs/laptop.glb",
+      "size_m": [
+        0.392,
+        0.24,
+        0.356
+      ],
+      "tags": [
+        "laptop",
+        "wordpress",
+        "web"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "computer_screen",
+      "room": "yiplabs",
+      "file": "yiplabs/computer_screen.glb",
+      "size_m": [
+        0.6,
+        0.45,
+        0.159
+      ],
+      "tags": [
+        "monitor"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "coffee_machine",
+      "room": "yiplabs",
+      "file": "yiplabs/coffee_machine.glb",
+      "size_m": [
+        0.374,
+        0.35,
+        0.474
+      ],
+      "tags": [
+        "coffee"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "plant_small",
+      "room": "yiplabs",
+      "file": "yiplabs/plant_small.glb",
+      "size_m": [
+        0.237,
+        0.35,
+        0.237
+      ],
+      "tags": [
+        "plant",
+        "decor"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "column",
+      "room": "vestige",
+      "file": "vestige/column.glb",
+      "size_m": [
+        0.705,
+        2.2,
+        0.705
+      ],
+      "tags": [
+        "column",
+        "history",
+        "myth"
+      ],
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://poly.pizza/m/wLubNpOTX4",
+      "animated": false
+    },
+    {
+      "id": "column_simple",
+      "room": "vestige",
+      "file": "vestige/column_simple.glb",
+      "size_m": [
+        0.458,
+        2.2,
+        0.458
+      ],
+      "tags": [
+        "column"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/building-kit",
+      "animated": false
+    },
+    {
+      "id": "bookcase",
+      "room": "vestige",
+      "file": "vestige/bookcase.glb",
+      "size_m": [
+        0.818,
+        1.8,
+        0.511
+      ],
+      "tags": [
+        "books",
+        "stories"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "book_set",
+      "room": "vestige",
+      "file": "vestige/book_set.glb",
+      "size_m": [
+        0.39,
+        0.25,
+        0.183
+      ],
+      "tags": [
+        "books"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "rock",
+      "room": "vestige",
+      "file": "vestige/rock.glb",
+      "size_m": [
+        0.707,
+        0.5,
+        0.791
+      ],
+      "tags": [
+        "ruin",
+        "stone"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/survival-kit",
+      "animated": false
+    },
+    {
+      "id": "potted_plant",
+      "room": "decor",
+      "file": "decor/potted_plant.glb",
+      "size_m": [
+        0.292,
+        0.9,
+        0.332
+      ],
+      "tags": [
+        "plant",
+        "decor"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "bush",
+      "room": "decor",
+      "file": "decor/bush.glb",
+      "size_m": [
+        0.299,
+        0.6,
+        0.314
+      ],
+      "tags": [
+        "plant",
+        "plaza"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "visitor_a",
+      "room": "characters",
+      "file": "characters/visitor_a.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "visitor",
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "visitor_b",
+      "room": "characters",
+      "file": "characters/visitor_b.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "visitor",
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "visitor_c",
+      "room": "characters",
+      "file": "characters/visitor_c.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "visitor",
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "visitor_d",
+      "room": "characters",
+      "file": "characters/visitor_d.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "visitor",
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "house_kk_a",
+      "room": "buildings",
+      "file": "buildings/house_kk_a.glb",
+      "size_m": [
+        7.074,
+        9.087,
+        8.5
+      ],
+      "tags": [
+        "building"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "house_kk_b",
+      "room": "buildings",
+      "file": "buildings/house_kk_b.glb",
+      "size_m": [
+        8.5,
+        8.2,
+        6.877
+      ],
+      "tags": [
+        "building"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "house_kk_c",
+      "room": "buildings",
+      "file": "buildings/house_kk_c.glb",
+      "size_m": [
+        7.89,
+        14.712,
+        8.5
+      ],
+      "tags": [
+        "building"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "house_kk_d",
+      "room": "buildings",
+      "file": "buildings/house_kk_d.glb",
+      "size_m": [
+        8.5,
+        11.903,
+        6.877
+      ],
+      "tags": [
+        "building"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "house_kk_e",
+      "room": "buildings",
+      "file": "buildings/house_kk_e.glb",
+      "size_m": [
+        8.5,
+        9.531,
+        6.142
+      ],
+      "tags": [
+        "building"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "house_kk_f",
+      "room": "buildings",
+      "file": "buildings/house_kk_f.glb",
+      "size_m": [
+        8.5,
+        9.531,
+        5.506
+      ],
+      "tags": [
+        "building"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "house_kk_g",
+      "room": "buildings",
+      "file": "buildings/house_kk_g.glb",
+      "size_m": [
+        8.5,
+        9.531,
+        6.142
+      ],
+      "tags": [
+        "building"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "house_kk_h",
+      "room": "buildings",
+      "file": "buildings/house_kk_h.glb",
+      "size_m": [
+        8.5,
+        12.496,
+        5.506
+      ],
+      "tags": [
+        "building"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "house_sub_a",
+      "room": "buildings",
+      "file": "buildings/house_sub_a.glb",
+      "size_m": [
+        8.5,
+        5.45,
+        6.722
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "house_sub_c",
+      "room": "buildings",
+      "file": "buildings/house_sub_c.glb",
+      "size_m": [
+        8.5,
+        6.829,
+        6.794
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "house_sub_f",
+      "room": "buildings",
+      "file": "buildings/house_sub_f.glb",
+      "size_m": [
+        8.5,
+        6.771,
+        8.368
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "house_sub_k",
+      "room": "buildings",
+      "file": "buildings/house_sub_k.glb",
+      "size_m": [
+        7.674,
+        9.58,
+        8.5
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "house_sub_p",
+      "room": "buildings",
+      "file": "buildings/house_sub_p.glb",
+      "size_m": [
+        8.5,
+        6.293,
+        6.786
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "house_sub_t",
+      "room": "buildings",
+      "file": "buildings/house_sub_t.glb",
+      "size_m": [
+        7.939,
+        6.989,
+        8.5
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "shop_a",
+      "room": "buildings",
+      "file": "buildings/shop_a.glb",
+      "size_m": [
+        7.99,
+        11.692,
+        8.5
+      ],
+      "tags": [
+        "building",
+        "shop"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "shop_c",
+      "room": "buildings",
+      "file": "buildings/shop_c.glb",
+      "size_m": [
+        6.89,
+        6.964,
+        8.5
+      ],
+      "tags": [
+        "building",
+        "shop"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "shop_e",
+      "room": "buildings",
+      "file": "buildings/shop_e.glb",
+      "size_m": [
+        8.5,
+        4.628,
+        5.224
+      ],
+      "tags": [
+        "building",
+        "shop"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "shop_h",
+      "room": "buildings",
+      "file": "buildings/shop_h.glb",
+      "size_m": [
+        7.452,
+        10.904,
+        8.5
+      ],
+      "tags": [
+        "building",
+        "shop"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "shop_k",
+      "room": "buildings",
+      "file": "buildings/shop_k.glb",
+      "size_m": [
+        8.5,
+        5.997,
+        3.843
+      ],
+      "tags": [
+        "building",
+        "shop"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "car_sedan",
+      "room": "street",
+      "file": "street/car_sedan.glb",
+      "size_m": [
+        1.704,
+        1.5,
+        3.816
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "car_taxi",
+      "room": "street",
+      "file": "street/car_taxi.glb",
+      "size_m": [
+        1.543,
+        1.6,
+        3.455
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "car_hatchback",
+      "room": "street",
+      "file": "street/car_hatchback.glb",
+      "size_m": [
+        1.704,
+        1.5,
+        3.279
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "firehydrant",
+      "room": "street",
+      "file": "street/firehydrant.glb",
+      "size_m": [
+        0.483,
+        0.8,
+        0.468
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "trash_A",
+      "room": "street",
+      "file": "street/trash_A.glb",
+      "size_m": [
+        2.42,
+        1.0,
+        2.545
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "watertower",
+      "room": "street",
+      "file": "street/watertower.glb",
+      "size_m": [
+        5.212,
+        7.0,
+        5.212
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "dumpster",
+      "room": "street",
+      "file": "street/dumpster.glb",
+      "size_m": [
+        2.319,
+        1.3,
+        1.446
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "tree_large",
+      "room": "nature",
+      "file": "nature/tree_large.glb",
+      "size_m": [
+        1.235,
+        4.5,
+        1.426
+      ],
+      "tags": [
+        "nature"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "tree_small",
+      "room": "nature",
+      "file": "nature/tree_small.glb",
+      "size_m": [
+        1.113,
+        3.0,
+        1.286
+      ],
+      "tags": [
+        "nature"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "planter",
+      "room": "street",
+      "file": "street/planter.glb",
+      "size_m": [
+        1.807,
+        0.8,
+        1.355
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "fence_1x3",
+      "room": "street",
+      "file": "street/fence_1x3.glb",
+      "size_m": [
+        4.722,
+        1.0,
+        1.62
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "arcade_machine",
+      "room": "plaza",
+      "file": "plaza/arcade_machine.glb",
+      "size_m": [
+        1.048,
+        1.9,
+        1.409
+      ],
+      "tags": [
+        "plaza",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": false
+    },
+    {
+      "id": "vending_machine",
+      "room": "plaza",
+      "file": "plaza/vending_machine.glb",
+      "size_m": [
+        1.267,
+        1.9,
+        1.203
+      ],
+      "tags": [
+        "plaza",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": false
+    },
+    {
+      "id": "prize_wheel",
+      "room": "plaza",
+      "file": "plaza/prize_wheel.glb",
+      "size_m": [
+        1.579,
+        2.0,
+        0.664
+      ],
+      "tags": [
+        "plaza",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": true
+    },
+    {
+      "id": "satellite_dish",
+      "room": "breezedeploy",
+      "file": "breezedeploy/satellite_dish.glb",
+      "size_m": [
+        2.457,
+        2.2,
+        2.022
+      ],
+      "tags": [
+        "deploy"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/space-kit",
+      "animated": false
+    },
+    {
+      "id": "signpost",
+      "room": "street",
+      "file": "street/signpost.glb",
+      "size_m": [
+        0.838,
+        1.8,
+        0.168
+      ],
+      "tags": [
+        "sign"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/survival-kit",
+      "animated": false
+    },
+    {
+      "id": "avatar_female_b",
+      "room": "characters",
+      "file": "characters/avatar_female_b.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_female_d",
+      "room": "characters",
+      "file": "characters/avatar_female_d.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_female_e",
+      "room": "characters",
+      "file": "characters/avatar_female_e.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_female_f",
+      "room": "characters",
+      "file": "characters/avatar_female_f.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_male_a",
+      "room": "characters",
+      "file": "characters/avatar_male_a.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_male_c",
+      "room": "characters",
+      "file": "characters/avatar_male_c.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_male_d",
+      "room": "characters",
+      "file": "characters/avatar_male_d.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_male_f",
+      "room": "characters",
+      "file": "characters/avatar_male_f.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_male_g",
+      "room": "characters",
+      "file": "characters/avatar_male_g.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_robot",
+      "room": "characters",
+      "file": "characters/avatar_robot.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_worker",
+      "room": "characters",
+      "file": "characters/avatar_worker.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "avatar_alien",
+      "room": "characters",
+      "file": "characters/avatar_alien.glb",
+      "size_m": [
+        1.1,
+        0.78,
+        0.5
+      ],
+      "tags": [
+        "avatar",
+        "animated"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-characters",
+      "animated": true
+    },
+    {
+      "id": "com_a",
+      "room": "city",
+      "file": "city/com_a.glb",
+      "size_m": [
+        7.952,
+        11.637,
+        8.46
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_b",
+      "room": "city",
+      "file": "city/com_b.glb",
+      "size_m": [
+        8.73,
+        11.637,
+        8.46
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_c",
+      "room": "city",
+      "file": "city/com_c.glb",
+      "size_m": [
+        7.952,
+        8.037,
+        9.81
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_d",
+      "room": "city",
+      "file": "city/com_d.glb",
+      "size_m": [
+        7.56,
+        11.637,
+        8.1
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_e",
+      "room": "city",
+      "file": "city/com_e.glb",
+      "size_m": [
+        14.76,
+        8.037,
+        9.071
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_f",
+      "room": "city",
+      "file": "city/com_f.glb",
+      "size_m": [
+        7.56,
+        15.237,
+        9.27
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_g",
+      "room": "city",
+      "file": "city/com_g.glb",
+      "size_m": [
+        8.73,
+        15.237,
+        8.298
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_h",
+      "room": "city",
+      "file": "city/com_h.glb",
+      "size_m": [
+        7.952,
+        11.637,
+        9.071
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_i",
+      "room": "city",
+      "file": "city/com_i.glb",
+      "size_m": [
+        11.16,
+        15.12,
+        11.718
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_j",
+      "room": "city",
+      "file": "city/com_j.glb",
+      "size_m": [
+        18.752,
+        15.237,
+        12.06
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_k",
+      "room": "city",
+      "file": "city/com_k.glb",
+      "size_m": [
+        18.752,
+        13.23,
+        8.478
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_l",
+      "room": "city",
+      "file": "city/com_l.glb",
+      "size_m": [
+        12.33,
+        20.43,
+        12.618
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_m",
+      "room": "city",
+      "file": "city/com_m.glb",
+      "size_m": [
+        11.16,
+        28.35,
+        11.178
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "com_n",
+      "room": "city",
+      "file": "city/com_n.glb",
+      "size_m": [
+        20.88,
+        22.32,
+        16.38
+      ],
+      "tags": [
+        "building",
+        "city"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "sky_a",
+      "room": "city",
+      "file": "city/sky_a.glb",
+      "size_m": [
+        12.24,
+        25.92,
+        12.24
+      ],
+      "tags": [
+        "building",
+        "city",
+        "tall"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "sky_b",
+      "room": "city",
+      "file": "city/sky_b.glb",
+      "size_m": [
+        12.24,
+        40.32,
+        12.24
+      ],
+      "tags": [
+        "building",
+        "city",
+        "tall"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "sky_c",
+      "room": "city",
+      "file": "city/sky_c.glb",
+      "size_m": [
+        11.52,
+        36.72,
+        12.491
+      ],
+      "tags": [
+        "building",
+        "city",
+        "tall"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "sky_d",
+      "room": "city",
+      "file": "city/sky_d.glb",
+      "size_m": [
+        11.52,
+        49.23,
+        12.491
+      ],
+      "tags": [
+        "building",
+        "city",
+        "tall"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "sky_e",
+      "room": "city",
+      "file": "city/sky_e.glb",
+      "size_m": [
+        11.655,
+        36.72,
+        11.178
+      ],
+      "tags": [
+        "building",
+        "city",
+        "tall"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-commercial",
+      "animated": false
+    },
+    {
+      "id": "sub_a",
+      "room": "suburb",
+      "file": "suburb/sub_a.glb",
+      "size_m": [
+        9.1,
+        5.835,
+        7.197
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_b",
+      "room": "suburb",
+      "file": "suburb/sub_b.glb",
+      "size_m": [
+        12.796,
+        7.963,
+        7.98
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_c",
+      "room": "suburb",
+      "file": "suburb/sub_c.glb",
+      "size_m": [
+        9.005,
+        7.235,
+        7.197
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_d",
+      "room": "suburb",
+      "file": "suburb/sub_d.glb",
+      "size_m": [
+        12.295,
+        8.663,
+        7.196
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_e",
+      "room": "suburb",
+      "file": "suburb/sub_e.glb",
+      "size_m": [
+        9.1,
+        7.963,
+        7.196
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_f",
+      "room": "suburb",
+      "file": "suburb/sub_f.glb",
+      "size_m": [
+        9.996,
+        7.963,
+        9.841
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_g",
+      "room": "suburb",
+      "file": "suburb/sub_g.glb",
+      "size_m": [
+        10.15,
+        5.377,
+        8.246
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_h",
+      "room": "suburb",
+      "file": "suburb/sub_h.glb",
+      "size_m": [
+        9.1,
+        5.162,
+        6.412
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_i",
+      "room": "suburb",
+      "file": "suburb/sub_i.glb",
+      "size_m": [
+        9.005,
+        5.162,
+        7.196
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_j",
+      "room": "suburb",
+      "file": "suburb/sub_j.glb",
+      "size_m": [
+        9.59,
+        7.263,
+        6.412
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_k",
+      "room": "suburb",
+      "file": "suburb/sub_k.glb",
+      "size_m": [
+        6.447,
+        8.047,
+        7.14
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_l",
+      "room": "suburb",
+      "file": "suburb/sub_l.glb",
+      "size_m": [
+        7.235,
+        7.344,
+        7.14
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_m",
+      "room": "suburb",
+      "file": "suburb/sub_m.glb",
+      "size_m": [
+        9.996,
+        5.162,
+        9.996
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_n",
+      "room": "suburb",
+      "file": "suburb/sub_n.glb",
+      "size_m": [
+        12.49,
+        7.963,
+        9.645
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_o",
+      "room": "suburb",
+      "file": "suburb/sub_o.glb",
+      "size_m": [
+        8.89,
+        7.963,
+        7.196
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_p",
+      "room": "suburb",
+      "file": "suburb/sub_p.glb",
+      "size_m": [
+        8.68,
+        6.426,
+        6.93
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_q",
+      "room": "suburb",
+      "file": "suburb/sub_q.glb",
+      "size_m": [
+        8.68,
+        6.426,
+        6.199
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_r",
+      "room": "suburb",
+      "file": "suburb/sub_r.glb",
+      "size_m": [
+        7.196,
+        7.988,
+        7.14
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_s",
+      "room": "suburb",
+      "file": "suburb/sub_s.glb",
+      "size_m": [
+        9.842,
+        7.963,
+        7.605
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_t",
+      "room": "suburb",
+      "file": "suburb/sub_t.glb",
+      "size_m": [
+        9.195,
+        8.094,
+        9.845
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "sub_u",
+      "room": "suburb",
+      "file": "suburb/sub_u.glb",
+      "size_m": [
+        9.996,
+        7.963,
+        7.609
+      ],
+      "tags": [
+        "building",
+        "house"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/city-kit-suburban",
+      "animated": false
+    },
+    {
+      "id": "car_police",
+      "room": "street",
+      "file": "street/car_police.glb",
+      "size_m": [
+        1.625,
+        1.6,
+        3.637
+      ],
+      "tags": [
+        "car"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "car_stationwagon",
+      "room": "street",
+      "file": "street/car_stationwagon.glb",
+      "size_m": [
+        1.818,
+        1.6,
+        4.07
+      ],
+      "tags": [
+        "car"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "trafficlight",
+      "room": "street",
+      "file": "street/trafficlight.glb",
+      "size_m": [
+        0.765,
+        3.2,
+        0.66
+      ],
+      "tags": [
+        "street"
+      ],
+      "author": "Kay Lousberg",
+      "license": "CC0-1.0",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "animated": false
+    },
+    {
+      "id": "f_bedDouble",
+      "room": "furniture",
+      "file": "furniture/f_bedDouble.glb",
+      "size_m": [
+        1.912,
+        0.75,
+        2.25
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_loungeSofa",
+      "room": "furniture",
+      "file": "furniture/f_loungeSofa.glb",
+      "size_m": [
+        1.96,
+        0.92,
+        0.82
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_loungeChair",
+      "room": "furniture",
+      "file": "furniture/f_loungeChair.glb",
+      "size_m": [
+        0.98,
+        0.92,
+        0.82
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_tableCoffee",
+      "room": "furniture",
+      "file": "furniture/f_tableCoffee.glb",
+      "size_m": [
+        1.322,
+        0.46,
+        0.8
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_cabinetTelevision",
+      "room": "furniture",
+      "file": "furniture/f_cabinetTelevision.glb",
+      "size_m": [
+        1.6,
+        0.62,
+        0.5
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_televisionModern",
+      "room": "furniture",
+      "file": "furniture/f_televisionModern.glb",
+      "size_m": [
+        1.37,
+        0.91,
+        0.257
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_kitchenFridge",
+      "room": "furniture",
+      "file": "furniture/f_kitchenFridge.glb",
+      "size_m": [
+        0.86,
+        1.84,
+        0.584
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_kitchenStove",
+      "room": "furniture",
+      "file": "furniture/f_kitchenStove.glb",
+      "size_m": [
+        0.86,
+        0.9,
+        0.9
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_kitchenCabinet",
+      "room": "furniture",
+      "file": "furniture/f_kitchenCabinet.glb",
+      "size_m": [
+        0.86,
+        0.9,
+        0.9
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_kitchenSink",
+      "room": "furniture",
+      "file": "furniture/f_kitchenSink.glb",
+      "size_m": [
+        0.86,
+        0.98,
+        0.9
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_kitchenBar",
+      "room": "furniture",
+      "file": "furniture/f_kitchenBar.glb",
+      "size_m": [
+        0.86,
+        0.84,
+        0.42
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_stoolBar",
+      "room": "furniture",
+      "file": "furniture/f_stoolBar.glb",
+      "size_m": [
+        0.531,
+        0.87,
+        0.46
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_bookcaseOpen",
+      "room": "furniture",
+      "file": "furniture/f_bookcaseOpen.glb",
+      "size_m": [
+        0.8,
+        1.76,
+        0.5
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_lampRoundFloor",
+      "room": "furniture",
+      "file": "furniture/f_lampRoundFloor.glb",
+      "size_m": [
+        0.304,
+        1.72,
+        0.351
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_rugRound",
+      "room": "furniture",
+      "file": "furniture/f_rugRound.glb",
+      "size_m": [
+        1.84,
+        0.02,
+        1.84
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_rugRectangle",
+      "room": "furniture",
+      "file": "furniture/f_rugRectangle.glb",
+      "size_m": [
+        3.14,
+        0.02,
+        1.84
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_pottedPlant",
+      "room": "furniture",
+      "file": "furniture/f_pottedPlant.glb",
+      "size_m": [
+        0.424,
+        1.308,
+        0.483
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_plantSmall2",
+      "room": "furniture",
+      "file": "furniture/f_plantSmall2.glb",
+      "size_m": [
+        0.189,
+        0.28,
+        0.189
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_desk",
+      "room": "furniture",
+      "file": "furniture/f_desk.glb",
+      "size_m": [
+        1.469,
+        0.769,
+        0.785
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_chairDesk",
+      "room": "furniture",
+      "file": "furniture/f_chairDesk.glb",
+      "size_m": [
+        0.67,
+        1.215,
+        0.629
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_computerScreen",
+      "room": "furniture",
+      "file": "furniture/f_computerScreen.glb",
+      "size_m": [
+        0.785,
+        0.589,
+        0.208
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_sideTable",
+      "room": "furniture",
+      "file": "furniture/f_sideTable.glb",
+      "size_m": [
+        1.069,
+        0.769,
+        0.44
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_bathtub",
+      "room": "furniture",
+      "file": "furniture/f_bathtub.glb",
+      "size_m": [
+        2.38,
+        0.84,
+        1.12
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_toilet",
+      "room": "furniture",
+      "file": "furniture/f_toilet.glb",
+      "size_m": [
+        0.625,
+        0.902,
+        0.954
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_bathroomSink",
+      "room": "furniture",
+      "file": "furniture/f_bathroomSink.glb",
+      "size_m": [
+        0.68,
+        1.12,
+        0.58
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_tableRound",
+      "room": "furniture",
+      "file": "furniture/f_tableRound.glb",
+      "size_m": [
+        1.386,
+        0.733,
+        1.6
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_chair",
+      "room": "furniture",
+      "file": "furniture/f_chair.glb",
+      "size_m": [
+        0.4,
+        0.94,
+        0.4
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_speaker",
+      "room": "furniture",
+      "file": "furniture/f_speaker.glb",
+      "size_m": [
+        0.296,
+        1.273,
+        0.296
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_radio",
+      "room": "furniture",
+      "file": "furniture/f_radio.glb",
+      "size_m": [
+        0.63,
+        0.456,
+        0.195
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_coatRackStanding",
+      "room": "furniture",
+      "file": "furniture/f_coatRackStanding.glb",
+      "size_m": [
+        0.546,
+        1.54,
+        0.546
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_bedSingle",
+      "room": "furniture",
+      "file": "furniture/f_bedSingle.glb",
+      "size_m": [
+        1.142,
+        0.75,
+        2.25
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "f_cardboardBoxClosed",
+      "room": "furniture",
+      "file": "furniture/f_cardboardBoxClosed.glb",
+      "size_m": [
+        0.425,
+        0.562,
+        0.425
+      ],
+      "tags": [
+        "furniture",
+        "home"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/furniture-kit",
+      "animated": false
+    },
+    {
+      "id": "air_hockey",
+      "room": "plaza",
+      "file": "plaza/air_hockey.glb",
+      "size_m": [
+        2.0,
+        1.0,
+        1.4
+      ],
+      "tags": [
+        "arcade",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": false
+    },
+    {
+      "id": "basketball_game",
+      "room": "plaza",
+      "file": "plaza/basketball_game.glb",
+      "size_m": [
+        1.869,
+        2.3,
+        2.911
+      ],
+      "tags": [
+        "arcade",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": false
+    },
+    {
+      "id": "claw_machine",
+      "room": "plaza",
+      "file": "plaza/claw_machine.glb",
+      "size_m": [
+        1.443,
+        2.1,
+        1.532
+      ],
+      "tags": [
+        "arcade",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": true
+    },
+    {
+      "id": "dance_machine",
+      "room": "plaza",
+      "file": "plaza/dance_machine.glb",
+      "size_m": [
+        1.37,
+        1.8,
+        1.942
+      ],
+      "tags": [
+        "arcade",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": false
+    },
+    {
+      "id": "pinball",
+      "room": "plaza",
+      "file": "plaza/pinball.glb",
+      "size_m": [
+        1.146,
+        1.7,
+        1.719
+      ],
+      "tags": [
+        "arcade",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": false
+    },
+    {
+      "id": "ticket_machine",
+      "room": "plaza",
+      "file": "plaza/ticket_machine.glb",
+      "size_m": [
+        0.692,
+        1.6,
+        0.685
+      ],
+      "tags": [
+        "arcade",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": true
+    },
+    {
+      "id": "cash_register",
+      "room": "plaza",
+      "file": "plaza/cash_register.glb",
+      "size_m": [
+        0.743,
+        0.45,
+        0.413
+      ],
+      "tags": [
+        "arcade",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": false
+    },
+    {
+      "id": "gambling_machine",
+      "room": "plaza",
+      "file": "plaza/gambling_machine.glb",
+      "size_m": [
+        1.284,
+        1.9,
+        1.194
+      ],
+      "tags": [
+        "arcade",
+        "fun"
+      ],
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "source": "https://kenney.nl/assets/mini-arcade",
+      "animated": false
+    }
+  ]
+}

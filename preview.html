@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Vibe Tribe 3D Kit</title>
+<style>
+  :root { --canvas:#10151D; --outline:#F4F1E9; --sign:#F2C06B; --screen:#72C6BD; --shadow:#566675; --panel:#161c26; }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--canvas); color:var(--outline);
+    font:14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; touch-action:none; }
+  canvas { display:block; }
+  .bar { position:fixed; top:16px; left:16px; right:16px; display:flex; gap:12px; align-items:center; pointer-events:none; }
+  .bar h1 { font-size:18px; margin:0; font-weight:650; }
+  .bar .count { color:#aab3bd; margin-left:auto; }
+  .tools { position:fixed; bottom:16px; left:16px; display:flex; gap:8px; flex-wrap:wrap; }
+  .zoom { position:fixed; bottom:16px; right:16px; display:flex; gap:6px; }
+  button { background:var(--panel); color:var(--outline); border:1px solid #3a4452; border-radius:6px;
+    padding:7px 11px; font:inherit; cursor:pointer; }
+  button[aria-pressed="true"] { border-color:var(--sign); color:var(--sign); }
+  #label { position:fixed; pointer-events:none; padding:5px 9px; background:#1b222d; border:1px solid #4a5563;
+    border-radius:4px; font-size:13px; transform:translate(-50%,-130%); display:none; white-space:nowrap; }
+  #panel { position:fixed; inset:auto 16px 64px 16px; max-width:520px; margin-left:auto; background:var(--panel);
+    border:1px solid #4a5563; border-radius:10px; padding:16px 18px; display:none; }
+  #panel h2 { margin:0 0 4px; font-size:20px; }
+  #panel .sub { color:#aab3bd; margin-bottom:10px; }
+  #panel ul { margin:0; padding:0; list-style:none; max-height:34vh; overflow:auto; font-size:12.5px; }
+  #panel li { padding:4px 0; border-top:1px solid #262e3a; display:flex; justify-content:space-between; gap:10px; }
+  #panel li span:last-child { color:#aab3bd; text-align:right; }
+  #panel .x { position:absolute; top:10px; right:10px; padding:2px 8px; }
+  .hint { color:#7f8a96; font-size:12px; position:fixed; bottom:56px; left:16px; }
+  @media (max-width:600px){ .bar h1{font-size:16px} .hint{display:none} #panel{bottom:110px} }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="bar"><h1>Vibe Tribe · 3D kit preview</h1><span class="count" id="count"></span></div>
+<div id="label"></div>
+<div id="panel"><button class="x" id="close">×</button><h2 id="pTitle"></h2><div class="sub" id="pSub"></div><ul id="pList"></ul></div>
+<div class="hint">Drag to pan · wheel / pinch to zoom · click a room, then its mainframe</div>
+<div class="tools">
+  <button id="styleInk" aria-pressed="true">Ink style</button>
+  <button id="styleColor" aria-pressed="false">Original colors</button>
+  <button id="reset">World map</button>
+</div>
+<div class="zoom"><button id="zOut">−</button><button id="zIn">+</button></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+
+const C = { canvas:0x10151D, outline:0xF4F1E9, sign:0xF2C06B, screen:0x72C6BD, shadow:0x566675 };
+const TILE = 4;           // meters per room footprint (square layout)
+const SLAB = 0.3;
+
+// Square layout from the brief: 2×2 plaza, eight neighbours, YipLabs below, Vestige above.
+const ROOMS = [
+  { id:'colateral', name:'CoLateral', cell:[-1,0], blurb:'A shared canvas for AI-built tools.' },
+  { id:'hey-quad', name:'Hey Quad', cell:[-1,1], blurb:'Business phones with an AI receptionist.' },
+  { id:'breezedeploy', name:'breezedeploy', cell:[0,-1], blurb:'Deploy a web app from a chat command.' },
+  { id:'vital', name:'VITAL', cell:[1,-1], blurb:'Track workouts, food and water together.' },
+  { id:'novafront', name:'NovaFront', cell:[2,0], blurb:'Portfolio sites and bookings for freelancers.' },
+  { id:'dollarvibeclub', name:'DollarVibeClub', cell:[2,1], blurb:'A virtual square for the Vibe Club community.' },
+  { id:'tommyyipxyz', name:'TOMMYYIPXYZ', cell:[0,2], blurb:'Watch Tommy build with AI live on YouTube.' },
+  { id:'b2g-pomodoro', name:'B2G Pomodoro', cell:[1,2], blurb:'A focus timer set in painted scenery.' },
+  { id:'yiplabs', name:'YipLabs.be', cell:[0,3], blurb:'Hunter builds custom WordPress websites.' },
+  { id:'vestige', name:'Vestige', cell:[0,-2], blurb:'Read or hear stories of history and myth.' },
+];
+// Prop placement inside a room, local meters (x right, z toward viewer), rotation in degrees.
+// The shared mainframe always sits in the back-right corner so every room reads the same.
+const LAYOUT = {
+  'colateral':     [['whiteboard',-0.6,-1.1,0],['desk_corner',0.6,0.5,180],['picture_standing',0.9,0.3,200]],
+  'hey-quad':      [['desk',-0.3,0.2,0],['desk_phone',-0.5,0.2,10,0.78],['chair_desk',-0.3,1.0,180],['speaker_small',0.2,0.15,0,0.78]],
+  'breezedeploy':  [['landing_pad',-0.3,0.2,0],['rocket',-0.3,0.2,0,0.25]],
+  'vital':         [['mat',-0.4,0.4,0],['dumbbell',-0.7,0.5,30,0.01],['dumbbell',-0.2,0.6,-20,0.01],['water_bottle',0.4,0.8,0],['fridge_small',-1.3,-1.3,0]],
+  'novafront':     [['easel',-0.6,-0.3,20],['picture_large',0.4,-1.6,0],['chair_modern',-0.2,0.9,200]],
+  'dollarvibeclub':[['market_stall',-0.4,-0.6,0],['bench',-0.3,1.2,180],['streetlight',1.5,1.4,0]],
+  'tommyyipxyz':   [['tv_modern',-0.6,-1.4,0],['tripod',-0.2,0.6,0],['video_camera',-0.2,0.6,-140,1.2],['lamp_floor',-1.5,0.9,0],['speaker',0.5,-1.5,0]],
+  'b2g-pomodoro':  [['tree',-1.2,-1.1,0],['tree_autumn',-1.5,0.4,40],['tomato',0.2,0.4,0],['stopwatch',-0.4,0.9,-30]],
+  'yiplabs':       [['desk',-0.3,0.0,0],['laptop',-0.6,0.0,-10,0.78],['computer_screen',0.0,-0.2,0,0.78],['chair_desk',-0.3,0.8,180],['plant_small',-1.6,-1.4,0]],
+  'vestige':       [['column',-1.3,-1.3,0],['column',-1.3,1.2,0],['bookcase',-0.2,-1.5,0],['book_set',0.0,0.7,30],['rock',-0.2,0.3,0]],
+};
+
+// --- renderer / camera: orthographic, 45° yaw, 30° pitch = the brief's 2:1 floor lines
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(C.canvas);
+const cam = new THREE.OrthographicCamera(-1,1,1,-1,-200,200);
+const VIEW_DIR = new THREE.Vector3(Math.cos(Math.PI/6)*Math.sin(Math.PI/4), Math.sin(Math.PI/6), Math.cos(Math.PI/6)*Math.cos(Math.PI/4));
+const target = new THREE.Vector3(TILE*0.5, 0, TILE*0.5);
+let zoom = 34, zoomGoal = 34;
+const targetGoal = target.clone();
+function placeCam(){
+  const a = innerWidth/innerHeight, h = zoom/2;
+  Object.assign(cam, { left:-h*a, right:h*a, top:h, bottom:-h });
+  cam.position.copy(target).addScaledVector(VIEW_DIR, 50);
+  cam.lookAt(target); cam.updateProjectionMatrix();
+}
+// Light from the upper left, as the brief's art sheet asks.
+scene.add(new THREE.HemisphereLight(0xdfe7f2, 0x1a2230, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+sun.position.set(-14, 22, 6); sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left:-22, right:22, top:22, bottom:-22, near:1, far:80 });
+sun.shadow.mapSize.set(2048,2048); sun.shadow.bias = -0.0005;
+scene.add(sun, sun.target);
+
+// --- the two looks. "Ink" repaints every pack into the brief's palette so CC0 models
+// from Kenney, KayKit, Quaternius and our own Blender props read as one world.
+let style = 'ink';
+const inkFill = new THREE.MeshStandardMaterial({ color:0x1b2330, roughness:0.9 });
+const inkLine = new THREE.LineBasicMaterial({ color:C.outline, transparent:true, opacity:0.9 });
+const inkGold = new THREE.MeshStandardMaterial({ color:C.sign, emissive:C.sign, emissiveIntensity:0.25, roughness:0.6 });
+const inkLineGold = new THREE.LineBasicMaterial({ color:C.sign });
+const edgeCache = new Map();
+function dress(root, hero){
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = o.receiveShadow = true;
+    o.userData.orig ??= o.material;
+    if (!o.userData.edges && !o.isSkinnedMesh) {
+      let g = edgeCache.get(o.geometry);
+      if (!g) { g = new THREE.EdgesGeometry(o.geometry, 32); edgeCache.set(o.geometry, g); }
+      const l = new THREE.LineSegments(g, hero ? inkLineGold : inkLine);
+      l.raycast = () => {};
+      o.add(l); o.userData.edges = l;
+    }
+  });
+  applyStyle(root, hero);
+}
+function applyStyle(root, hero){
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const ink = style === 'ink';
+    // Screens & signs keep their glow in ink mode (the brief's "active screens" colour).
+    const keep = /screen|sign|lens/i.test(o.userData.orig?.name || '') ;
+    o.material = ink ? (hero ? inkGold : keep ? o.userData.orig : inkFill) : o.userData.orig;
+    if (o.userData.edges) o.userData.edges.visible = ink;
+  });
+}
+
+// --- load everything from the manifest
+const loader = new GLTFLoader();
+const manifest = await (await fetch('models/manifest.json')).json();
+const byId = Object.fromEntries(manifest.props.map(p => [p.id, p]));
+const cache = {};
+await Promise.all(manifest.props.map(async p => { cache[p.id] = await loader.loadAsync('models/' + p.file); }));
+document.getElementById('count').textContent = `${manifest.props.length} props · ${ROOMS.length} rooms`;
+function spawn(id){
+  const g = cache[id];
+  const o = g.animations.length ? SkeletonUtils.clone(g.scene) : g.scene.clone(true);
+  o.userData.prop = byId[id];
+  return o;
+}
+
+const world = new THREE.Group(); scene.add(world);
+const dressed = [];
+const tiles = [];
+function slab(color){
+  const g = new THREE.BoxGeometry(TILE-0.06, SLAB, TILE-0.06);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, roughness:0.95 }));
+  m.position.y = -SLAB/2; m.receiveShadow = true;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color:C.outline }));
+  m.add(e); m.userData.edgeLine = e;
+  return m;
+}
+// Tribe Center: 2×2 plaza with the arch.
+const plaza = new THREE.Group();
+for (const [x,z] of [[0,0],[1,0],[0,1],[1,1]]) { const s = slab(0x1d1a14); s.position.x = x*TILE; s.position.z = z*TILE; s.userData.edgeLine.material = inkLineGold; plaza.add(s); }
+const arch = spawn('tribe_arch'); arch.position.set(TILE*0.5, 0, TILE*0.5); arch.rotation.y = Math.PI/4;
+plaza.add(arch); dressed.push([arch, true]);
+for (const [id,x,z] of [['bush',0.4,0.4],['bush',7.4,0.5],['bush',0.5,7.4],['bush',7.5,7.5],['potted_plant',3.6,0.4],['streetlight',0.3,3.9]]) {
+  const o = spawn(id); o.position.set(x-TILE/2+0.1, 0, z-TILE/2+0.1); plaza.add(o); dressed.push([o,false]);
+}
+world.add(plaza);
+
+// Rooms
+const screens = [];
+for (const r of ROOMS) {
+  const g = new THREE.Group();
+  g.position.set(r.cell[0]*TILE, 0, r.cell[1]*TILE);
+  const s = slab(0x151b24); g.add(s);
+  for (const [id,x,z,rot,y=0] of LAYOUT[r.id]) {
+    const o = spawn(id); o.position.set(x, y, z); o.rotation.y = THREE.MathUtils.degToRad(rot);
+    g.add(o); dressed.push([o,false]);
+  }
+  const mf = spawn('mainframe'); mf.position.set(1.35, 0, -1.35); mf.rotation.y = -Math.PI/4 + Math.PI;
+  mf.userData.mainframe = r; g.add(mf); dressed.push([mf,false]);
+  mf.traverse(o => { if (o.isMesh && /screen/i.test(o.material.name)) screens.push(o); });
+  g.userData.room = r; s.userData.room = r;
+  tiles.push(g); world.add(g);
+}
+// "ON AIR" sign for Tommy's studio: pulses in code, no model needed (brief's motion bonus).
+const onAir = (() => {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 72;
+  const x = cv.getContext('2d'); x.fillStyle = '#2a0f0f'; x.fillRect(0,0,256,72);
+  x.strokeStyle = '#F2C06B'; x.lineWidth = 4; x.strokeRect(4,4,248,64);
+  x.fillStyle = '#F2C06B'; x.font = 'bold 44px system-ui'; x.textAlign = 'center'; x.fillText('ON AIR', 128, 52);
+  const m = new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(cv), transparent:true });
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.31), m);
+  const t = tiles.find(t => t.userData.room.id === 'tommyyipxyz');
+  p.position.set(-0.6, 1.55, -1.75); t.add(p);
+  return m;
+})();
+for (const [o,h] of dressed) dress(o,h);
+
+// Visitors wandering the plaza (Kenney mini characters, CC0, with walk clips).
+const mixers = [], walkers = [];
+['visitor_a','visitor_b','visitor_c','visitor_d'].forEach((id,i) => {
+  const o = spawn(id); o.scale.setScalar(1.4);
+  const mixer = new THREE.AnimationMixer(o);
+  mixer.clipAction(THREE.AnimationClip.findByName(cache[id].animations, 'walk')).play();
+  mixers.push(mixer);
+  o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.frustumCulled = false; } });
+  walkers.push({ o, a: i*Math.PI/2, r: 2.1 + (i%2)*0.6, s: (i%2 ? -1 : 1) * 0.25 });
+  world.add(o);
+});
+
+// --- interaction: drag to pan, wheel/pinch zoom, hover lift, click to focus
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const label = document.getElementById('label');
+let hovered = null, drag = null, moved = 0;
+const pointers = new Map(); let pinch0 = 0;
+function pick(e){
+  ndc.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(ndc, cam);
+  const hit = ray.intersectObjects(tiles, true)[0];
+  if (!hit) return {};
+  let o = hit.object, mainframe = null, room = null;
+  while (o) { if (o.userData.mainframe) mainframe = o.userData.mainframe; if (o.userData.room) { room = o.userData.room; break; } o = o.parent; }
+  return { room, mainframe, tile: o };
+}
+const el = renderer.domElement;
+el.addEventListener('pointerdown', e => { pointers.set(e.pointerId, e); el.setPointerCapture(e.pointerId); drag = { x:e.clientX, y:e.clientY }; moved = 0; if (pointers.size === 2) { const [a,b] = [...pointers.values()]; pinch0 = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); } });
+el.addEventListener('pointermove', e => {
+  if (pointers.has(e.pointerId)) pointers.set(e.pointerId, e);
+  if (pointers.size === 2) { const [a,b] = [...pointers.values()]; const d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY); zoomGoal = THREE.MathUtils.clamp(zoomGoal * pinch0/d, 8, 70); pinch0 = d; return; }
+  if (drag && pointers.size) {
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y; moved += Math.abs(dx)+Math.abs(dy);
+    const k = zoom/innerHeight;
+    const right = new THREE.Vector3(1,0,-1).normalize(), fwd = new THREE.Vector3(-1,0,-1).normalize();
+    targetGoal.addScaledVector(right, -dx*k).addScaledVector(fwd, dy*k/Math.sin(Math.PI/6));
+    target.copy(targetGoal);
+    drag = { x:e.clientX, y:e.clientY };
+  }
+  const p = pick(e); const t = p.room ? p.tile : null;
+  if (t !== hovered) { hovered = t; }
+  el.style.cursor = p.mainframe ? 'pointer' : t ? 'pointer' : 'grab';
+  if (t) { label.style.display = 'block'; label.style.left = e.clientX+'px'; label.style.top = e.clientY+'px'; label.textContent = p.mainframe ? `${t.userData.room.name} · open profile` : t.userData.room.name; }
+  else label.style.display = 'none';
+});
+el.addEventListener('pointerup', e => {
+  pointers.delete(e.pointerId); drag = null;
+  if (moved > 6) return;
+  const p = pick(e);
+  if (p.mainframe) openPanel(p.mainframe);
+  else if (p.room) { targetGoal.copy(p.tile.position); zoomGoal = 11; }
+});
+el.addEventListener('wheel', e => { e.preventDefault(); zoomGoal = THREE.MathUtils.clamp(zoomGoal * (e.deltaY > 0 ? 1.12 : 0.89), 8, 70); }, { passive:false });
+document.getElementById('zIn').onclick = () => zoomGoal = Math.max(8, zoomGoal*0.8);
+document.getElementById('zOut').onclick = () => zoomGoal = Math.min(70, zoomGoal*1.25);
+document.getElementById('reset').onclick = () => { targetGoal.set(TILE*0.5,0,TILE*0.5); zoomGoal = 34; closePanel(); };
+for (const [btn, s] of [['styleInk','ink'],['styleColor','color']]) document.getElementById(btn).onclick = () => {
+  style = s; for (const [o,h] of dressed) applyStyle(o,h);
+  document.getElementById('styleInk').setAttribute('aria-pressed', s==='ink');
+  document.getElementById('styleColor').setAttribute('aria-pressed', s==='color');
+};
+const panel = document.getElementById('panel');
+function openPanel(r){
+  const tile = tiles.find(t => t.userData.room === r);
+  targetGoal.copy(tile.position); zoomGoal = 11;
+  document.getElementById('pTitle').textContent = r.name;
+  document.getElementById('pSub').textContent = r.blurb + ' Props in this room:';
+  const ids = [...new Set([...LAYOUT[r.id].map(l => l[0]), 'mainframe'])];
+  document.getElementById('pList').innerHTML = ids.map(id => { const p = byId[id]; return `<li><span>${id}</span><span>${p.author} · ${p.license}</span></li>`; }).join('');
+  panel.style.display = 'block';
+}
+function closePanel(){ panel.style.display = 'none'; }
+document.getElementById('close').onclick = closePanel;
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); placeCam(); });
+
+// --- loop
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  zoom += (zoomGoal-zoom)*Math.min(1, dt*8);
+  target.lerp(targetGoal, Math.min(1, dt*6));
+  for (const g of tiles) { const goal = g === hovered ? 0.25 : 0; g.position.y += (goal-g.position.y)*Math.min(1, dt*10); }
+  for (const w of walkers) {
+    w.a += w.s*dt; const x = TILE*0.5 + Math.cos(w.a)*w.r, z = TILE*0.5 + Math.sin(w.a)*w.r;
+    w.o.position.set(x, 0, z); w.o.rotation.y = Math.atan2(-Math.sin(w.a)*w.s, Math.cos(w.a)*w.s);
+  }
+  mixers.forEach(m => m.update(dt));
+  onAir.opacity = 0.55 + 0.45*(0.5+0.5*Math.sin(t*3));
+  arch.position.y = 0;
+  placeCam();
+  renderer.render(scene, cam);
+});
+window.__ready = true;
+</script>
+</body>
+</html>

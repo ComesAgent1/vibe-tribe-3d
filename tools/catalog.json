@@ -1,0 +1,2149 @@
+{
+ "_doc": "Curated Vibe Tribe prop catalog. height = target height in meters after normalization (origin bottom-center, +Y up). parts = stacked bottom-to-top into one model.",
+ "packs": {
+  "kenney-furniture": {
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "url": "https://kenney.nl/assets/furniture-kit"
+  },
+  "kenney-space": {
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "url": "https://kenney.nl/assets/space-kit"
+  },
+  "kenney-survival": {
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "url": "https://kenney.nl/assets/survival-kit"
+  },
+  "kenney-mini-characters": {
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "url": "https://kenney.nl/assets/mini-characters"
+  },
+  "kenney-building": {
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "url": "https://kenney.nl/assets/building-kit"
+  },
+  "kaykit-furniture": {
+   "author": "Kay Lousberg",
+   "license": "CC0-1.0",
+   "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0"
+  },
+  "kaykit-city": {
+   "author": "Kay Lousberg",
+   "license": "CC0-1.0",
+   "url": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0"
+  },
+  "kaykit-restaurant": {
+   "author": "Kay Lousberg",
+   "license": "CC0-1.0",
+   "url": "https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0"
+  },
+  "kaykit-space": {
+   "author": "Kay Lousberg",
+   "license": "CC0-1.0",
+   "url": "https://github.com/KayKit-Game-Assets/KayKit-Space-Base-Bits-1.0"
+  },
+  "polypizza": {
+   "author": "see prop",
+   "license": "CC0-1.0",
+   "url": "see prop (poly.pizza page lists Licence: CC0 1.0)"
+  },
+  "original": {
+   "author": "Vibe Tribe entrant (made in Blender for this project)",
+   "license": "Owned by the entrant, transferable",
+   "url": "tools/make_originals.py"
+  },
+  "kenney-suburban": {
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "url": "https://kenney.nl/assets/city-kit-suburban"
+  },
+  "kenney-commercial": {
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "url": "https://kenney.nl/assets/city-kit-commercial"
+  },
+  "kenney-arcade": {
+   "author": "Kenney",
+   "license": "CC0-1.0",
+   "url": "https://kenney.nl/assets/mini-arcade"
+  }
+ },
+ "props": [
+  {
+   "id": "tribe_arch",
+   "room": "tribe-center",
+   "src": "original/tribe_arch.glb",
+   "pack": "original",
+   "height": 2.6,
+   "tags": [
+    "landmark",
+    "arch",
+    "plaza"
+   ]
+  },
+  {
+   "id": "arch_stone",
+   "room": "tribe-center",
+   "src": "polypizza/arch.glb",
+   "pack": "polypizza",
+   "author": "Kay Lousberg",
+   "url": "https://poly.pizza/m/uS8wgBVxOL",
+   "height": 2.6,
+   "tags": [
+    "landmark",
+    "arch",
+    "ancient"
+   ]
+  },
+  {
+   "id": "mainframe",
+   "room": "shared",
+   "src": "original/mainframe.glb",
+   "pack": "original",
+   "height": 1.3,
+   "tags": [
+    "mainframe",
+    "clickable",
+    "profile"
+   ]
+  },
+  {
+   "id": "computer_large",
+   "room": "shared",
+   "src": "polypizza/computer-large.glb",
+   "pack": "polypizza",
+   "author": "Quaternius",
+   "url": "https://poly.pizza/m/or4LLmesjq",
+   "height": 1.4,
+   "tags": [
+    "mainframe",
+    "computer",
+    "retro"
+   ]
+  },
+  {
+   "id": "whiteboard",
+   "room": "colateral",
+   "src": "original/whiteboard.glb",
+   "pack": "original",
+   "height": 1.6,
+   "tags": [
+    "canvas",
+    "board",
+    "ideas"
+   ]
+  },
+  {
+   "id": "desk_corner",
+   "room": "colateral",
+   "src": "kenney_furniture-kit/Models/GLTF format/deskCorner.glb",
+   "pack": "kenney-furniture",
+   "height": 0.78,
+   "tags": [
+    "desk"
+   ]
+  },
+  {
+   "id": "picture_standing",
+   "room": "colateral",
+   "src": "kaykit_Furniture-Bits/KayKit-Furniture-Bits-1.0-main/addons/kaykit_furniture_bits/Assets/gltf/pictureframe_standing_A.gltf",
+   "pack": "kaykit-furniture",
+   "height": 0.35,
+   "tags": [
+    "frame",
+    "canvas"
+   ]
+  },
+  {
+   "id": "rocket",
+   "room": "breezedeploy",
+   "parts": [
+    "kenney_space-kit/Models/GLTF format/rocket_finsA.glb",
+    "kenney_space-kit/Models/GLTF format/rocket_fuelA.glb",
+    "kenney_space-kit/Models/GLTF format/rocket_topA.glb"
+   ],
+   "pack": "kenney-space",
+   "height": 2.4,
+   "tags": [
+    "rocket",
+    "deploy",
+    "launch"
+   ]
+  },
+  {
+   "id": "landing_pad",
+   "room": "breezedeploy",
+   "src": "kaykit_Space-Base-Bits/KayKit-Space-Base-Bits-1.0-main/addons/kaykit_space_base_bits/Assets/gltf/landingpad_small.gltf",
+   "pack": "kaykit-space",
+   "height": 0.25,
+   "tags": [
+    "pad",
+    "launch"
+   ]
+  },
+  {
+   "id": "video_camera",
+   "room": "tommyyipxyz",
+   "src": "original/video_camera.glb",
+   "pack": "original",
+   "height": 0.42,
+   "tags": [
+    "camera",
+    "video",
+    "studio"
+   ]
+  },
+  {
+   "id": "tripod",
+   "room": "tommyyipxyz",
+   "src": "polypizza/tripod.glb",
+   "pack": "polypizza",
+   "author": "Quaternius",
+   "url": "https://poly.pizza/m/sVTKUSz3m2",
+   "height": 1.25,
+   "tags": [
+    "tripod",
+    "studio"
+   ]
+  },
+  {
+   "id": "tv_modern",
+   "room": "tommyyipxyz",
+   "src": "kenney_furniture-kit/Models/GLTF format/televisionModern.glb",
+   "pack": "kenney-furniture",
+   "height": 0.9,
+   "tags": [
+    "screen",
+    "play"
+   ]
+  },
+  {
+   "id": "speaker",
+   "room": "tommyyipxyz",
+   "src": "kenney_furniture-kit/Models/GLTF format/speaker.glb",
+   "pack": "kenney-furniture",
+   "height": 0.9,
+   "tags": [
+    "audio"
+   ]
+  },
+  {
+   "id": "lamp_floor",
+   "room": "tommyyipxyz",
+   "src": "kenney_furniture-kit/Models/GLTF format/lampSquareFloor.glb",
+   "pack": "kenney-furniture",
+   "height": 1.6,
+   "tags": [
+    "light"
+   ]
+  },
+  {
+   "id": "dumbbell",
+   "room": "vital",
+   "src": "polypizza/dumbbell.glb",
+   "pack": "polypizza",
+   "author": "CreativeTrio",
+   "url": "https://poly.pizza/m/PW9q10xh5g",
+   "height": 0.22,
+   "tags": [
+    "fitness",
+    "workout"
+   ]
+  },
+  {
+   "id": "water_bottle",
+   "room": "vital",
+   "src": "kenney_survival-kit/Models/GLB format/bottle-large.glb",
+   "pack": "kenney-survival",
+   "height": 0.35,
+   "tags": [
+    "water",
+    "hydration"
+   ]
+  },
+  {
+   "id": "fridge_small",
+   "room": "vital",
+   "src": "kenney_furniture-kit/Models/GLTF format/kitchenFridgeSmall.glb",
+   "pack": "kenney-furniture",
+   "height": 0.9,
+   "tags": [
+    "food"
+   ]
+  },
+  {
+   "id": "mat",
+   "room": "vital",
+   "src": "kenney_furniture-kit/Models/GLTF format/rugRectangle.glb",
+   "pack": "kenney-furniture",
+   "width": 1.8,
+   "tags": [
+    "mat",
+    "floor"
+   ]
+  },
+  {
+   "id": "storefront",
+   "room": "dollarvibeclub",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_A.gltf",
+   "pack": "kaykit-city",
+   "height": 2.4,
+   "tags": [
+    "building",
+    "square",
+    "community"
+   ]
+  },
+  {
+   "id": "market_stall",
+   "room": "dollarvibeclub",
+   "src": "polypizza/market-stall.glb",
+   "pack": "polypizza",
+   "author": "Quaternius",
+   "url": "https://poly.pizza/m/4ZAhRv2tLG",
+   "width": 2.6,
+   "tags": [
+    "market",
+    "square"
+   ]
+  },
+  {
+   "id": "bench",
+   "room": "dollarvibeclub",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/bench.gltf",
+   "pack": "kaykit-city",
+   "height": 0.55,
+   "tags": [
+    "seat",
+    "square"
+   ]
+  },
+  {
+   "id": "streetlight",
+   "room": "dollarvibeclub",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/streetlight.gltf",
+   "pack": "kaykit-city",
+   "height": 2.4,
+   "tags": [
+    "light",
+    "street"
+   ]
+  },
+  {
+   "id": "stopwatch",
+   "room": "b2g-pomodoro",
+   "src": "polypizza/stopwatch.glb",
+   "pack": "polypizza",
+   "author": "scaranto",
+   "url": "https://poly.pizza/m/wZOaCBBiJ9",
+   "height": 0.6,
+   "tags": [
+    "timer",
+    "focus"
+   ]
+  },
+  {
+   "id": "alarm_clock",
+   "room": "b2g-pomodoro",
+   "src": "polypizza/clock-alarm.glb",
+   "pack": "polypizza",
+   "author": "CreativeTrio",
+   "url": "https://poly.pizza/m/y5f363OS9C",
+   "height": 0.35,
+   "tags": [
+    "clock",
+    "timer"
+   ]
+  },
+  {
+   "id": "tomato",
+   "room": "b2g-pomodoro",
+   "src": "kaykit_Restaurant-Bits/KayKit-Restaurant-Bits-1.0-main/addons/kaykit_restaurant_bits/Assets/gltf/food_ingredient_tomato.gltf",
+   "pack": "kaykit-restaurant",
+   "height": 0.5,
+   "tags": [
+    "pomodoro",
+    "tomato"
+   ]
+  },
+  {
+   "id": "tree",
+   "room": "b2g-pomodoro",
+   "src": "kenney_survival-kit/Models/GLB format/tree.glb",
+   "pack": "kenney-survival",
+   "height": 2.2,
+   "tags": [
+    "nature",
+    "scenery"
+   ]
+  },
+  {
+   "id": "tree_autumn",
+   "room": "b2g-pomodoro",
+   "src": "kenney_survival-kit/Models/GLB format/tree-autumn.glb",
+   "pack": "kenney-survival",
+   "height": 2.0,
+   "tags": [
+    "nature",
+    "scenery"
+   ]
+  },
+  {
+   "id": "easel",
+   "room": "novafront",
+   "src": "polypizza/easel.glb",
+   "pack": "polypizza",
+   "author": "reyshapes",
+   "url": "https://poly.pizza/m/DzrGZz1LRo",
+   "height": 1.7,
+   "tags": [
+    "portfolio",
+    "art",
+    "presentation"
+   ]
+  },
+  {
+   "id": "picture_large",
+   "room": "novafront",
+   "src": "kaykit_Furniture-Bits/KayKit-Furniture-Bits-1.0-main/addons/kaykit_furniture_bits/Assets/gltf/pictureframe_large_A.gltf",
+   "pack": "kaykit-furniture",
+   "height": 1.0,
+   "tags": [
+    "portfolio",
+    "frame"
+   ]
+  },
+  {
+   "id": "chair_modern",
+   "room": "novafront",
+   "src": "kenney_furniture-kit/Models/GLTF format/chairModernCushion.glb",
+   "pack": "kenney-furniture",
+   "height": 0.85,
+   "tags": [
+    "seat",
+    "booking"
+   ]
+  },
+  {
+   "id": "desk_phone",
+   "room": "hey-quad",
+   "src": "original/desk_phone.glb",
+   "pack": "original",
+   "height": 0.2,
+   "tags": [
+    "phone",
+    "receptionist",
+    "ai"
+   ]
+  },
+  {
+   "id": "phone_mobile",
+   "room": "hey-quad",
+   "src": "polypizza/phone.glb",
+   "pack": "polypizza",
+   "author": "Quaternius",
+   "url": "https://poly.pizza/m/k2kgBepoMU",
+   "height": 0.16,
+   "tags": [
+    "phone"
+   ]
+  },
+  {
+   "id": "desk",
+   "room": "hey-quad",
+   "src": "kenney_furniture-kit/Models/GLTF format/desk.glb",
+   "pack": "kenney-furniture",
+   "height": 0.78,
+   "tags": [
+    "desk",
+    "office"
+   ]
+  },
+  {
+   "id": "chair_desk",
+   "room": "hey-quad",
+   "src": "kenney_furniture-kit/Models/GLTF format/chairDesk.glb",
+   "pack": "kenney-furniture",
+   "height": 1.0,
+   "tags": [
+    "seat",
+    "office"
+   ]
+  },
+  {
+   "id": "speaker_small",
+   "room": "hey-quad",
+   "src": "kenney_furniture-kit/Models/GLTF format/speakerSmall.glb",
+   "pack": "kenney-furniture",
+   "height": 0.3,
+   "tags": [
+    "audio",
+    "voice"
+   ]
+  },
+  {
+   "id": "laptop",
+   "room": "yiplabs",
+   "src": "kenney_furniture-kit/Models/GLTF format/laptop.glb",
+   "pack": "kenney-furniture",
+   "height": 0.24,
+   "tags": [
+    "laptop",
+    "wordpress",
+    "web"
+   ]
+  },
+  {
+   "id": "computer_screen",
+   "room": "yiplabs",
+   "src": "kenney_furniture-kit/Models/GLTF format/computerScreen.glb",
+   "pack": "kenney-furniture",
+   "height": 0.45,
+   "tags": [
+    "monitor"
+   ]
+  },
+  {
+   "id": "coffee_machine",
+   "room": "yiplabs",
+   "src": "kenney_furniture-kit/Models/GLTF format/kitchenCoffeeMachine.glb",
+   "pack": "kenney-furniture",
+   "height": 0.35,
+   "tags": [
+    "coffee"
+   ]
+  },
+  {
+   "id": "plant_small",
+   "room": "yiplabs",
+   "src": "kenney_furniture-kit/Models/GLTF format/plantSmall1.glb",
+   "pack": "kenney-furniture",
+   "height": 0.35,
+   "tags": [
+    "plant",
+    "decor"
+   ]
+  },
+  {
+   "id": "column",
+   "room": "vestige",
+   "src": "polypizza/column.glb",
+   "pack": "polypizza",
+   "author": "Quaternius",
+   "url": "https://poly.pizza/m/wLubNpOTX4",
+   "height": 2.2,
+   "tags": [
+    "column",
+    "history",
+    "myth"
+   ]
+  },
+  {
+   "id": "column_simple",
+   "room": "vestige",
+   "src": "kenney_building-kit/Models/GLB format/column.glb",
+   "pack": "kenney-building",
+   "height": 2.2,
+   "tags": [
+    "column"
+   ]
+  },
+  {
+   "id": "bookcase",
+   "room": "vestige",
+   "src": "kenney_furniture-kit/Models/GLTF format/bookcaseOpen.glb",
+   "pack": "kenney-furniture",
+   "height": 1.8,
+   "tags": [
+    "books",
+    "stories"
+   ]
+  },
+  {
+   "id": "book_set",
+   "room": "vestige",
+   "src": "kaykit_Furniture-Bits/KayKit-Furniture-Bits-1.0-main/addons/kaykit_furniture_bits/Assets/gltf/book_set.gltf",
+   "pack": "kaykit-furniture",
+   "height": 0.25,
+   "tags": [
+    "books"
+   ]
+  },
+  {
+   "id": "rock",
+   "room": "vestige",
+   "src": "kenney_survival-kit/Models/GLB format/rock-a.glb",
+   "pack": "kenney-survival",
+   "height": 0.5,
+   "tags": [
+    "ruin",
+    "stone"
+   ]
+  },
+  {
+   "id": "potted_plant",
+   "room": "decor",
+   "src": "kenney_furniture-kit/Models/GLTF format/pottedPlant.glb",
+   "pack": "kenney-furniture",
+   "height": 0.9,
+   "tags": [
+    "plant",
+    "decor"
+   ]
+  },
+  {
+   "id": "bush",
+   "room": "decor",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/bush.gltf",
+   "pack": "kaykit-city",
+   "height": 0.6,
+   "tags": [
+    "plant",
+    "plaza"
+   ]
+  },
+  {
+   "id": "visitor_a",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-female-a.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "visitor",
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "visitor_b",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-male-b.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "visitor",
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "visitor_c",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-female-c.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "visitor",
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "visitor_d",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-male-e.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "visitor",
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "house_kk_a",
+   "room": "buildings",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_A_withoutBase.gltf",
+   "pack": "kaykit-city",
+   "width": 8.5,
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "house_kk_b",
+   "room": "buildings",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_B_withoutBase.gltf",
+   "pack": "kaykit-city",
+   "width": 8.5,
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "house_kk_c",
+   "room": "buildings",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_C_withoutBase.gltf",
+   "pack": "kaykit-city",
+   "width": 8.5,
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "house_kk_d",
+   "room": "buildings",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_D_withoutBase.gltf",
+   "pack": "kaykit-city",
+   "width": 8.5,
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "house_kk_e",
+   "room": "buildings",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_E_withoutBase.gltf",
+   "pack": "kaykit-city",
+   "width": 8.5,
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "house_kk_f",
+   "room": "buildings",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_F_withoutBase.gltf",
+   "pack": "kaykit-city",
+   "width": 8.5,
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "house_kk_g",
+   "room": "buildings",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_G_withoutBase.gltf",
+   "pack": "kaykit-city",
+   "width": 8.5,
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "house_kk_h",
+   "room": "buildings",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/building_H_withoutBase.gltf",
+   "pack": "kaykit-city",
+   "width": 8.5,
+   "tags": [
+    "building"
+   ]
+  },
+  {
+   "id": "house_sub_a",
+   "room": "buildings",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-a.glb",
+   "pack": "kenney-suburban",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "house_sub_c",
+   "room": "buildings",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-c.glb",
+   "pack": "kenney-suburban",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "house_sub_f",
+   "room": "buildings",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-f.glb",
+   "pack": "kenney-suburban",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "house_sub_k",
+   "room": "buildings",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-k.glb",
+   "pack": "kenney-suburban",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "house_sub_p",
+   "room": "buildings",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-p.glb",
+   "pack": "kenney-suburban",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "house_sub_t",
+   "room": "buildings",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-t.glb",
+   "pack": "kenney-suburban",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "shop_a",
+   "room": "buildings",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-a.glb",
+   "pack": "kenney-commercial",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "shop"
+   ]
+  },
+  {
+   "id": "shop_c",
+   "room": "buildings",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-c.glb",
+   "pack": "kenney-commercial",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "shop"
+   ]
+  },
+  {
+   "id": "shop_e",
+   "room": "buildings",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-e.glb",
+   "pack": "kenney-commercial",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "shop"
+   ]
+  },
+  {
+   "id": "shop_h",
+   "room": "buildings",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-h.glb",
+   "pack": "kenney-commercial",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "shop"
+   ]
+  },
+  {
+   "id": "shop_k",
+   "room": "buildings",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-k.glb",
+   "pack": "kenney-commercial",
+   "width": 8.5,
+   "tags": [
+    "building",
+    "shop"
+   ]
+  },
+  {
+   "id": "car_sedan",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/car_sedan.gltf",
+   "pack": "kaykit-city",
+   "height": 1.5,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "car_taxi",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/car_taxi.gltf",
+   "pack": "kaykit-city",
+   "height": 1.6,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "car_hatchback",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/car_hatchback.gltf",
+   "pack": "kaykit-city",
+   "height": 1.5,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "firehydrant",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/firehydrant.gltf",
+   "pack": "kaykit-city",
+   "height": 0.8,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "trash_A",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/trash_A.gltf",
+   "pack": "kaykit-city",
+   "height": 1.0,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "watertower",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/watertower.gltf",
+   "pack": "kaykit-city",
+   "height": 7.0,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "dumpster",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/dumpster.gltf",
+   "pack": "kaykit-city",
+   "height": 1.3,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "tree_large",
+   "room": "nature",
+   "src": "kenney_city-kit-suburban/Models/GLB format/tree-large.glb",
+   "pack": "kenney-suburban",
+   "height": 4.5,
+   "tags": [
+    "nature"
+   ]
+  },
+  {
+   "id": "tree_small",
+   "room": "nature",
+   "src": "kenney_city-kit-suburban/Models/GLB format/tree-small.glb",
+   "pack": "kenney-suburban",
+   "height": 3.0,
+   "tags": [
+    "nature"
+   ]
+  },
+  {
+   "id": "planter",
+   "room": "street",
+   "src": "kenney_city-kit-suburban/Models/GLB format/planter.glb",
+   "pack": "kenney-suburban",
+   "height": 0.8,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "fence_1x3",
+   "room": "street",
+   "src": "kenney_city-kit-suburban/Models/GLB format/fence-1x3.glb",
+   "pack": "kenney-suburban",
+   "height": 1.0,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "arcade_machine",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/arcade-machine.glb",
+   "pack": "kenney-arcade",
+   "height": 1.9,
+   "tags": [
+    "plaza",
+    "fun"
+   ]
+  },
+  {
+   "id": "vending_machine",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/vending-machine.glb",
+   "pack": "kenney-arcade",
+   "height": 1.9,
+   "tags": [
+    "plaza",
+    "fun"
+   ]
+  },
+  {
+   "id": "prize_wheel",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/prize-wheel.glb",
+   "pack": "kenney-arcade",
+   "height": 2.0,
+   "tags": [
+    "plaza",
+    "fun"
+   ]
+  },
+  {
+   "id": "satellite_dish",
+   "room": "breezedeploy",
+   "src": "kenney_space-kit/Models/GLTF format/satelliteDish.glb",
+   "pack": "kenney-space",
+   "height": 2.2,
+   "tags": [
+    "deploy"
+   ]
+  },
+  {
+   "id": "signpost",
+   "room": "street",
+   "src": "kenney_survival-kit/Models/GLB format/signpost.glb",
+   "pack": "kenney-survival",
+   "height": 1.8,
+   "tags": [
+    "sign"
+   ]
+  },
+  {
+   "id": "avatar_female_b",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-female-b.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_female_d",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-female-d.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_female_e",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-female-e.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_female_f",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-female-f.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_male_a",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-male-a.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_male_c",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-male-c.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_male_d",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-male-d.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_male_f",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-male-f.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_male_g",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-male-g.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_robot",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-robot.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_worker",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-worker.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "avatar_alien",
+   "room": "characters",
+   "src": "kenney_mini-characters/Models/GLB format/character-alien.glb",
+   "pack": "kenney-mini-characters",
+   "raw": true,
+   "native_size": [
+    1.1,
+    0.78,
+    0.5
+   ],
+   "tags": [
+    "avatar",
+    "animated"
+   ]
+  },
+  {
+   "id": "com_a",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-a.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_b",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-b.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_c",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-c.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_d",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-d.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_e",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-e.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_f",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-f.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_g",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-g.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_h",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-h.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_i",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-i.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_j",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-j.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_k",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-k.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_l",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-l.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_m",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-m.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "com_n",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-n.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city"
+   ]
+  },
+  {
+   "id": "sky_a",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-skyscraper-a.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city",
+    "tall"
+   ]
+  },
+  {
+   "id": "sky_b",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-skyscraper-b.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city",
+    "tall"
+   ]
+  },
+  {
+   "id": "sky_c",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-skyscraper-c.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city",
+    "tall"
+   ]
+  },
+  {
+   "id": "sky_d",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-skyscraper-d.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city",
+    "tall"
+   ]
+  },
+  {
+   "id": "sky_e",
+   "room": "city",
+   "src": "kenney_city-kit-commercial/Models/GLB format/building-skyscraper-e.glb",
+   "pack": "kenney-commercial",
+   "scale": 9,
+   "tags": [
+    "building",
+    "city",
+    "tall"
+   ]
+  },
+  {
+   "id": "sub_a",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-a.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_b",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-b.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_c",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-c.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_d",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-d.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_e",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-e.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_f",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-f.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_g",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-g.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_h",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-h.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_i",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-i.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_j",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-j.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_k",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-k.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_l",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-l.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_m",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-m.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_n",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-n.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_o",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-o.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_p",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-p.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_q",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-q.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_r",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-r.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_s",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-s.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_t",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-t.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "sub_u",
+   "room": "suburb",
+   "src": "kenney_city-kit-suburban/Models/GLB format/building-type-u.glb",
+   "pack": "kenney-suburban",
+   "scale": 7,
+   "tags": [
+    "building",
+    "house"
+   ]
+  },
+  {
+   "id": "car_police",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/car_police.gltf",
+   "pack": "kaykit-city",
+   "height": 1.6,
+   "tags": [
+    "car"
+   ]
+  },
+  {
+   "id": "car_stationwagon",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/car_stationwagon.gltf",
+   "pack": "kaykit-city",
+   "height": 1.6,
+   "tags": [
+    "car"
+   ]
+  },
+  {
+   "id": "trafficlight",
+   "room": "street",
+   "src": "kaykit_City-Builder-Bits/KayKit-City-Builder-Bits-1.0-main/addons/kaykit_city_builder_bits/Assets/gltf/trafficlight_A.gltf",
+   "pack": "kaykit-city",
+   "height": 3.2,
+   "tags": [
+    "street"
+   ]
+  },
+  {
+   "id": "f_bedDouble",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/bedDouble.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_loungeSofa",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/loungeSofa.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_loungeChair",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/loungeChair.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_tableCoffee",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/tableCoffee.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_cabinetTelevision",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/cabinetTelevision.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_televisionModern",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/televisionModern.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_kitchenFridge",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/kitchenFridge.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_kitchenStove",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/kitchenStove.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_kitchenCabinet",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/kitchenCabinet.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_kitchenSink",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/kitchenSink.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_kitchenBar",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/kitchenBar.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_stoolBar",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/stoolBar.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_bookcaseOpen",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/bookcaseOpen.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_lampRoundFloor",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/lampRoundFloor.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_rugRound",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/rugRound.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_rugRectangle",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/rugRectangle.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_pottedPlant",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/pottedPlant.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_plantSmall2",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/plantSmall2.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_desk",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/desk.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_chairDesk",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/chairDesk.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_computerScreen",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/computerScreen.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_sideTable",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/sideTable.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_bathtub",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/bathtub.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_toilet",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/toilet.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_bathroomSink",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/bathroomSink.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_tableRound",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/tableRound.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_chair",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/chair.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_speaker",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/speaker.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_radio",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/radio.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_coatRackStanding",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/coatRackStanding.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_bedSingle",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/bedSingle.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "f_cardboardBoxClosed",
+   "room": "furniture",
+   "src": "kenney_furniture-kit/Models/GLTF format/cardboardBoxClosed.glb",
+   "pack": "kenney-furniture",
+   "scale": 2.0,
+   "tags": [
+    "furniture",
+    "home"
+   ]
+  },
+  {
+   "id": "air_hockey",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/air-hockey.glb",
+   "pack": "kenney-arcade",
+   "height": 1.0,
+   "tags": [
+    "arcade",
+    "fun"
+   ]
+  },
+  {
+   "id": "basketball_game",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/basketball-game.glb",
+   "pack": "kenney-arcade",
+   "height": 2.3,
+   "tags": [
+    "arcade",
+    "fun"
+   ]
+  },
+  {
+   "id": "claw_machine",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/claw-machine.glb",
+   "pack": "kenney-arcade",
+   "height": 2.1,
+   "tags": [
+    "arcade",
+    "fun"
+   ]
+  },
+  {
+   "id": "dance_machine",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/dance-machine.glb",
+   "pack": "kenney-arcade",
+   "height": 1.8,
+   "tags": [
+    "arcade",
+    "fun"
+   ]
+  },
+  {
+   "id": "pinball",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/pinball.glb",
+   "pack": "kenney-arcade",
+   "height": 1.7,
+   "tags": [
+    "arcade",
+    "fun"
+   ]
+  },
+  {
+   "id": "ticket_machine",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/ticket-machine.glb",
+   "pack": "kenney-arcade",
+   "height": 1.6,
+   "tags": [
+    "arcade",
+    "fun"
+   ]
+  },
+  {
+   "id": "cash_register",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/cash-register.glb",
+   "pack": "kenney-arcade",
+   "height": 0.45,
+   "tags": [
+    "arcade",
+    "fun"
+   ]
+  },
+  {
+   "id": "gambling_machine",
+   "room": "plaza",
+   "src": "kenney_mini-arcade/Models/GLB format/gambling-machine.glb",
+   "pack": "kenney-arcade",
+   "height": 1.9,
+   "tags": [
+    "arcade",
+    "fun"
+   ]
+  }
+ ]
+}
