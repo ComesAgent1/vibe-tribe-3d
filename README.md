@@ -319,3 +319,108 @@ The phone's **Life** app shows your needs, your skills and where to go for each 
 
 Personal state for these features is stored in this browser.
 
+**Founders** (`js/founders.js`): the buildathon's founders, TOMMYYIPXYZ (Tommy, the host) and YipLabs.be (Hunter), get landmark rooms. They keep the same plot as every other room, as the brief's shared footprint requires. Their buildings have three extra floors (about 22–25 m against at most 14 m elsewhere), with:
+- a turning gold crown with gems in the project's colour;
+- two pulsing 70 m light beams, visible across the map;
+- a "★ HACKATHON FOUNDER" banner on the façade;
+- waving gold flags on the plot corners and a plaque with their name and role;
+- a ★ in their map label, owner tag and profile.
+
+**Judge console** (`js/judge.js`; press **J**, or use the gold "Judges" button): the brief as a live checklist inside the world.
+- **The four required checks** run against the server with read-only requests, so nothing is created or uploaded:
+  - **MCP:** OAuth discovery answers 200, and `/mcp` answers 401 with `WWW-Authenticate`.
+  - **API key:** the route answers 401 without a key.
+  - **PDF:** the brief is behind sign-in, or downloads when you are signed in.
+  - **PNG:** the template is served and the upload route exists.
+
+  Each check shows a ✓, with a ready `claude mcp add …` or `curl …` command to copy.
+- **What to show (page 20) and every brief point** each have a "Show me" button that takes you there: the arch, map view, a profile, a shared `/p/` link, reopening the profile from the mainframe, the studio, the admin page and so on.
+- **The 36 optional features (page 19)** are marked honestly, 28 done and 8 not. Each done feature has a "Show me", and features stored per browser carry a tag saying so.
+- **Admins** (judges' accounts) get a welcome hint after signing in, and the title screen mentions J.
+
+**Talking to people** (`js/dialogue.js`): every character carries `userData.npc` (kind, name, role). Walk up and press E to open an RPG-style dialogue: a portrait, typed-out lines, numbered choices (keys 1–9) and a box to ask anything, answered by topic in English or Spanish. 🔈 reads the lines aloud. The character turns to face you, and walkers stop while you talk. Who you can talk to:
+- **Project owners:** ask what the project is, try its demo, play their introduction or follow them. Tommy and Hunter, the founders, also explain what makes a winning entry and open the judge console.
+- **Room teams.**
+- **AI HQ engineers:** how to connect your agent over MCP.
+- **The arcade:** the prize counter and a regular player.
+- **Vibe Gym:** a trainer who starts workouts.
+- **Club Vibe:** a bartender who serves mocktails and fries, and dancers who invite you to dance.
+- **Tribe International:** check-in agents and a barista.
+- **Visitors:** they give tips and suggest places to go, with a travel button.
+
+Choices that do something start the matching activity or open the matching screen.
+
+**Main menu**: when the world has loaded, the title screen becomes a menu.
+- **Signed out:** "Play as guest", "Sign in" and "Create account", plus "How to play" and "For judges".
+- **Signed in:** "Signed in as …" with "Play" and "Sign out" (and "Admin" for admins).
+
+The forms post to the backend's real routes (`/api/auth/signup`, `/api/auth/login`, `/api/auth/logout`, with a session cookie) and show the server's own error messages in place. After you sign in or create an account, `refreshSession()` reloads `/api/me` and `/api/world` without reloading the page, so your private draft appears and the Build button reads "Build my room". The same menu opens during the game from phone → Settings → Account. In the offline demo, accounts are disabled and the menu says so.
+
+**Live multiplayer** (`js/multiplayer.js`; backend in `server/live.js`):
+- **Presence:** every browser sends its position, facing, animation and look a few times a second while moving (`POST /api/presence`), with a heartbeat every 4 s. The server batches everyone out over the live stream as `players` events five times a second, and `leave` drops anyone silent for 10 s.
+- **Other people:** they appear with their chosen body and colours, a name tag (their member name, or "Guest abcd"), their current animation and smoothed movement.
+- **Chat:** Enter opens it (`POST /api/chat`, one message a second, 140 characters max). Messages float over the speaker's head and land in the chat panel, tagged with the room the speaker is in. Each profile's Community tab shows that room's chat (live room chat).
+
+**Polls** (`js/polls.js`; `/api/polls/:room`, stored in the `polls` and `poll_votes` tables):
+- **Tribe poll:** a poll for everyone at the Tribe Center board ("What should the tribe build next?").
+- **Room polls:** each room owner runs one from their profile.
+- **Voting:** one vote each (members by account, guests by browser), changeable, with results streamed live.
+
+**Ambience** (`js/ambience.js`), all synthesized:
+- **Sound:** waves that swell near the water, birds by day and crickets by night, Club Vibe's beat getting louder as you approach, and the planes' rumble.
+- **Day and night:** they follow a 15-minute clock shared by everyone, with dusk colours, and the plaza's string lights brighten at night.
+- **Tribe FM:** a phone app with three generated stations (lo-fi, synthwave, tropical chill).
+
+
+**More islands** (`js/park.js`, `js/isles.js`), each with a shuttle pier on the plaza and its own pier back:
+- **Vibe Land (west)** is an amusement park with four rides you can get on, all free (E at the gate, E again to get off early):
+  - a Ferris wheel whose 12 gondolas stay level;
+  - a carousel of bobbing horses;
+  - a roller coaster whose train is slow up the lift hill and fast down the drops, and lets you off after one lap;
+  - a 30 m drop tower.
+
+  Around the rides are cotton candy and lemonade stalls, a ring toss (2 coins for 3 rings, tickets or a plush), chasing lights and fireworks on some nights. The lights, track ties and supports are instanced meshes.
+- **Lighthouse Point (north)** has a striped lighthouse:
+  - you can climb it for a walk round the gallery;
+  - its beam turns, brighter at night.
+
+  Also on the island: a sea arch, tide pools, a picnic lawn and fishing off the rocks.
+- **Palm Cove (south)** is a sandy beach with palms, hammocks, a campfire with log seats, a beach volleyball court, the Coco Shack, loungers and a lifeguard tower.
+- **Eight sand islets** sit round the outer river for boats to find.
+- **Project islands:** grid cells under or next to all of these never get a project island.
+- **New activities:** campfire, volley and view.
+- **New quests:** ride 3 rides, visit the three new islands, climb the lighthouse.
+- **New NPCs:** Gus (ride operator), Candy and Kai (food), Marlo (lighthouse keeper) and Reef (lifeguard). They take you to rides or start activities.
+
+**Floating in space** (`js/space.js`):
+- **The disc:** the whole world sits on a disc of layered red rock that tapers to a point underneath. The far bank ends in a beach at 352 m, and the outer sea runs to the rim at 440 m, where it pours off in eleven waterfall curtains (an animated shader with falling streaks, foam at the lip, fading into space).
+- **Around the rim:** broken slabs jut out between the falls, 260 asteroids drift round, four grassy rocks with trees and their own little falls float nearby, and clouds hug the rim.
+- **The sky** is a nebula shader dome (violet, magenta and peach towards the sun by day; indigo at night; stars always out) that melts into the fog colour at the horizon. The fog and sky follow the 15-minute day clock.
+- **The far bank** has four mountains (two snow-capped) in place of the old distant hills, and walking stops at the outer beach.
+- **The title screen** orbits the whole disc from 780 m out, and the opening flight dives in from there; while it runs, distance culling is off and the far plane is 1700 m.
+- **The phone map** shows space, the outer sea and the bank ring.
+
+**Lights that really light** (`js/lights.js`):
+- **Sources:** every lamp in the world is a light source, about 115 of them. Street lights and floor lamps are found by model. Everything else opts in with `userData.light`: building pendant lamps, the plaza's string lights and arch lanterns, Club Vibe's neon, the lighthouse lamp, the campfire (it flickers) and Vibe Land's arch, wheel, carousel, stalls and drop tower.
+- **Real lights:** a fixed pool of 10 PointLights (5 on touch devices) goes to the lit, visible sources nearest you four times a second. The count never changes, so shaders never recompile.
+- **Far away:** every source also casts a soft additive glow on the ground under it and a halo round its bulb.
+- **Day and night:** everything fades in with dusk and out at dawn.
+
+**Vibe Space Center** (`js/rocket.js`):
+- **The site:** a launch pad on the far bank. It has a two-stage rocket with nine engines, grid fins and legs, a crew capsule with a real window (a hole in the hull, a cabin inside, you at the glass), a braced service tower with a crew access arm, lightning masts with floodlights and a crew kiosk.
+- **Getting there:** Phone → Travel → Vibe Space Center. The Travel list now shows every place.
+- **The flight:** E at the kiosk plays a ~56 s cinematic with 13 camera shots, shake, letterbox, captions, synthesized sound and a Skip button:
+  1. countdown;
+  2. ignition with smoke billowing out of the flame trench;
+  3. liftoff on a real acceleration curve with a gentle gravity turn;
+  4. a wide shot of the floating world falling away;
+  5. stage separation, with the first stage tumbling back and the second stage lighting;
+  6. orbit among a ringed gas giant, a red planet, a blue planet and a moon;
+  7. a push-in on your character at the window (hands up, looking all round, "!");
+  8. an over-the-shoulder view of the giant through the glass;
+  9. "3 HOURS LATER";
+  10. re-entry inside a plasma glow with sparks;
+  11. three striped parachutes;
+  12. splashdown in the outer sea with spray and a foam ring, the waterfalls behind.
+- **Coming home:** you are back at Tribe Center in an astronaut suit (helmet with a gold visor, oxygen pack, white-grey clothes). The suit lasts until you reload: it is not saved. Until then it is a backpack item you can take off or put back on.
+- **New quest:** "Fly to space".

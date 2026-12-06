@@ -23,11 +23,12 @@ export function kit(ctx) {
   const cyl = (rt, rb, h, mat, x, y, z, seg = 16, parent = root) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
   const model = (id, x, z, rotDeg = 0, s = 1, y = 0) => { const o = spawn(id); o.position.set(x, y, z); o.rotation.y = THREE.MathUtils.degToRad(rotDeg); o.scale.setScalar(s); root.add(o); return o; };
   const people = [];
-  const npc = (id, x, z, face, anims, hue) => {
-    const o = spawn(id); o.scale.setScalar(2.1); o.position.set(x, 0.06, z); o.rotation.y = face; root.add(o); paint?.(o, hue ?? (x * 53 + 200) % 360, 1.2);
+  const npc = (id, x, z, face, anims, hue, info) => {
+    const o = spawn(id); o.scale.setScalar(2.5); o.position.set(x, 0.06, z); o.rotation.y = face; root.add(o); paint?.(o, hue ?? (x * 53 + 200) % 360, 1.2);
     const mx = new THREE.AnimationMixer(o);
     const clips = anims.map(a => THREE.AnimationClip.findByName(cache[id].animations, a) || THREE.AnimationClip.findByName(cache[id].animations, 'idle')).filter(Boolean);
     const acts = clips.map(c => mx.clipAction(c)); acts[0]?.play(); mx.update(0.01);
+    if (info) o.userData.npc = info;
     people.push({ o, mx, acts, cur: 0, t: Math.random() * 2, face }); return o;
   };
   // a spot in local coordinates: localFace is the direction you face (0 = toward the plaza side, +z)
@@ -140,7 +141,7 @@ export function buildGym(ctx) {
     spot('run', x, -9.8, Math.PI, { y: 0.25, label: 'Run on the treadmill' });
   }
   for (const x of [-10, -6]) { model('mat', x, -1.6, 0, 1, 0.07); spot('jacks', x, -1.6, 0, { label: 'Do jumping jacks' }); }
-  npc('avatar_male_g', -8, 1.6, Math.PI, ['emote-yes', 'jump'], 30);
+  npc('avatar_male_g', -8, 1.6, Math.PI, ['emote-yes', 'jump'], 30, { kind: 'trainer', name: 'Coach Rui', role: 'Trainer · Vibe Gym', color: '#2f9c95' });
   box(0.6, 1.0, 0.6, M('#e9edf1'), 6.5, 0.5, 2.6); solid(6.5, 2.6, 0.6, 0.6, 1.0);
   model('water_bottle', 6.5, 2.6, 0, 1.6, 1.0);
   spot('drink', 5.3, 2.6, Math.PI / 2, { label: 'Drink some water' });
@@ -235,7 +236,7 @@ export function buildClub(ctx) {
   // DJ booth on a riser at the back, with an equaliser wall
   box(9, 0.4, 4.4, M('#221d29'), 0, 0.2, -11.2); solid(0, -11.2, 9, 4.4, 0.4);
   box(4.4, 1.05, 1.1, M('#15121b'), 0, 0.92, -9.9); solid(0, -9.9, 4.4, 1.1, 1.45);
-  box(4.5, 0.05, 1.2, M('#ff4fa3', { emissive: '#ff4fa3', emissiveIntensity: 0.8 }), 0, 0.44, -9.32);
+  box(4.5, 0.05, 1.2, M('#ff4fa3', { emissive: '#ff4fa3', emissiveIntensity: 0.8 }), 0, 0.44, -9.32).userData.light = { color: '#ff4fa3', power: 18, range: 10 };
   const platters = [];
   for (const x of [-1.3, 1.3]) { cyl(0.45, 0.45, 0.06, M('#2b2f36'), x, 1.48, -9.95, 20); const p = cyl(0.4, 0.4, 0.03, M('#111318'), x, 1.53, -9.95, 20); box(0.5, 0.012, 0.04, M('#F2C06B'), 0, 0.02, 0, p); platters.push(p); }
   box(0.9, 0.08, 0.6, M('#20242b'), 0, 1.49, -9.95);
@@ -247,7 +248,7 @@ export function buildClub(ctx) {
 
   // karaoke stage on the left with a lyrics screen
   box(6, 0.5, 6, M('#3b2d61'), -12, 0.25, -2); solid(-12, -2, 6, 6, 0.5);
-  box(6.2, 0.06, 0.2, M('#4ff0ff', { emissive: '#4ff0ff', emissiveIntensity: 1 }), -12, 0.5, 1.05);
+  box(6.2, 0.06, 0.2, M('#4ff0ff', { emissive: '#4ff0ff', emissiveIntensity: 1 }), -12, 0.5, 1.05).userData.light = { color: '#4ff0ff', power: 18, range: 10 };
   const lyrTex = canvasTex(512, 256, () => {});
   const lyr = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 2.2), new THREE.MeshBasicMaterial({ map: lyrTex })); lyr.position.set(-14.85, 2.6, -2); lyr.rotation.y = Math.PI / 2; root.add(lyr);
   box(0.2, 2.6, 4.8, steel, -15, 2.6, -2); solid(-15, -2, 0.3, 4.8, 3.9);
@@ -262,12 +263,12 @@ export function buildClub(ctx) {
   const bottleCols = ['#5fe08a', '#F2C06B', '#ff7cc0', '#4ff0ff', '#e9784a'];
   for (let k = 0; k < 14; k++) cyl(0.08, 0.1, 0.4, M(bottleCols[k % 5], { roughness: 0.2, transparent: true, opacity: 0.85 }), 15.25, 1.95 + (k % 2) * 0.7, -5.6 + (k >> 1) * 1.05, 10);
   for (const [k, z] of [-5, -2.5, 0, 2.5].entries()) { model('f_stoolBar', 11.3, z, 90, 1.1); spot(k === 3 ? 'eat' : 'drink', 10.7, z, Math.PI / 2, { label: k === 3 ? 'Order fries' : 'Order a mocktail' }); }
-  npc('avatar_worker', 14.2, -2, -Math.PI / 2, ['idle', 'interact-right'], 190);
+  npc('avatar_worker', 14.2, -2, -Math.PI / 2, ['idle', 'interact-right'], 190, { kind: 'bartender', name: 'Marisol', role: 'Bartender · Club Vibe', color: '#ff4fa3' });
 
   // dancers and a lounge corner
-  npc('avatar_female_d', -2.6, 2.4, Math.PI * 0.1, ['emote-yes', 'jump', 'attack-kick-right'], 320);
-  npc('avatar_male_c', 2.4, -4.4, Math.PI * 0.9, ['jump', 'emote-yes', 'attack-kick-left'], 260);
-  npc('avatar_female_e', 3.6, 2.0, -Math.PI * 0.2, ['emote-yes', 'emote-no'], 40);
+  npc('avatar_female_d', -2.6, 2.4, Math.PI * 0.1, ['emote-yes', 'jump', 'attack-kick-right'], 320, { kind: 'dancer', name: 'Vivi', role: 'Dancer · Club Vibe', color: '#8a6cf0' });
+  npc('avatar_male_c', 2.4, -4.4, Math.PI * 0.9, ['jump', 'emote-yes', 'attack-kick-left'], 260, { kind: 'dancer', name: 'Rafa', role: 'Dancer · Club Vibe', color: '#4ff0ff' });
+  npc('avatar_female_e', 3.6, 2.0, -Math.PI * 0.2, ['emote-yes', 'emote-no'], 40, { kind: 'dancer', name: 'Lola', role: 'Dancer · Club Vibe', color: '#F2C06B' });
   for (const [x, z, r] of [[-12, 8], [-6, 10.5]]) { model('bench', x, z, 0, 1); solid(x, z, 2.2, 0.8, 0.6); }
   model('f_tableRound', -9, 8.6, 0, 0.8); solid(-9, 8.6, 1.2, 1.2, 0.7);
   for (const [x, z] of [[-16, 11], [16, 11], [-16, -12.5], [16, -12.5]]) model('lamp_floor', x, z, 0, 1.2);

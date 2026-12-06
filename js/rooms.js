@@ -10,6 +10,7 @@ import { furnish, wallDecor } from './furnish.js';
 import { THEMES, themeFor, archetypeFor } from './themes.js';
 import { createHome } from './home.js';
 import { paintCharacter } from './avatar.js';
+import { FOUNDERS, EXTRA_FLOORS, addFounderLandmark } from './founders.js';
 
 export const TILE_H = 0.5;
 export const tilesFor = net => 1 + Math.floor(Math.max(0, net) / 10);
@@ -62,12 +63,14 @@ export function buildRoom(ctx, room, opts = {}) {
   const style = spec ? 'none' : room.style || 'house_kk_a';
   let buildingFront = -1;
   // ---- every room lives inside its own building (your house uses the furnished home instead)
-  let building = null;
+  let building = null, founder = null;
+  const F = FOUNDERS[room.id];
   if (style !== 'house') {
     const innerMat = new THREE.MeshStandardMaterial({ map: wallTex(room.spec?.walls?.color || TH.walls[0], room.spec?.walls?.style || TH.walls[1]) });
     building = createBuilding(top, { size: PLOT, seed, inner: innerMat, sign: signTexture(room.name, room.color), name: room.name, accent: room.color,
-      archetype: archetypeFor(room, theme, seed), spawn, lamps: [[-3.5, -3.5], [3.5, -3.5], [-3.5, 1.75], [3.5, 1.75]] });
+      archetype: archetypeFor(room, theme, seed), spawn, lamps: [[-3.5, -3.5], [3.5, -3.5], [-3.5, 1.75], [3.5, 1.75]], extraFloors: F ? EXTRA_FLOORS : 0 });
     for (const c of building.colliders) colliders.push([c, 1]);
+    if (F) { founder = addFounderLandmark(top, { height: building.height, size: PLOT, accent: room.color, name: room.name, ...F }); for (const c of founder.colliders) colliders.push([c, 1]); }
   } else {
     const post = new THREE.Mesh(new THREE.PlaneGeometry(4, 1), new THREE.MeshBasicMaterial({ map: signTexture(room.name, room.color), side: THREE.DoubleSide }));
     post.position.set(-4.3, 2.2, 5.2); post.rotation.y = 0.5; top.add(post);
@@ -98,13 +101,14 @@ export function buildRoom(ctx, room, opts = {}) {
   // ---- owner (your own room has no NPC: you are the owner)
   let npc = null;
   if (!opts.mine) {
-    const owner = spawn(room.avatar || 'visitor_a'); owner.scale.setScalar(2.1); owner.position.set(ownerAt[0], 0, ownerAt[1]); top.add(owner);
+    const owner = spawn(room.avatar || 'visitor_a'); owner.scale.setScalar(2.5); owner.position.set(ownerAt[0], 0, ownerAt[1]); top.add(owner);
     paintCharacter(owner, opts.hue ?? 0, 1.15);
     const mixer = new THREE.AnimationMixer(owner), clips = cache[room.avatar || 'visitor_a'].animations;
     const idle = mixer.clipAction(THREE.AnimationClip.findByName(clips, 'idle')); idle.play();
     const wave = mixer.clipAction(THREE.AnimationClip.findByName(clips, 'emote-yes'));
-    const t = tag(`${room.owner} <small>· ${room.name}</small>`); t.position.set(0, 1.0, 0); owner.add(t);
+    const t = tag(F ? `★ ${room.owner} <small>· ${F.role}</small>` : `${room.owner} <small>· ${room.name}</small>`); t.position.set(0, 1.0, 0); owner.add(t);
     npc = { obj: owner, mixer, idle, wave, tag: t, waving: false };
+    owner.userData.npc = { kind: 'owner', name: room.owner || room.name, role: F ? F.role : `Owner · ${room.name}`, room, founder: !!F, color: room.color };
   }
   // ---- staff working at the desks
   const staff = [];
@@ -112,16 +116,17 @@ export function buildRoom(ctx, room, opts = {}) {
   for (const [i, [x, z, rot]] of extra.seats.slice(0, 2).entries()) {
     const id = STAFF[(seed + i * 3) % STAFF.length];
     if (!cache[id]) continue;
-    const w = spawn(id); w.scale.setScalar(2.1); w.position.set(x, 0.05, z); w.rotation.y = THREE.MathUtils.degToRad(rot); top.add(w);
+    const w = spawn(id); w.scale.setScalar(2.5); w.position.set(x, 0.05, z); w.rotation.y = THREE.MathUtils.degToRad(rot); top.add(w);
     paintCharacter(w, ((seed + i * 5) % 12) * 30, 1.1);
     const mixer = new THREE.AnimationMixer(w), clips = cache[id].animations;
     (mixer.clipAction(THREE.AnimationClip.findByName(clips, 'sit') || THREE.AnimationClip.findByName(clips, 'idle'))).play();
     staff.push({ obj: w, mixer, acc: 0 });
+    w.userData.npc = { kind: 'team', name: ['Ana', 'Leo', 'Mia', 'Kai', 'Noa', 'Sam', 'Iris', 'Teo', 'Lua', 'Max', 'Zoe', 'Eli'][(seed + i * 7) % 12], role: `${room.name} team`, room, color: room.color };
   }
   // ---- lamp posts either side of the door, on the island itself (they don't rise with the tiles)
   for (const x of [-3.6, 3.6]) { const l = spawn('streetlight'); l.position.set(x, 0, 8.3); l.rotation.y = x > 0 ? -Math.PI / 2 : Math.PI / 2; root.add(l); colliders.push([l, 0.3]); }
   // ---- labels
-  const mapTag = tag((opts.isNew ? '<small>NEW</small> · ' : '') + room.name, 'tag room'); mapTag.position.set(0, 12, 0); root.add(mapTag); mapTag.visible = false;
+  const mapTag = tag((opts.isNew ? '<small>NEW</small> · ' : '') + (F ? '★ ' : '') + room.name + (F ? ' <small>founder</small>' : ''), 'tag room'); mapTag.position.set(0, 12, 0); root.add(mapTag); mapTag.visible = false;
   let draftTag = null;
   if (opts.draft) { draftTag = tag(opts.draft === true ? 'Draft · only you can see this' : opts.draft, 'tag'); draftTag.position.set(0, 7, 2); root.add(draftTag); }
 
@@ -181,6 +186,7 @@ export function buildRoom(ctx, room, opts = {}) {
       inBuilding = !mapMode && building.isInside(local) && local.y > top.position.y - 1 && local.y < top.position.y + 3;
       building.update(dt, inBuilding);
     }
+    if (founder) { founder.group.visible = !inBuilding; founder.update(t); }
     let moved = false;
     if (grow < 1) { grow = Math.min(1, grow + dt / 1.4); const e = 1 - Math.pow(1 - grow, 3); root.scale.set(1, Math.max(0.01, e), 1); moved = true; }
     const lift = LAND + (opts.base || 0) + (hovered ? 0.8 : 0);
@@ -207,7 +213,7 @@ export function buildRoom(ctx, room, opts = {}) {
   setTiles(tilesFor(opts.net ?? 0), false);
   // freeze everything static; only the owner (animated) and rockets keep per-frame matrices
   root.updateMatrix(); root.matrixAutoUpdate = false; top.matrixAutoUpdate = false; stack.updateMatrix(); stack.matrixAutoUpdate = false;
-  for (const o of top.children) if (o !== npc?.obj && !rockets.includes(o) && !staff.some(st => st.obj === o)) o.traverse(c => { c.updateMatrix(); c.matrixAutoUpdate = false; });
+  for (const o of top.children) if (o !== npc?.obj && o !== founder?.group && !rockets.includes(o) && !staff.some(st => st.obj === o)) o.traverse(c => { c.updateMatrix(); c.matrixAutoUpdate = false; });
   for (const st of staff) st.mixer.update(0.01);   // settle into the sitting pose
   return {
     room, root, frame: f, update, center: f.c, setTiles, dispose, get tiles() { return tiles; }, get home() { return home; },

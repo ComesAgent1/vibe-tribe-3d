@@ -20,6 +20,7 @@ export const ITEMS = {
   'boarding-pass': { name: 'Boarding pass', kind: 'pass', color: '#f4f1e9', about: 'From the Tribe International check-in. Crew only on the planes, but the pass is yours.' },
   'toy-plane':     { name: 'Toy plane', kind: 'plane', color: '#2f9c95', about: 'A little Vibe Air jet from the airport shop.' },
   'postcard':      { name: 'Airport postcard', kind: 'postcard', color: '#72C6BD', about: 'Greetings from Tribe International.' },
+  'astronaut-suit': { name: 'Astronaut suit', kind: 'suit', color: '#f2f2ee', about: 'Flown to space and back from Vibe Space Center. Put it on or take it off here.', use: 'Wear / take off' },
   'golden-ticket': { name: 'Golden ticket', kind: 'ticket', color: '#F2C06B', about: 'Won on the prize wheel jackpot.' },
 };
 // what you can catch at the water's edge: [id, name, colour, weight (how common), coins when sold]
@@ -56,6 +57,7 @@ export function itemIcon(id) {
     case 'fish': return svg(`<path d="M6 20c5-8 15-9 22-2l6-5v14l-6-5c-7 7-17 6-22-2Z" fill="${c}" stroke="#10151D" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="18.5" r="1.6" fill="#10151D"/><path d="M17 16c1.5 2 1.5 6 0 8" stroke="rgba(0,0,0,.3)" stroke-width="1.4" fill="none"/>`);
     case 'boot': return svg(`<path d="M12 6h9v14l9 3c3 1 3 6 0 7H10Z" fill="${c}" stroke="#10151D" stroke-width="1.2" stroke-linejoin="round"/><path d="M10 30h22" stroke="#3a2e24" stroke-width="2.5"/>`);
     case 'bottle': return svg(`<path d="M17 5h6v6l3 4v18a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V15l3-4Z" fill="${c}" stroke="#2c7f6b" stroke-width="1.2" opacity=".9"/><rect x="16.5" y="3" width="7" height="3" fill="#a0714f"/><rect x="16" y="18" width="8" height="10" rx="1" fill="#f4f1e9"/>`);
+    case 'suit': return svg(`<circle cx="20" cy="17" r="12" fill="${c}" stroke="#9aa1ab" stroke-width="1.6"/><path d="M11 15a9 7 0 0 1 18 0v3a9 6 0 0 1-18 0Z" fill="#d9a441"/><rect x="12" y="28" width="16" height="7" rx="2" fill="#9aa1ab"/>`);
     case 'ticket': return svg(`<path d="M5 12h30v5a3 3 0 0 0 0 6v5H5v-5a3 3 0 0 0 0-6Z" fill="${c}" stroke="#a5781f" stroke-width="1.2"/><path d="M14 12v16" stroke="#a5781f" stroke-dasharray="2 2"/><path d="M24 16l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4Z" fill="#fff"/>`);
   }
   return svg(`<circle cx="20" cy="20" r="12" fill="${c}"/>`);

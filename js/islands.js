@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { cellCenter, PLAZA_CENTER } from './grid.js';
+import { BANK, RIM } from './space.js';
 
 export const LAND = 0.6, BEACH = 0.35;
 export const ISLAND_R = 12.5, PLAZA_R = 26, SHORE = 260, BRIDGE_W = 4;
@@ -25,15 +26,20 @@ export function createIslands(ctx) {
       const cx = Math.random() * 256, cy = Math.random() * 256, w = 10 + Math.random() * 16;
       x.beginPath(); x.moveTo(cx - w, cy); x.quadraticCurveTo(cx - w / 2, cy - 5, cx, cy); x.quadraticCurveTo(cx + w / 2, cy + 5, cx + w, cy); x.stroke();
     }
-    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(90, 90); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(57, 57); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     return t;
   })();
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: ripple, roughness: 0.6 }));
+  // the water stops at the rim of the floating disc (js/space.js), where it pours off into space
+  const water = new THREE.Mesh(new THREE.CircleGeometry(RIM + 1.5, 160).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: ripple, roughness: 0.6 }));
   water.position.set(PC.x, 0, PC.z); water.receiveShadow = true; scene.add(water);
-  const shore = new THREE.Mesh(new THREE.RingGeometry(SHORE, 760, 96, 1).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#8ccf6c' }));
+  const shore = new THREE.Mesh(new THREE.RingGeometry(SHORE, BANK - 1, 128, 1).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#8ccf6c' }));
   shore.position.set(PC.x, LAND, PC.z); shore.receiveShadow = true; scene.add(shore);
   const sand = new THREE.Mesh(new THREE.RingGeometry(SHORE - 4, SHORE + 0.5, 96, 1).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#efd9a3' }));
   sand.position.set(PC.x, BEACH, PC.z); scene.add(sand);
+  // the far bank ends in a beach on the outer sea
+  const outerSand = new THREE.Mesh(new THREE.RingGeometry(BANK - 1.5, BANK + 3, 128, 1).rotateX(-Math.PI / 2), sand.material); outerSand.position.set(PC.x, BEACH, PC.z); scene.add(outerSand);
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(BANK + 3, BANK + 4.5, 1.4, 128, 1, true), sand.material); skirt.position.set(PC.x, BEACH - 0.7, PC.z); scene.add(skirt);
+  const bankEdge = new THREE.Mesh(new THREE.CylinderGeometry(BANK - 1, BANK - 1, LAND - BEACH, 128, 1, true), shore.material); bankEdge.position.set(PC.x, (LAND + BEACH) / 2, PC.z); scene.add(bankEdge);
 
   // ---------------------------------------------------------------- one island
   const sandMat = new THREE.MeshStandardMaterial({ color: '#efd9a3', roughness: 1 });
@@ -96,7 +102,8 @@ export function createIslands(ctx) {
 
   // ---------------------------------------------------------------- what is under (x, z)
   function landHeight(x, z) {
-    if (Math.hypot(x - PC.x, z - PC.z) > SHORE - 2) return LAND;
+    const dc = Math.hypot(x - PC.x, z - PC.z);
+    if (dc > SHORE - 2) return dc < BANK - 1 ? LAND : dc < BANK + 2.5 ? BEACH : 0;   // the far bank, its outer beach, then the outer sea
     for (const b of bridges) if (x > b.minX && x < b.maxX && z > b.minZ && z < b.maxZ) return deckAt(b, b.alongX ? x : z);
     let h = 0;
     for (const l of lands.values()) {

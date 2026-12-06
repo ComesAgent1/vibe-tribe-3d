@@ -1,6 +1,7 @@
 // The in-game phone (P): Map, Islands, Games, Quests, Travel, News, Camera, Settings.
 // The world passes in getters and actions; the phone only draws and calls back.
 const ICONS = {
+  radio: '<path d="M6 9h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm2.5 2.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm6.5 1v1.5h3V12.5Zm0 3v1.5h3V15.5ZM7 8l9-4 .6 1.3L10 8Z"/>',
   life: '<path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10Zm-3.6-9h2.2l1-2 1.6 4 1-2h1.4v1.3h-.6l-1.9 3.6-1.5-3.8-.4.9H8.4Z"/>',
   backpack: '<path d="M9 4.5a3 3 0 0 1 6 0V6h1.5A3.5 3.5 0 0 1 20 9.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9.5A3.5 3.5 0 0 1 7.5 6H9Zm1.6 1.5h2.8V4.5a1.4 1.4 0 0 0-2.8 0ZM8 13v4h8v-4Zm1.5 1.4h5v1.2h-5Z"/>',
   map: '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/>',
@@ -14,7 +15,7 @@ const ICONS = {
 };
 const APPS = [
   ['map', 'Map', '#2fb6a3'], ['islands', 'Islands', '#F2C06B'], ['games', 'Games', '#ff4fa3'], ['quests', 'Quests', '#35b46b'],
-  ['backpack', 'Backpack', '#a0714f'], ['life', 'Life', '#e9784a'], ['travel', 'Travel', '#4f8fe6'], ['news', 'News', '#e9784a'], ['camera', 'Camera', '#6b7280'], ['settings', 'Settings', '#3a404c'],
+  ['backpack', 'Backpack', '#a0714f'], ['life', 'Life', '#e9784a'], ['radio', 'Tribe FM', '#8a6cf0'], ['travel', 'Travel', '#4f8fe6'], ['news', 'News', '#e9784a'], ['camera', 'Camera', '#6b7280'], ['settings', 'Settings', '#3a404c'],
 ];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -66,8 +67,8 @@ export function createPhone(api) {
   const icon = id => `<svg viewBox="0 0 24 24">${ICONS[id]}</svg>`;
   el.innerHTML = `<div class="scr"><div class="notch"></div><div class="status"><span id="phTime"></span><span>▮▮▮ 92%</span></div>
     <div class="greet"><b>Vibe Tribe</b><span id="phGreet"></span></div>
-    <div class="home">${APPS.slice(0, 8).map(([id, n, c]) => `<div class="app" data-app="${id}"><i style="background:${c}">${icon(id)}</i>${n}</div>`).join('')}</div>
-    <div class="dock">${APPS.slice(8).concat([['map', 'Map', '#2fb6a3'], ['games', 'Games', '#ff4fa3']]).map(([id, n, c]) => `<div class="app" data-app="${id}"><i style="background:${c}">${icon(id)}</i></div>`).join('')}</div>
+    <div class="home">${APPS.slice(0, 9).map(([id, n, c]) => `<div class="app" data-app="${id}"><i style="background:${c}">${icon(id)}</i>${n}</div>`).join('')}</div>
+    <div class="dock">${APPS.slice(9).concat([['map', 'Map', '#2fb6a3'], ['games', 'Games', '#ff4fa3']]).map(([id, n, c]) => `<div class="app" data-app="${id}"><i style="background:${c}">${icon(id)}</i></div>`).join('')}</div>
     <div class="view" id="phView"><div class="head"><button id="phBack">‹ Home</button><span id="phTitle"></span></div><div class="body" id="phBody"></div></div>
     <div class="home-bar" id="phHome"></div></div>`;
   document.body.appendChild(el);
@@ -105,9 +106,12 @@ export function createPhone(api) {
     if (gm.follow) { gm.cx = pl.x; gm.cz = pl.z; }
     const S = gm.scale, m = (wx, wz) => [Wc / 2 + (wx - gm.cx) * S, Hc / 2 + (wz - gm.cz) * S];
     // water + far shore
-    x.fillStyle = '#aadaff'; x.fillRect(0, 0, Wc, Hc);
+    // the world is a disc floating in space: space, the outer sea to the rim, the far bank as a ring
     const [sx, sz] = m(w.PC.x, w.PC.z);
-    x.save(); x.beginPath(); x.rect(0, 0, Wc, Hc); x.arc(sx, sz, w.shore * S, 0, Math.PI * 2, true); x.fillStyle = '#e8eedd'; x.fill('evenodd'); x.restore();
+    x.fillStyle = w.rim ? '#2b2147' : '#aadaff'; x.fillRect(0, 0, Wc, Hc);
+    if (w.rim) { x.fillStyle = '#aadaff'; x.beginPath(); x.arc(sx, sz, w.rim * S, 0, Math.PI * 2); x.fill(); }
+    x.save(); x.beginPath(); if (w.bank) x.arc(sx, sz, w.bank * S, 0, Math.PI * 2); else x.rect(0, 0, Wc, Hc); x.arc(sx, sz, w.shore * S, 0, Math.PI * 2, true); x.fillStyle = '#e8eedd'; x.fill('evenodd'); x.restore();
+    if (w.bank) { x.strokeStyle = '#f6e7b8'; x.lineWidth = Math.max(1, 4 * S); x.beginPath(); x.arc(sx, sz, w.bank * S, 0, 7); x.stroke(); }
     x.strokeStyle = '#f6e7b8'; x.lineWidth = Math.max(1, 4 * S); x.beginPath(); x.arc(sx, sz, w.shore * S, 0, 7); x.stroke();
     // bridges as roads
     for (const l of api.bridges()) {
@@ -239,6 +243,8 @@ export function createPhone(api) {
     travel(b) {
       for (const [id, n, d] of [['center', 'Tribe Center', 'The plaza and the gold arch'], ['hq', 'AI HQ', 'The server campus'], ['arcade', 'Vibe Arcade', 'Neon games hall'], ['mine', 'My room', 'Your own island']])
         row(b, `<span class="dot" style="background:#4f8fe6"></span><div><b>${n}</b><small>${d}</small></div><span class="r">›</span>`, go(() => api.goPlace(id)));
+      // every other place: the gym, the club, the airport, the new islands, the space center
+      for (const p of api.places?.() || []) if (!["hq", "arcade"].includes(p.id)) row(b, `<span class="dot" style="background:${p.color}"></span><div><b>${esc(p.name)}</b><small>${esc(p.short)}</small></div><span class="r">›</span>`, go(() => api.goPlace(p.id)));
     },
     news(b) {
       row(b, `<div><b>${api.online()} online now</b><small>Live updates from the islands</small></div>`);
@@ -255,8 +261,15 @@ export function createPhone(api) {
     },
     backpack(b) { api.backpack(b); },
     life(b) { api.life(b); },
+    radio(b) {
+      const on = api.radioPlaying();
+      row(b, `<div><b>Tribe FM</b><small>${on ? 'On air: ' + esc(api.radioStations().find(s => s.key === on)?.name || '') : 'Music made live in your browser'}</small></div>`);
+      for (const s of api.radioStations()) row(b, `<span class="dot" style="background:${s.key === on ? '#72C6BD' : '#4a5563'}"></span><div>${esc(s.name)}<small>${s.bpm} bpm</small></div><span class="r">${s.key === on ? 'playing' : 'play'}</span>`, () => { api.radioPlay(s.key); show('radio'); });
+      if (on) row(b, '<div><b>Stop the radio</b><small>The world music comes back</small></div><span class="r">■</span>', () => { api.radioStop(); show('radio'); });
+    },
     settings(b) {
       const st = api.settings();
+      row(b, `<div><b>Account</b><small>${esc(st.account || '')}</small></div><span class="r">›</span>`, go(api.account));
       row(b, `<div><b>Sound & music</b><small>${st.sound ? 'On' : 'Off'}</small></div><span class="r">tap</span>`, () => { api.toggleSound(); show('settings'); });
       row(b, `<div><b>Day / night</b><small>${st.night ? 'Night' : 'Day'}</small></div><span class="r">tap</span>`, () => { api.toggleNight(); show('settings'); });
       row(b, '<div><b>My look</b><small>Character and outfit colour</small></div><span class="r">›</span>', go(api.avatar));

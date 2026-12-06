@@ -102,9 +102,10 @@ export function buildServerHQ(ctx) {
   // staff: two at the desk, one technician by the racks
   const staff = [];
   for (const [id, x, z, r, anim] of [['avatar_male_g', -2.6, 7.4, Math.PI, 'sit'], ['avatar_female_e', 5.4, 7.4, Math.PI, 'sit'], ['avatar_worker', 6, 0.9, -Math.PI / 2, 'interact-right']]) {
-    const o = spawn(id); o.scale.setScalar(2.1); o.position.set(x, 0.05, z); o.rotation.y = r; hall.add(o); paint?.(o, (x * 37 + 360) % 360, 1.1);
+    const o = spawn(id); o.scale.setScalar(2.5); o.position.set(x, 0.05, z); o.rotation.y = r; hall.add(o); paint?.(o, (x * 37 + 360) % 360, 1.1);
     const mx = new THREE.AnimationMixer(o), clip = THREE.AnimationClip.findByName(ctx.cache[id].animations, anim) || THREE.AnimationClip.findByName(ctx.cache[id].animations, 'idle');
     mx.clipAction(clip).play(); mx.update(0.01); staff.push({ o, mx });
+    o.userData.npc = { kind: 'engineer', name: ['Dev', 'Ada', 'Linus'][staff.length - 1], role: ['Operations · AI HQ', 'Agent support · AI HQ', 'Server technician · AI HQ'][staff.length - 1], color: '#72C6BD' };
   }
 
   // ---- outside: cooling units, transformer yard, dishes, the big "connect your agent" screen

@@ -136,6 +136,7 @@
     <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8L13 19V5L7.8 9.2Z"/><path d="M16.4 8.8a4.6 4.6 0 0 1 0 6.4M18.9 6.2a8.2 8.2 0 0 1 0 11.6"/></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.8L13 19V5L7.8 9.2Z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/></symbol>
     <symbol id="i-arch" viewBox="0 0 24 24"><path d="M5 20v-8.5a7 7 0 0 1 14 0V20"/><path d="M9 20v-8a3 3 0 0 1 6 0v8M3 20h18"/></symbol>
+    <symbol id="i-judge" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 12l2.2 2.2L15.5 9.5M8.5 17.5h7"/></symbol>
     <symbol id="i-admin" viewBox="0 0 24 24"><path d="M12 3 5 6v5.8c0 4.4 2.9 7.6 7 9.2 4.1-1.6 7-4.8 7-9.2V6Z"/><path d="m9 12 2.1 2.1L15.2 10"/></symbol>
   </defs>
 </svg>
@@ -153,6 +154,7 @@
     <button id="bCenter" style="display:none" data-tip="Tribe Center   G" aria-label="Back to Tribe Center"><svg class="ico"><use href="#i-arch"/></svg></button>
     <button id="bSound" aria-pressed="true" data-tip="Sound" aria-label="Sound"><svg class="ico on"><use href="#i-sound"/></svg><svg class="ico off"><use href="#i-mute"/></svg></button>
     <span class="sep"></span>
+    <button id="bJudge" data-tip="Judge console   J" aria-label="Judge console"><svg class="ico"><use href="#i-judge"/></svg><span>Judges</span></button>
     <button id="bAdmin" data-tip="Approve drafts" aria-label="Admin"><svg class="ico"><use href="#i-admin"/></svg><span>Admin</span><span class="badge" id="bAdminN"></span></button>
   </div>
 </div>
@@ -200,8 +202,8 @@
   <h1 aria-label="Vibe Tribe"><span style="animation-delay:0.50s">V</span><span style="animation-delay:0.57s">I</span><span style="animation-delay:0.64s">B</span><span style="animation-delay:0.71s">E</span><span style="animation-delay:0.78s">&nbsp;</span><span style="animation-delay:0.85s">T</span><span style="animation-delay:0.92s">R</span><span style="animation-delay:0.99s">I</span><span style="animation-delay:1.06s">B</span><span style="animation-delay:1.13s">E</span></h1>
   <div class="tag2">Every business opens a room. Every room is an island.</div>
   <div class="bar"><i id="load"></i></div>
-  <button class="go" id="go" disabled>Loading…</button>
-  <p><kbd>WASD</kbd> move · <kbd>E</kbd> talk, vote, sail · <kbd>P</kbd> phone · <kbd>M</kbd> map · <kbd>R</kbd> build your island with an agent · <kbd>Z</kbd> wave</p>
+  <div id="menu"><button class="go" id="go" disabled>Loading…</button><div id="menuMore"></div></div>
+  <p><kbd>WASD</kbd> move · <kbd>E</kbd> talk, vote, sail · <kbd>P</kbd> phone · <kbd>M</kbd> map · <kbd>R</kbd> build your island with an agent · <kbd>Z</kbd> wave<br>Judging? Press <kbd>J</kbd> for the judge console: the brief, checked live.</p>
 </div><div class="foot">A DOLLARVIBECLUB BUILDATHON WORLD · CC0 + ORIGINAL ASSETS</div></div>
 
 <script>
@@ -233,7 +235,18 @@ import { buildGym, buildClub } from './js/places.js';
 import { createActivities } from './js/activities.js';
 import { createFireworks } from './js/fireworks.js';
 import { buildAirport, AIRPORT_SIZE } from './js/airport.js';
+import { buildPark, PARK_SIZE } from './js/park.js';
+import { buildLighthouse, buildCove, decorateIslet, LIGHTHOUSE_SIZE, COVE_SIZE } from './js/isles.js';
 import { createProjects } from './js/projects.js';
+import { FOUNDERS } from './js/founders.js';
+import { createJudge } from './js/judge.js';
+import { createDialogue } from './js/dialogue.js';
+import { createMultiplayer } from './js/multiplayer.js';
+import { createPolls } from './js/polls.js';
+import { createAmbience } from './js/ambience.js';
+import { createSpace, BANK, RIM } from './js/space.js';
+import { createLights } from './js/lights.js';
+import { createRocket, createSuit } from './js/rocket.js';
 import { createFlow } from './js/flow.js';
 import { createVehicles } from './js/vehicles.js';
 import { paintCharacter } from './js/avatar.js';
@@ -306,9 +319,9 @@ labels.setSize(innerWidth, innerHeight);
 Object.assign(labels.domElement.style, { position:'fixed', top:0, left:0, pointerEvents:'none' });
 document.body.appendChild(labels.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#cfe8ef');
-scene.fog = new THREE.Fog('#cfe8ef', 120, 420);
-const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.3, 460);
+scene.background = null;   // the nebula sky dome (js/space.js) is the background
+scene.fog = new THREE.Fog('#e7d2ec', 150, 560);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.3, 620);
 const DRAW_DIST = 220;     // anything further than this (or behind the camera) is not drawn
 const hemi = new THREE.HemisphereLight('#fff6e8', '#6d8f5a', 1.7); scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff1dc', 2.2);
@@ -327,6 +340,7 @@ let serverWorld = await fetch('api/world', { headers: { accept: 'application/jso
   .then(r => r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : null).catch(() => null);
 const LIVE = !!serverWorld;
 const me = LIVE ? await fetch('api/me').then(r => r.json()).catch(() => ({})) : {};
+let liveOn = null;   // subscribe to a live-stream event (set once the stream exists)
 const cache = {};
 let done = 0;
 const failed = [];
@@ -349,11 +363,20 @@ function toToon(m){
 }
 function toonify(root){ root.traverse(o => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(toToon) : toToon(o.material); }); }
 for (const g of Object.values(cache)) toonify(g.scene);
+// things people sit on, switch on, eat at or play: sized to the characters (scale 2.5, they were
+// built for 2.1), so they are wrapped and grown by the same ratio wherever they are placed
+const HUMAN_PROPS = new Set(['bench', 'chair_modern', 'chair_desk', 'f_chair', 'f_chairDesk', 'f_stoolBar', 'f_loungeSofa', 'f_loungeChair',
+  'lamp_floor', 'streetlight', 'f_lampRoundFloor', 'desk', 'desk_corner', 'f_desk', 'f_tableRound', 'f_tableCoffee', 'f_sideTable',
+  'f_kitchenBar', 'f_kitchenCabinet', 'f_kitchenFridge', 'f_kitchenStove', 'f_kitchenSink', 'f_bathroomSink', 'f_toilet', 'f_bedDouble', 'f_bedSingle',
+  'bookcase', 'f_bookcaseOpen', 'coffee_machine', 'vending_machine', 'arcade_machine', 'prize_wheel', 'air_hockey', 'basketball_game', 'claw_machine',
+  'dance_machine', 'pinball', 'ticket_machine', 'cash_register', 'gambling_machine']);
+const HUMAN_SCALE = 2.5 / 2.1;
 function spawn(id){
   const g = cache[id];
   const o = g.animations.length ? SkeletonUtils.clone(g.scene) : g.scene.clone(true);
-  o.userData.model = id;
   o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  if (HUMAN_PROPS.has(id)) { const w = new THREE.Group(); o.scale.setScalar(HUMAN_SCALE); w.add(o); w.userData.model = id; return w; }
+  o.userData.model = id;
   return o;
 }
 function tag(text, cls = 'tag'){ const d = document.createElement('div'); d.className = cls; d.innerHTML = text; return new CSS2DObject(d); }
@@ -378,7 +401,7 @@ function boxFrom(obj, shrink = 1){
   const cx = (bb.min.x+bb.max.x)/2, cz = (bb.min.z+bb.max.z)/2, hx = (bb.max.x-bb.min.x)/2*shrink, hz = (bb.max.z-bb.min.z)/2*shrink;
   return addBox({ minX:cx-hx, maxX:cx+hx, minZ:cz-hz, maxZ:cz+hz, bottom:bb.min.y, top:bb.max.y });
 }
-const R = 0.38, STEP = 0.55, HEIGHT = 1.6;
+const R = 0.38, STEP = 0.55, HEIGHT = 1.9;
 function blocked(x, z, y){
   if (islands.landHeight(x, z) === 0) return true;   // the river
   if (Math.hypot(x - PC.x, z - PC.z) > SHORE + 160) return true;
@@ -408,16 +431,25 @@ const GYM_ANGLE = Math.PI / 4, GYM_DIR = new V3(Math.cos(GYM_ANGLE), 0, Math.sin
 const GYM_CENTER = PC.clone().addScaledVector(GYM_DIR, SHORE + 26);
 const CLUB_ANGLE = -3 * Math.PI / 4, CLUB_DIR = new V3(Math.cos(CLUB_ANGLE), 0, Math.sin(CLUB_ANGLE));
 const CLUB_CENTER = PC.clone().addScaledVector(CLUB_DIR, SHORE + 26);
-for (let i = 0; i < 420; i++) {   // forest on the far bank of the river
-  const a = rand()*Math.PI*2, d = SHORE + 8 + rand()*140, x = PC.x + Math.cos(a)*d, z = PC.z + Math.sin(a)*d;
+const LAUNCH_ANGLE = Math.PI / 8, LAUNCH_CENTER = PC.clone().add(new V3(Math.cos(LAUNCH_ANGLE) * 312, 0, Math.sin(LAUNCH_ANGLE) * 312));
+// mountains on the far bank, between the campus, the arcade, the gym and the club
+const MOUNTAINS = [[0, 34, 52, true], [Math.PI / 2, 30, 40, false], [Math.PI, 36, 58, true], [-Math.PI / 2, 30, 44, false]].map(([a, r, h, snow]) => ({ x: PC.x + Math.cos(a) * 306, z: PC.z + Math.sin(a) * 306, r, h, snow }));
+for (const m of MOUNTAINS) {
+  const geo = new THREE.ConeGeometry(m.r, m.h, 9, 4); const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) if (p.getY(i) < m.h / 2 - 0.1 && p.getY(i) > -m.h / 2 + 0.1) { p.setX(i, p.getX(i) * (0.85 + rand() * 0.3)); p.setZ(i, p.getZ(i) * (0.85 + rand() * 0.3)); }
+  geo.computeVertexNormals();
+  const mt = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#7c8a6a', roughness: 1, flatShading: true })); mt.position.set(m.x, m.h / 2 + LAND - 0.5, m.z); mt.rotation.y = rand() * 6; mt.castShadow = true; scene.add(mt);
+  if (m.snow) { const cap = new THREE.Mesh(new THREE.ConeGeometry(m.r * 0.36, m.h * 0.34, 9, 1), new THREE.MeshStandardMaterial({ color: '#f4f6fb', roughness: 0.9, flatShading: true })); cap.position.set(m.x, LAND - 0.5 + m.h * 0.84, m.z); cap.rotation.y = mt.rotation.y; scene.add(cap); }
+  addBox({ minX: m.x - m.r * 0.8, maxX: m.x + m.r * 0.8, minZ: m.z - m.r * 0.8, maxZ: m.z + m.r * 0.8, bottom: 0, top: m.h });
+}
+for (let i = 0; i < 320; i++) {   // forest on the far bank of the river
+  const a = rand()*Math.PI*2, d = SHORE + 8 + rand()*(BANK - SHORE - 18), x = PC.x + Math.cos(a)*d, z = PC.z + Math.sin(a)*d;
+  if (MOUNTAINS.some(m => Math.hypot(x - m.x, z - m.z) < m.r + 3) || Math.hypot(x - LAUNCH_CENTER.x, z - LAUNCH_CENTER.z) < 46) continue;
   if (Math.hypot(x - HQ_CENTER.x, z - HQ_CENTER.z) < 48 || Math.hypot(x - ARC_CENTER.x, z - ARC_CENTER.z) < 36 || Math.hypot(x - GYM_CENTER.x, z - GYM_CENTER.z) < 40 || Math.hypot(x - CLUB_CENTER.x, z - CLUB_CENTER.z) < 40) continue;   // clearings for the campus and the arcade
   inst.add(rand() < 0.6 ? 'tree_large' : 'tree_small', x, LAND, z, rand()*360, 0.8 + rand()*0.9);
   addBox({ minX:x-.4, maxX:x+.4, minZ:z-.4, maxZ:z+.4, bottom:0, top:4 });
 }
 inst.flush({ shadows:false });   // far trees: no shadow pass
-const hillMat = new THREE.MeshStandardMaterial({ color:'#79b863', roughness:1, flatShading:true });
-for (let i = 0; i < 18; i++) { const a = i/18*Math.PI*2, h = new THREE.Mesh(new THREE.IcosahedronGeometry(70 + rand()*40, 1), hillMat);
-  h.position.set(PC.x + Math.cos(a)*400, -25 - rand()*10, PC.z + Math.sin(a)*400); h.scale.y = 0.6; if (h.position.distanceTo(HQ_CENTER.clone().setY(h.position.y)) < 150 || [ARC_CENTER, GYM_CENTER, CLUB_CENTER].some(c => h.position.distanceTo(c.clone().setY(h.position.y)) < 140)) continue; scene.add(h); }
 const clouds = new THREE.Group(); scene.add(clouds);
 { const m = new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:1, flatShading:true });
   for (let i = 0; i < 8; i++) { const c = new THREE.Group();
@@ -455,7 +487,7 @@ const PLACES = {};
 function addPlace(id, name, short, color, dir, center, build, welcome, opts = {}) {
   const yawP = Math.round(Math.atan2(PC.x - center.x, PC.z - center.z) / (Math.PI / 2)) * (Math.PI / 2);
   opts.before?.(yawP);
-  const P = build({ scene, spawn, cache, addBox, tag, L, center, yaw: yawP, paint: paintCharacter });
+  const P = build({ scene, spawn, cache, addBox, tag, L, center, yaw: yawP, paint: paintCharacter, night: () => nightK });
   const shuttleAt = PC.clone().addScaledVector(dir, PLAZA_R - 0.6).setY(L);
   for (const [from, toward, label] of [[shuttleAt, dir, `Shuttle · <small>${name}</small>`], [P.dock, PC.clone().sub(P.dock).setY(0).normalize(), 'Shuttle · <small>Tribe Center</small>']]) {
     const pier = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 8), new THREE.MeshStandardMaterial({ color:'#b07a44' }));
@@ -482,6 +514,31 @@ for (let i = -12; i <= 12; i++) for (let j = -12; j <= 12; j++) {
   const lx = dx * Math.cos(a) - dz * Math.sin(a), lz = dx * Math.sin(a) + dz * Math.cos(a);
   if (Math.abs(lx) < AIRPORT_SIZE.w / 2 + 22 && Math.abs(lz) < AIRPORT_SIZE.d / 2 + 22) airportCells.add(key([i, j]));
 }
+// Vibe Land, an amusement park due west; Lighthouse Point to the north and Palm Cove to the south
+const PARK_DIR = new V3(-1, 0, 0), PARK_CENTER = PC.clone().addScaledVector(PARK_DIR, 185);
+addPlace('park', 'Vibe Land', 'FUN', '#ff4fa3', PARK_DIR, PARK_CENTER, buildPark, 'Welcome to Vibe Land! The coaster, the Ferris wheel, the drop tower and the carousel are all free. Walk up to a gate and press E.',
+  { radius: 78, before: yaw => islands.addLand('park', PARK_CENTER.x, PARK_CENTER.z, PARK_SIZE.w, PARK_SIZE.d, yaw) });
+const LH_DIR = new V3(0, 0, -1), LH_CENTER = PC.clone().addScaledVector(LH_DIR, 175);
+addPlace('lighthouse', 'Lighthouse Point', 'LHP', '#d9443d', LH_DIR, LH_CENTER, buildLighthouse, 'Welcome to Lighthouse Point. Climb the lighthouse, explore the sea arch and the tide pools, or fish off the rocks.',
+  { radius: 52, before: yaw => islands.addLand('lighthouse', LH_CENTER.x, LH_CENTER.z, LIGHTHOUSE_SIZE.w, LIGHTHOUSE_SIZE.d, yaw) });
+const COVE_DIR = new V3(0, 0, 1), COVE_CENTER = PC.clone().addScaledVector(COVE_DIR, 180);
+addPlace('cove', 'Palm Cove', 'COV', '#2f9c95', COVE_DIR, COVE_CENTER, buildCove, 'Welcome to Palm Cove. Swing in a hammock, play beach volleyball, grab a coconut, and sit by the campfire after dark.',
+  { radius: 58, before: yaw => islands.addLand('cove', COVE_CENTER.x, COVE_CENTER.z, COVE_SIZE.w, COVE_SIZE.d, yaw, '#ecd9a8') });
+// and small sand islets round the outer river, for boats to find
+const ISLETS = [30, 60, 120, 150, 210, 240, 300, 330].map((deg, k) => { const a = deg * Math.PI / 180; return { id: 'islet-' + k, x: PC.x + Math.cos(a) * 215, z: PC.z + Math.sin(a) * 215, yaw: a * 1.7 }; });
+for (const [k, s] of ISLETS.entries()) { islands.addLand(s.id, s.x, s.z, 18, 13, s.yaw, '#ecd9a8'); decorateIslet(scene, s.x, s.z, s.yaw, k + 3, L); }
+// grid cells under or next to the new lands never get a project island either
+function reserveLand(c, w, d, a, margin = 22) {
+  for (let i = -12; i <= 12; i++) for (let j = -12; j <= 12; j++) {
+    const cc = cellCenter([i, j]), dx = cc.x - c.x, dz = cc.z - c.z, lx = dx * Math.cos(a) - dz * Math.sin(a), lz = dx * Math.sin(a) + dz * Math.cos(a);
+    if (Math.abs(lx) < w / 2 + margin && Math.abs(lz) < d / 2 + margin) airportCells.add(key([i, j]));
+  }
+}
+reserveLand(PARK_CENTER, PARK_SIZE.w, PARK_SIZE.d, PLACES.park.root.rotation.y);
+reserveLand(LH_CENTER, LIGHTHOUSE_SIZE.w, LIGHTHOUSE_SIZE.d, PLACES.lighthouse.root.rotation.y);
+reserveLand(COVE_CENTER, COVE_SIZE.w, COVE_SIZE.d, PLACES.cove.root.rotation.y);
+for (const s of ISLETS) reserveLand(s, 18, 13, s.yaw, 18);
+plazaActions.push({ pos: PLACES.park.ringToss, radius: 2, label: 'Ring toss · 2 coins for 3 rings', action: 'ringtoss' });
 const placeAct = act => { const [k, id] = String(act).split(':'); const p = PLACES[id]; return p ? (k === 'to' ? p.go : k === 'from' ? p.back : null) : null; };
 { // return pier at the campus: planks out over the water towards the plaza, a boat and a sign
   const back = PC.clone().sub(HQ.dock).setY(0).normalize();
@@ -496,7 +553,10 @@ for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2 + 0.2, r = 23.6 + 
 
 // Static things never move: skip their per-frame matrix maths.
 function freeze(obj){ obj.traverse(o => { o.updateMatrix(); o.matrixAutoUpdate = false; }); }
-for (const o of scene.children) if (o !== plaza.root && o !== HQ.root && o !== ARC.root && !Object.values(PLACES).some(p => p.root === o) && o !== clouds && o !== sun && o !== sun.target && !o.isLight) freeze(o);
+const space = createSpace({ scene, PC, spawn });
+for (const o of scene.children) if (o !== space.root && o !== space.sky && o !== plaza.root && o !== HQ.root && o !== ARC.root && !Object.values(PLACES).some(p => p.root === o) && o !== clouds && o !== sun && o !== sun.target && !o.isLight) freeze(o);
+// lamps that light up the night (js/lights.js): a few real lights near you, a glow under every lamp
+const lights = createLights({ scene, ground: groundAt, touch: !!window.matchMedia?.('(pointer: coarse)')?.matches });
 
 // ------------------------------------------------------------------ the growing town: every building is a member's room
 const votes = store.get('vt-votes', {});
@@ -525,8 +585,13 @@ for (const p of Object.values(PLACES)) activities.addSpots(p.spots);
   addBox({ minX: jar.position.x - 0.45, maxX: jar.position.x + 0.45, minZ: jar.position.z - 0.45, maxZ: jar.position.z + 0.45, bottom: 0, top: L + 1.6 });
   const jt = tag('Community goal · <small>add coins</small>'); jt.position.copy(jar.position).setY(L + 2.3); scene.add(jt);
   plazaActions.push({ pos: at(-10.4, -3.6), radius: 1.8, label: 'Community goal jar · add 10 coins', action: 'goal' });
+  plazaActions.push({ pos: at(-10.4, 1.6), radius: 1.6, label: 'Tribe poll · vote on what we build next', action: 'poll' });
 }
 const fireworks = createFireworks({ scene, sfx: game.sfx });
+// Vibe Space Center (js/rocket.js): a launch pad on the far bank; the flight is a cinematic
+const LAND_ZONE = PC.clone().add(new V3(Math.cos(LAUNCH_ANGLE) * 398, 0, Math.sin(LAUNCH_ANGLE) * 398));
+const flight = createRocket({ scene, center: LAUNCH_CENTER, yaw: Math.atan2(PC.x - LAUNCH_CENTER.x, PC.z - LAUNCH_CENTER.z), L, addBox, tag, spawn, cache, paint: paintCharacter, look: { get body() { return look.body; }, get hue() { return look.hue; }, get sat() { return look.sat; } }, AVATARS, camera, game, toast, groundAt, setView: v => setView(v), landing: LAND_ZONE });
+reserveLand(LAUNCH_CENTER, 70, 70, 0, 10);
 const projects = createProjects({ store, toast, sfx: game.sfx, game });
 backpack.addOnce('starter-laptop', 'laptop');   // everyone starts with a laptop in the bag
 let vendingSpots = [], colaBoost = 0;
@@ -631,7 +696,8 @@ function renderWorld(){
   vendingSpots = [];
   scene.traverse(o => { if (o.userData.model !== 'vending_machine') return; o.updateWorldMatrix(true, false);
     const at = o.getWorldPosition(new V3()), dir = o.getWorldDirection(new V3()).setY(0).normalize();
-    vendingSpots.push({ pos: at.clone().addScaledVector(dir, 1.3), machine: at.clone().addScaledVector(dir, 0.45) }); });
+    const d = [1.3, 1.6, 1.9, 2.2].find(k => { const p = at.clone().addScaledVector(dir, k); return !blocked(p.x, p.z, groundAt(p.x, p.z, at.y + 0.5)); });   // first free spot in front
+    if (d) vendingSpots.push({ pos: at.clone().addScaledVector(dir, d), machine: at.clone().addScaledVector(dir, 0.55) }); });
   { // vibes to collect: round the promenade, one through the arch, three round every island, one on every bridge, six at AI HQ
     const spots = [];
     for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 + 0.26; spots.push({ id: 'tc:' + k, pos: new V3(PC.x + Math.cos(a) * 20.6, L, PC.z + Math.sin(a) * 20.6) }); }
@@ -645,8 +711,12 @@ function renderWorld(){
   }
   toonify(scene);
   refreshFishing();
+  scanNpcs();
   statsBase = `${list.filter(e => e.approved).length} islands · ${open.length} open spots`; renderStats();
 }
+// everyone you can talk to (rooms are rebuilt as the world changes, so rescan)
+let npcList = []; const npcTmp = new V3();
+function scanNpcs(){ npcList = []; scene.traverse(o => { if (o.userData.npc) npcList.push(o); }); }
 // fishing spots: on the Tribe Center beach and one on each project island's shore, with open water in front
 function refreshFishing(){
   const list = [], dirs = [];
@@ -673,6 +743,7 @@ function refreshFishing(){
       p.y = g; list.push({ kind: 'fish', pos: p, face: Math.atan2(d.x, d.z), cast, label: 'Fish here', radius: 1.8 }); break;
     }
   }
+  for (const p of Object.values(PLACES)) if (p.fishSpots) list.push(...p.fishSpots);
   activities.setFishingSpots(list);
 }
 const onAirMats = [];
@@ -691,11 +762,13 @@ flow = LIVE ? { reg: { rooms: [] }, open: which => { location.href = which === '
 // ------------------------------------------------------------------ player (created before the first render so the look is known)
 const look = Object.assign({ body:0, hue:0, sat:1 }, store.get('vt-look', {}));
 const player = { pos:new V3(PC.x, LAND, PC.z + 15), vy:0, ground:true, face:Math.PI, obj:null, mixer:null, acts:{}, cur:null };
+const suit = createSuit({ store });
 function setAvatar(i){
   if (player.obj) { cola.dropHeld(); scene.remove(player.obj); }
   look.body = i; store.set('vt-look', look);
-  const id = AVATARS[i]; const o = spawn(id); o.scale.setScalar(2.1); paintCharacter(o, look.hue, look.sat); scene.add(o);
+  const id = AVATARS[i]; const o = spawn(id); o.scale.setScalar(2.5); paintCharacter(o, look.hue, suit.on ? 0.06 : look.sat); scene.add(o);   // in the suit, your clothes go spacesuit white-grey
   backpack.attach(o, toonify); if (backpack.hidden) backpack.setWorn(false);
+  suit.apply(o);
   player.obj = o; player.mixer = new THREE.AnimationMixer(o); player.acts = {};
   for (const n of ['idle','walk','sprint','jump','emote-yes','emote-no','drive','holding-right','holding-both','sit','pick-up','interact-right','interact-left','attack-melee-right','attack-melee-left','attack-kick-right','attack-kick-left']) { const clip = THREE.AnimationClip.findByName(cache[id].animations, n) || THREE.AnimationClip.findByName(cache[id].animations, n === 'drive' ? 'sit' : 'idle'); player.acts[n] = player.mixer.clipAction(clip); }
   player.cur = null; play('idle');
@@ -730,11 +803,12 @@ toonify(scene);
 // ------------------------------------------------------------------ wandering visitors
 const walkers = [];
 for (let i = 0; i < 4; i++) {
-  const id = AVATARS[Math.floor(rand()*AVATARS.length)], o = spawn(id); o.scale.setScalar(2.1); paintCharacter(o, Math.floor(rand()*12)*30, 1.2);
+  const id = AVATARS[Math.floor(rand()*AVATARS.length)], o = spawn(id); o.scale.setScalar(2.5); paintCharacter(o, Math.floor(rand()*12)*30, 1.2);
   o.position.set(PC.x - 10 + rand()*20, L, PC.z - 10 + rand()*20); scene.add(o);
   const mx = new THREE.AnimationMixer(o), clips = cache[id].animations;
   const walk = mx.clipAction(THREE.AnimationClip.findByName(clips, 'walk')), idle = mx.clipAction(THREE.AnimationClip.findByName(clips, 'idle'));
   idle.play(); walkers.push({ o, mx, walk, idle, goal:null, wait:rand()*3 });
+  o.userData.npc = { kind: 'visitor', name: ['Nia', 'Omar', 'Pau', 'Greta', 'Jun', 'Bea'][i % 6], role: 'Visitor', color: ['#e8473f', '#4f8fe6', '#35b46b', '#8a6cf0'][i % 4] };
 }
 function wanderGoal(w){
   if (w.route?.length) return w.route.shift();
@@ -747,24 +821,35 @@ function wanderGoal(w){
 
 // ------------------------------------------------------------------ input
 const keys = new Set();
+let cinemaView = null;   // the rocket flight sets its own far plane and fog
+function setView(v){ cinemaView = v; applyFar(); }
+let wideOn = true;   // the title screen and the flight in: see the whole floating disc
+function applyFar(){
+  if (cinemaView) { camera.far = cinemaView.far; camera.updateProjectionMatrix(); scene.fog.near = cinemaView.fogNear; scene.fog.far = cinemaView.fogFar; return; }
+  camera.far = wideOn ? 1700 : mapMode ? 900 : 620; camera.updateProjectionMatrix();
+  scene.fog.near = wideOn ? 1000 : mapMode ? 400 : 150; scene.fog.far = wideOn ? 1650 : mapMode ? 900 : 560;
+}
+applyFar();
 let camYaw = 0, camPitch = 0.5, camDist = 15, mapMode = false, started = false, avatarOpen = false, night = false;
 const mapTarget = new V3(PC.x, 0, PC.z);
 addEventListener('keydown', e => {
   if (!started || e.target.closest?.('#profile, #avatarPanel, .drawer, #search, input, textarea, select')) return;
-  if (laptop.isOpen()) return;
+  if (laptop.isOpen() || dialogue.isOpen() || inGameAccount) return;
   const k = e.key.toLowerCase(); keys.add(k);
   if (k === 'e' || k === 'f') interact();
   if (k === 'm') toggleMap();
   if (k === 'b') openBuilder();
   if (k === 'c') toggleAvatar();
   if (k === 'p') phone.toggle();
+  if (k === 'enter' && mp && !mp.isTyping()) { e.preventDefault(); mp.openChat(); return; }
   if (k === 'i') phone.openApp('backpack');
+  if (k === 'j') judge.toggle();
   if (k === 'l') { phone.toggle(false); laptop.toggle(true); }
   if (k === 'z') { emoteT = 1.6; game.burst(player.pos, 10, '#ffffff'); }
   if (k === 'h') travelTo(LIVE ? me.room?.slug : 'my-room');
   if (k === 'g') goToCenter();
   if (k === 'r') { if (myHandle()?.home?.editing) myHandle().home.rotate(); else openBuilder(); }
-  if (k === 'escape') { phone.toggle(false); closeProfile(); toggleSearch(false); if (tour) toggleTour(); }
+  if (k === 'escape') { judge.toggle(false); phone.toggle(false); closeProfile(); toggleSearch(false); if (tour) toggleTour(); }
   if (k === '/' || (k === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); toggleSearch(true); return; }
   if (k === 't') toggleTour();
   if (k === ' ' || k.startsWith('arrow')) e.preventDefault();
@@ -855,7 +940,7 @@ function toggleMap(){
   mapMode = !mapMode;
   $('bMap').setAttribute('aria-pressed', mapMode);
   if (mapMode) { mapTarget.set(PC.x, 0, PC.z); camDist = 150; } else { camDist = 15; hoveredRoom = null; }
-  camera.far = mapMode ? 900 : 460; camera.updateProjectionMatrix(); scene.fog.far = mapMode ? 900 : 420; scene.fog.near = mapMode ? 400 : 120;
+  applyFar();
 }
 function travelTo(id){
   const h = handles.get(id)?.h; if (!h) return;
@@ -871,7 +956,7 @@ function openProfile(r){
   openRoom = r;
   $('crumb').textContent = `World map / ${r.name}`;
   $('pHero').style.setProperty('--c', r.color);
-  $('pName').textContent = r.name; $('pWho').textContent = r.who || r.owner || '';
+  $('pName').textContent = r.name; $('pWho').textContent = (r.who || r.owner || '') + (FOUNDERS[r.id] ? ` · ★ ${FOUNDERS[r.id].role}` : '');
   $('pTag').textContent = r.tagline || ''; $('pAbout').textContent = r.about || '';
   $('pFacts').innerHTML = (r.facts || []).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
   $('pFacts').style.display = r.facts?.length ? '' : 'none';
@@ -906,6 +991,8 @@ function renderMore(r, d){
   if (!work.length) work.push(`<div><small>${esc(r.name)} has not listed featured work yet.${r.cta?.[1] ? ` <a href="${esc(r.cta[1])}" target="_blank" rel="noopener">Visit the project</a>.` : ''}</small></div>`);
   work.push(`<div><button data-tab="demo">▶ Try the demo</button></div>`);
   community.push(pj.community);
+  community.push(`<div><h4>Visitor poll</h4><div id="pjPoll">${LIVE ? '<small>Loading…</small>' : '<small>Polls run on the live server.</small>'}</div></div>`);
+  community.push(`<div><h4>Room chat</h4><ul id="pjChat"><li><small>${LIVE ? 'Loading…' : 'Chat runs on the live server.'}</small></li></ul><small style="color:var(--g-muted)">Walk into ${esc(r.name)} and press Enter to chat with whoever is here.</small></div>`);
   if (d?.neighbors?.length) community.push(`<div><h4>Next door</h4><div class="row">${d.neighbors.map(n => `<button data-go="${esc(n)}">${esc(handles.get(n)?.h.room.name || n)}</button>`).join('')}</div></div>`);
   if (LIVE) community.push(`<div><h4>Guestbook</h4><div class="row"><input id="gbText" maxlength="280" placeholder="Leave a note for ${esc(r.owner || r.name)}"><button id="gbSign">Sign</button></div>
     <ul style="margin-top:8px">${(d?.guestbook || []).slice(0, 8).map(g => `<li>${esc(g.text)}<small>${esc(g.name || g.username || 'Visitor')} · ${ago(g.created_at)}</small></li>`).join('') || '<li><small>No notes yet. Be the first.</small></li>'}</ul></div>`);
@@ -926,6 +1013,8 @@ function renderMore(r, d){
   box.querySelectorAll('button[data-tab]').forEach(b => b.onclick = () => showTab(b.dataset.tab));
   if (profTab === 'demo') pj.loadDemo(box);
   pj.bind(box, () => renderMore(r, d));
+  if (polls) polls.render(box.querySelector('#pjPoll'), r.id, { canCreate: !!(me.user && (me.room?.slug === r.id || me.user.role === 'admin')) });
+  if (mp) mp.history(r.id).then(msgs => { const ul = box.querySelector('#pjChat'); if (ul) ul.innerHTML = msgs.slice(-8).map(m => `<li>${esc(m.text)}<small>${esc(m.name)} · ${ago(m.at)}</small></li>`).join('') || '<li><small>Nobody has said anything here yet.</small></li>'; });
   { let amt = 10;
     box.querySelectorAll('[data-amt]').forEach(b => b.onclick = () => { amt = +b.dataset.amt; box.querySelectorAll('[data-amt]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     $('supSend').onclick = () => {
@@ -1037,14 +1126,30 @@ function exitCar(){
   if (!spot) return toast('Steer closer to a shore or a bridge to get out.', 2200);
   player.pos.set(spot.x, groundAt(spot.x, spot.z, 3), spot.z); player.vy = 0;
 }
+// day and night follow a 15-minute clock shared by everyone (so all players see the same sunset)
+let nightK = 0, autoDay = true, dayT = 0;
+const DAY_SKY = new THREE.Color('#e7d2ec'), NIGHT_SKY = new THREE.Color('#2a2150'), DUSK_SKY = new THREE.Color('#f2a98f'), skyTmp = new THREE.Color();
+const DAY_SUN = new THREE.Color('#fff4e0'), NIGHT_SUN = new THREE.Color('#9fb4ff'), DUSK_SUN = new THREE.Color('#ffb07a');
+function applyDaylight(k, dusk){
+  skyTmp.copy(DAY_SKY).lerp(NIGHT_SKY, k).lerp(DUSK_SKY, dusk * 0.55);
+  scene.fog.color.copy(skyTmp); document.body.style.background = skyTmp.getStyle(); space.setTone(k, dusk, skyTmp);
+  hemi.intensity = 1.5 - 1.15 * k; sun.intensity = 2.6 - 2.35 * k; sun.color.copy(DAY_SUN).lerp(NIGHT_SUN, k).lerp(DUSK_SUN, dusk * 0.6);
+  if (plaza.bulbMat) plaza.bulbMat.emissiveIntensity = 0.25 + 1.75 * k;
+  nightK = k; night = k > 0.5;
+}
+function updateDaylight(dt){
+  dayT -= dt; if (!autoDay || dayT > 0) return; dayT = 0.5;
+  const ph = (Date.now() / 1000 % 900) / 900, ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+  const k = ss(0.66, 0.74, ph) * (1 - ss(0.92, 0.99, ph)), dusk = Math.max(0, 1 - Math.abs(ph - 0.7) / 0.05) + Math.max(0, 1 - Math.abs(ph - 0.955) / 0.04);
+  applyDaylight(k, Math.min(1, dusk));
+}
 function setNight(on){
+  autoDay = false; applyDaylight(on ? 1 : 0, 0);
   night = on;
-  const sky = new THREE.Color(on ? '#1c2440' : '#cfe8ef');
-  scene.background = sky; scene.fog.color = sky; document.body.style.background = sky.getStyle();
-  hemi.intensity = on ? 0.35 : 1.5; sun.intensity = on ? 0.25 : 2.6; sun.color.set(on ? '#9fb4ff' : '#fff4e0');
   toast(on ? 'Good night.' : 'Good morning!');
 }
 function findNearest(){
+  if (riding) return endRide(true);
   if (activities.isActive()) return activities.reelAction(player);
   if (vehicles.driving) return { label:'Get off the boat', action: exitCar };
   let best = null, bd = 1e9;
@@ -1054,7 +1159,7 @@ function findNearest(){
     if (Math.abs(h.center.x - player.pos.x) > 30 || Math.abs(h.center.z - player.pos.z) > 30) continue;
     const r = h.room;
     if (h.mine) consider(h.mainframePos(), 3.6, 'Edit my room', () => flow.open('mine'));
-    else { consider(h.mainframePos(), 3.6, `Open ${r.name} profile`, () => openProfile(r)); consider(h.ownerPos(), 2.6, `Talk to ${r.owner}`, () => { openProfile(r); projects.speak(r); });
+    else { consider(h.mainframePos(), 3.6, `Open ${r.name} profile`, () => openProfile(r)); 
       if (h.doorPos && !h.inBuilding) consider(h.doorPos(), 2.6, `${r.name} · walk in, or press E for the profile`, () => openProfile(r)); }
     const home = h.home;
     if (home) {
@@ -1067,6 +1172,9 @@ function findNearest(){
     game.xp(3); toast('Vibe-Cola! Ice cold.', 1800);
   });
   for (const s of activities.spots()) consider(s.pos, s.radius, s.label, () => activities.start(s, player));
+  for (const p of Object.values(PLACES)) for (const r of p.rides || []) consider(r.gateW, 2.4, r.label || `Ride ${r.name}`, () => startRide(p, r));
+  consider(flight.gate, 2.4, 'Board the rocket · fly to space', () => startFlight());
+  for (const o of npcList) { if (!o.visible && !o.parent?.visible) continue; o.getWorldPosition(npcTmp); if (Math.abs(npcTmp.x - player.pos.x) > 4 || Math.abs(npcTmp.z - player.pos.z) > 4) continue; consider(npcTmp.clone(), o.userData.npc.kind === 'owner' ? 2.6 : 2.2, `Talk to ${o.userData.npc.name}`, () => dialogue.open(o)); }
   for (const a of plazaActions) consider(a.pos, a.radius, a.label, () => (placeAct(a.action) || ({
     welcome: () => toast('Tribe Center: every island around you is a project. Cross a bridge, walk into an HQ and click its mainframe. Each flag here is one island; the ring grows as new rooms are approved.', 7000),
     search: () => toggleSearch(true), tour: () => toggleTour(), join: () => flow.open('mine'),
@@ -1093,6 +1201,17 @@ function findNearest(){
       if (!pr) { toast(`You have ${tickets} tickets. Prizes start at ${PRIZES.at(-1).cost}: play the machines to win more.`, 4000); return; }
       const id = pr.id === 'plush' ? backpack.randomPlush() : pr.id; addTickets(-pr.cost); backpack.add(id); game.sfx.quest(); game.burst(player.pos, 18, '#F2C06B');
       toast(`Traded ${pr.cost} tickets for ${ITEMS[id].name}. It's in your backpack (I).`, 4000); },
+    poll: () => openPollPanel('tribe', 'Tribe poll'),
+    ringtoss: () => {
+      if (!backpack.spend(2, game.status())) { toast('Ring toss costs 2 coins. Collect vibes, finish quests or fish to earn some.', 4000); return; }
+      let hits = 0; for (let i = 0; i < 3; i++) if (Math.random() < 0.4) hits++;
+      game.sfx.whoosh?.(); emoteT = 0.8; game.event('ringtoss');
+      setTimeout(() => {
+        addTickets(hits * 4);
+        if (hits === 3) { const pl = backpack.randomPlush(); backpack.add(pl); game.sfx.quest(); game.burst(player.pos, 22, '#ff4fa3'); toast(`All three rings! You won ${ITEMS[pl].name}, it's in your backpack. +12 tickets`, 4500); }
+        else toast(hits ? `${hits} of 3 rings landed. +${hits * 4} tickets` : 'All three bounced off. So close!', 3000);
+      }, 700);
+    },
     goal: () => { if (!ready('goal', 1)) return; const r = backpack.addToGoal(10, game.status());
       if (!r) { toast(`The goal takes 10 coins at a time. You have ${backpack.coins(game.status())}. Fish, collect vibes or sell catches for more.`, 4500); return; }
       game.event('goal'); game.sfx.clink(); renderStats();
@@ -1134,6 +1253,7 @@ if (LIVE) {
   let es = null;
   const handlers = [];
   const on = (name, fn) => { handlers.push([name, fn]); es?.addEventListener(name, ev => fn(JSON.parse(ev.data))); };
+  liveOn = on;
   function connectLive(){
     if (es || document.hidden) return;
     es = new EventSource('api/live');
@@ -1155,6 +1275,7 @@ if (LIVE) {
   on('queue', d => { if (me.user?.role === 'admin') $('bAdminN').textContent = d.pending || ''; });
   if (me.user?.role === 'admin' && me.pending) $('bAdminN').textContent = me.pending;
   if (!me.user) $('bBuildL').textContent = 'Join and build';
+  else if (me.user.role === 'admin') setTimeout(() => toast('Welcome. Press J for the judge console: the brief, checked live against this server.', 7000), 4500);
   connectLive();
 }
 
@@ -1197,38 +1318,43 @@ const phone = createPhone({
   greeting: () => { const h = new Date().getHours(); return `${h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening'} · Lv ${game.status().level}`; },
   islands: () => gameIslands,
   bridges: () => mapLinks,
-  world: () => ({ PC, shore: SHORE, open: mapOpen.map(c => cellCenter(c)) }),
+  world: () => ({ PC, shore: SHORE, bank: BANK, rim: RIM, open: mapOpen.map(c => cellCenter(c)) }),
   heading: () => Math.atan2(player.pos.x - camera.position.x, -(player.pos.z - camera.position.z)),
   player: () => player.pos,
   life: b => activities.render(b, { goPlace: id => { phone.toggle(false); id === 'center' ? goToCenter() : PLACES[id]?.go(); } }),
   following: () => projects.following().map(id => handles.get(id)?.h.room).filter(Boolean),
   meetups: () => projects.rsvps().map(e => ({ ...e, name: handles.get(e.room)?.h.room.name || e.room, when: projects.when(e.at), until: projects.until(e.at) })),
-  places: () => [...Object.values(PLACES).map(p => ({ id: p.id, name: p.name, short: p.short, color: p.color, x: p.center.x, z: p.center.z })), { id: 'hq', name: HQ_NAME, short: 'AI', color: '#2c3039', x: HQ_CENTER.x, z: HQ_CENTER.z }, { id: 'arcade', name: 'Vibe Arcade', short: '★', color: '#ff4fa3', x: ARC_CENTER.x, z: ARC_CENTER.z }],
+  places: () => [...Object.values(PLACES).map(p => ({ id: p.id, name: p.name, short: p.short, color: p.color, x: p.center.x, z: p.center.z })), { id: 'hq', name: HQ_NAME, short: 'AI', color: '#2c3039', x: HQ_CENTER.x, z: HQ_CENTER.z }, { id: 'launch', name: 'Vibe Space Center', short: 'SPC', color: '#e5484d', x: LAUNCH_CENTER.x, z: LAUNCH_CENTER.z }, { id: 'arcade', name: 'Vibe Arcade', short: '★', color: '#ff4fa3', x: ARC_CENTER.x, z: ARC_CENTER.z }],
   travel: id => id === 'tribe-center' ? goToCenter() : travelTo(id),
   goPlace: id => PLACES[id] ? PLACES[id].go() : ({
     center: () => goToCenter(),
     hq: () => shuttle(HQ.dock, Math.atan2(-HQ_DIR.x, -HQ_DIR.z) + Math.PI, `Welcome to ${HQ_NAME}.`),
     arcade: () => shuttle(ARC.dock, Math.atan2(-ARC_DIR.x, -ARC_DIR.z) + Math.PI, 'Welcome to the Vibe Arcade!'),
+    launch: () => shuttle(flight.arrive, flight.arriveFace, 'Welcome to Vibe Space Center. Walk up to the crew kiosk by the pad and press E to fly to space.'),
     mine: () => { const id = LIVE ? me.room?.slug : 'my-room'; if (id && handles.has(id)) travelTo(id); else flow.open('mine'); },
   })[id]?.(),
   rooms: () => [...handles.values()].map(v => v.h.room).filter(r => r.id !== 'my-room').map(r => ({ ...r, net: netVotes(r) })).sort((a, b) => b.net - a.net),
   visit: id => { const h = handles.get(id)?.h; if (h) { travelTo(id); openProfile(h.room); } },
-  backpack: b => backpack.render(b, { status: () => game.status(), tickets: () => tickets, use: id => { if (id === 'laptop') { phone.toggle(false); laptop.toggle(true); } },
+  backpack: b => backpack.render(b, { status: () => game.status(), tickets: () => tickets, use: id => { if (id === 'laptop') { phone.toggle(false); laptop.toggle(true); } if (id === 'astronaut-suit') { suit.set(!suit.on); setAvatar(look.body); toast(suit.on ? 'Suit on. Helmet sealed.' : 'Suit off.'); } },
     roomNames: () => [...handles.values()].map(v => v.h.room).filter(r => r.id !== 'my-room').map(r => ({ id: r.id, name: r.name, color: r.color })) }),
   scores: () => arcadeUI.scores(), tickets: () => tickets, play: k => arcadeUI.open(k),
   status: () => game.status(), online: () => Math.max(1, online), feed: () => tick,
   snap: () => { snapRequested = true; },
-  settings: () => ({ sound: !game.muted, night }),
+  settings: () => ({ sound: !game.muted, night, account: LIVE ? (me.user ? `Signed in as ${me.user.username}` : 'Not signed in') : 'Offline demo' }),
+  account: () => { phone.toggle(false); openAccount(); },
+  radioStations: () => ambience.radio.stations(), radioPlay: k => { if (!ambience.radio.play(k)) toast('Press Play first: sound starts after you enter the world.'); }, radioStop: () => ambience.radio.stop(), radioPlaying: () => ambience.radio.playing(),
   toggleSound: () => $('bSound').click(), toggleNight: () => setNight(!night),
   avatar: () => toggleAvatar(true), myRoom: () => flow.open('mine'),
 });
 $('bPhone').onclick = () => phone.toggle();
 
 // ------------------------------------------------------------------ start (a shared link skips the intro: centred on the room, profile open)
-$('go').disabled = false; $('go').textContent = 'PRESS ANY KEY'; $('start').classList.add('ready');
+$('go').disabled = false; $('start').classList.add('ready');
 // opening cinematic: down from the sky, past AI HQ, the arcade, low over the islands, through the arch, behind you
 const behind = player.pos.clone().add(new V3(Math.sin(camYaw) * Math.cos(camPitch) * camDist, 1.3 + Math.sin(camPitch) * camDist, Math.cos(camYaw) * Math.cos(camPitch) * camDist));
-const intro = createIntro({ camera, PC, sfx: game.sfx, keyframes: [
+const intro = createIntro({ camera, PC, sfx: game.sfx, duration: 15, title: { r: 780, h: 250, lookY: -50 }, keyframes: [
+  { pos: PC.clone().add(new V3(480, 240, 600)), look: PC.clone().setY(-50) },
+  { pos: PC.clone().add(new V3(260, 190, 420)), look: PC.clone().setY(-10) },
   { pos: PC.clone().add(new V3(60, 150, 210)), look: PC.clone() },
   { pos: HQ_CENTER.clone().add(new V3(-70, 45, 70)), look: HQ_CENTER.clone().setY(12) },
   { pos: PC.clone().add(new V3(70, 26, -60)), look: PC.clone().add(new V3(0, 4, -30)) },
@@ -1243,14 +1369,76 @@ function openFromHash(){
   const m = location.hash.match(/^#\/p\/(.+)$/); const h = m && handles.get(m[1])?.h;
   if (h) { travelTo(h.id); openProfile(h.room); }
 }
+// ------------------------------------------------------------------ main menu: play, sign in, create an account
+let menuView = 'main', inGameAccount = false;
+async function refreshSession(){
+  const m = await fetch('api/me').then(r => r.json()).catch(() => ({}));
+  for (const k of Object.keys(me)) delete me[k]; Object.assign(me, m);
+  try { serverWorld = await fetch('api/world', { headers: { accept: 'application/json' } }).then(r => r.json()); renderWorld(); } catch {}
+  $('bBuildL').textContent = me.user ? 'Build my room' : 'Join and build';
+}
+async function authCall(path, body){
+  const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
+  return j;
+}
+function renderMenu(view = 'main'){
+  menuView = view;
+  const more = $('menuMore'), go = $('go'), u = me.user;
+  go.style.display = view === 'main' ? '' : 'none';
+  if (view === 'main') {
+    go.textContent = inGameAccount ? '▶ Back to the game' : u ? '▶ Play' : '▶ Play as guest';
+    more.innerHTML = !LIVE ? `<p class="mnote">Offline demo: accounts live on the server version. You can still explore everything.</p>`
+      : u ? `<p class="mwho">Signed in as <b>${esc(u.name || u.username)}</b> <small>@${esc(u.username)}</small></p><div class="mrow"><button id="mOut">Sign out</button>${u.role === 'admin' ? '<button id="mAdmin">Admin</button>' : ''}<button id="mHow">How to play</button><button id="mJudge">For judges</button></div>`
+      : `<div class="mrow"><button id="mIn">Sign in</button><button id="mJoin" class="mpri">Create account</button></div><div class="mrow mlinks"><button id="mHow">How to play</button><button id="mJudge">For judges</button></div>`;
+  } else if (view === 'signin') {
+    more.innerHTML = `<form class="mform" id="mForm"><b>Sign in</b><label>Username or email<input name="login" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="merr" id="mErr"></p><div class="mrow"><button type="button" id="mBack">Back</button><button class="mpri">Sign in</button></div><small>New here? <a id="mToJoin">Create an account</a></small></form>`;
+  } else if (view === 'join') {
+    more.innerHTML = `<form class="mform" id="mForm"><b>Create your account</b><small>An account is your membership: vote, sign guestbooks, and build your own island with an agent.</small>
+      <label>Your name<input name="name" autocomplete="name" maxlength="60"></label><label>Username<input name="username" autocomplete="username" required pattern="[a-zA-Z0-9][a-zA-Z0-9_-]{2,23}" title="3-24 letters, numbers, - or _"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="merr" id="mErr"></p><div class="mrow"><button type="button" id="mBack">Back</button><button class="mpri">Create account</button></div><small>Already a member? <a id="mToIn">Sign in</a></small></form>`;
+  } else if (view === 'how') {
+    more.innerHTML = `<div class="mform"><b>How to play</b><ul class="mhow"><li><kbd>WASD</kbd> walk, <kbd>Shift</kbd> run, <kbd>Space</kbd> jump, drag to look</li><li><kbd>E</kbd> talk to people, open a profile at a mainframe, sail, fish</li>
+      <li><kbd>B</kbd> build your room with an agent (MCP, API key, or PDF + PNG)</li><li><kbd>P</kbd> phone · <kbd>I</kbd> backpack · <kbd>L</kbd> laptop · <kbd>M</kbd> map · <kbd>/</kbd> search</li><li>Vote on profiles: every 10 net votes add a tile to the room</li><li><kbd>J</kbd> judge console: the brief, checked live</li></ul>
+      <div class="mrow"><button type="button" id="mBack">Back</button></div></div>`;
+  }
+  const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn; };
+  on('mIn', () => renderMenu('signin')); on('mJoin', () => renderMenu('join')); on('mToJoin', () => renderMenu('join')); on('mToIn', () => renderMenu('signin'));
+  on('mBack', () => renderMenu('main')); on('mHow', () => renderMenu('how'));
+  on('mJudge', () => { if (intro.state === 'title') { $('go').click(); intro.finish(); } closeAccount(); setTimeout(() => judge.toggle(true), 400); });
+  on('mAdmin', () => flow.open('admin'));
+  on('mOut', async () => { await fetch('api/auth/logout', { method: 'POST' }).catch(() => {}); await refreshSession(); toast('Signed out.'); renderMenu('main'); });
+  const f = $('mForm');
+  if (f) {
+    f.querySelector('input')?.focus();
+    f.onsubmit = async e => {
+      e.preventDefault(); const data = Object.fromEntries([...f.querySelectorAll('input[name]')].map(i => [i.name, i.value.trim ? (i.type === 'password' ? i.value : i.value.trim()) : i.value])); const btn = f.querySelector('.mpri'); btn.disabled = true; $('mErr').textContent = '';
+      try {
+        await authCall(view === 'join' ? 'api/auth/signup' : 'api/auth/login', data);
+        await refreshSession();
+        toast(view === 'join' ? `Welcome to the tribe, ${me.user?.name || me.user?.username}! Press B to build your island.` : `Welcome back, ${me.user?.name || me.user?.username}.`, 5000);
+        game.sfx.quest?.();
+        if (inGameAccount) closeAccount(); else renderMenu('main');
+      } catch (err) { $('mErr').textContent = err.message; btn.disabled = false; }
+    };
+  }
+}
+// the same menu can be opened during the game (phone → Settings → Account)
+function openAccount(){ if (!LIVE) { toast('Accounts live on the server version of the world.'); return; } inGameAccount = true; const s = $('start'); s.classList.remove('gone'); s.classList.add('ingame'); s.style.display = 'flex'; renderMenu(me.user ? 'main' : 'signin'); keys.clear(); }
+function closeAccount(){ if (!inGameAccount) return; inGameAccount = false; const s = $('start'); s.classList.add('gone'); setTimeout(() => { s.style.display = 'none'; s.classList.remove('ingame'); }, 500); }
+
+renderMenu('main');
 $('go').onclick = () => {
+  if (inGameAccount) { closeAccount(); return; }
   if ($('go').disabled || intro.state !== 'title') return;
   $('start').classList.add('gone'); setTimeout(() => $('start').style.display = 'none', 700);
   game.unlock(); game.music(!game.muted); $('bSound').setAttribute('aria-pressed', !game.muted);
   intro.start();
 };
-addEventListener('keydown', e => { if (intro.state === 'title' && !$('go').disabled) { e.preventDefault(); $('go').click(); } });
-$('start').addEventListener('pointerdown', e => { if (e.target.id !== 'go' && intro.state === 'title') $('go').click(); });
+addEventListener('keydown', e => { if (intro.state === 'title' && !$('go').disabled && menuView === 'main' && e.key === 'Enter' && !e.target.closest?.('input')) { e.preventDefault(); $('go').click(); } });
 $('bSound').onclick = () => { const m = !game.muted; game.setMuted(m); game.music(!m); $('bSound').setAttribute('aria-pressed', !m); };
 if (/^#\/p\//.test(location.hash)) { $('go').click(); intro.finish(); }   // shared links skip straight to the room
 addEventListener('hashchange', openFromHash);
@@ -1305,7 +1493,7 @@ resizeRT();
 const drawers = [...document.querySelectorAll('.drawer')];
 const frustum = new THREE.Frustum(), projView = new THREE.Matrix4(), sphere = new THREE.Sphere();
 function inView(x, y, z, r, maxDist){
-  if (!mapMode && Math.hypot(x - camera.position.x, z - camera.position.z) > maxDist) return false;
+  if (!mapMode && !wideOn && !cinemaView?.wide && Math.hypot(x - camera.position.x, z - camera.position.z) > maxDist) return false;
   sphere.center.set(x, y, z); sphere.radius = r;
   return frustum.intersectsSphere(sphere);
 }
@@ -1328,7 +1516,7 @@ renderer.setAnimationLoop(() => {
   if (frameNo % 3 === 0) renderer.shadowMap.needsUpdate = true;
   let ix = 0, iz = 0;
   const panelOpen = drawers.some(d => d.style.display === 'flex');
-  if (started && !openRoom && !mapMode && !avatarOpen && !panelOpen && !arcadeUI.isOpen() && !phone.isOpen() && !laptop.isOpen()) {
+  if (started && !openRoom && !mapMode && !avatarOpen && !panelOpen && !arcadeUI.isOpen() && !phone.isOpen() && !laptop.isOpen() && !dialogue.isOpen()) {
     if (keys.has('w') || keys.has('arrowup')) iz += 1;
     if (keys.has('s') || keys.has('arrowdown')) iz -= 1;
     if (keys.has('a') || keys.has('arrowleft')) ix -= 1;
@@ -1350,6 +1538,10 @@ renderer.setAnimationLoop(() => {
     play('drive'); player.mixer.update(dt);
     if (Math.abs(car.speed) > 1.5) { let d = (car.heading + Math.PI) - camYaw; d = Math.atan2(Math.sin(d), Math.cos(d)); camYaw += d * Math.min(1, dt * 2.5); }
     if (camDist < 11) camDist += (11 - camDist) * Math.min(1, dt * 3);
+  } else if (flight.active()) {
+    player.obj.visible = false;
+  } else if (riding) {
+    updateRide(dt);
   } else {
     player.obj.visible = true;
     const mag = Math.min(1, Math.hypot(ix, iz));
@@ -1375,10 +1567,11 @@ renderer.setAnimationLoop(() => {
   }
 
   // camera
-  const focus = mapMode ? mapTarget : tmp.copy(player.pos).setY(player.pos.y + (car ? 1.6 : 1.3));
+  const focus = mapMode ? mapTarget : tmp.copy(player.pos).setY(player.pos.y + (car ? 1.8 : 1.5));
   const pitch = mapMode ? 0.95 : camPitch;
   const want = new V3(focus.x + Math.sin(camYaw)*Math.cos(pitch)*camDist, focus.y + Math.sin(pitch)*camDist, focus.z + Math.cos(camYaw)*Math.cos(pitch)*camDist);
-  if (!intro.update(dt)) { camera.position.lerp(want, Math.min(1, dt*8)); camera.lookAt(focus); }
+  if ((intro.state !== 'play') !== wideOn) { wideOn = intro.state !== 'play'; applyFar(); }
+  if (!intro.update(dt) && !flight.update(dt)) { camera.position.lerp(want, Math.min(1, dt*8)); camera.lookAt(focus); }
   camera.updateMatrixWorld(); projView.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(projView);
   adaptQuality(dt);
   sun.position.set(focus.x - 30, focus.y + 55, focus.z + 20); sun.target.position.copy(focus);
@@ -1392,15 +1585,17 @@ renderer.setAnimationLoop(() => {
   }
   for (const m of onAirMats) m.opacity = 0.55 + 0.45*(0.5 + 0.5*Math.sin(t*3.2));
 
-  nearest = started && !mapMode && !openRoom && !avatarOpen ? findNearest() : null;
+  nearest = flight.active() ? null : riding ? { label: `Get off ${riding.ride.name}` } : started && !mapMode && !openRoom && !avatarOpen ? findNearest() : null;
   const pr = $('prompt');
   if (nearest) { pr.style.display = 'block'; pr.innerHTML = document.body.classList.contains('touch') ? nearest.label : `<kbd>E</kbd> ${nearest.label}`; } else pr.style.display = 'none';
 
   islands.update(t, player.pos, mapMode);
+  space.update(dt, t, camera);
   for (const i of islands.islands.values()) i.group.visible = inView(i.x, 0, i.z, i.r + 4, DRAW_DIST + 30);
   for (const c of vehicles.cars) c.o.visible = c === car || inView(c.o.position.x, 1, c.o.position.z, 3, DRAW_DIST);
   for (const w of walkers) {
     w.o.visible = inView(w.o.position.x, 1, w.o.position.z, 2, 120);
+    if (w.o.userData.talking) { w.mx.update(dt); continue; }
     if (!w.goal) { w.wait -= dt; if (w.wait <= 0) { w.goal = wanderGoal(w); w.walk.reset().fadeIn(0.2).play(); w.idle.fadeOut(0.2); } }
     else { const d = tmp.copy(w.goal).sub(w.o.position).setY(0), l = d.length();
       if (l < 0.3) { w.goal = null; w.wait = w.route?.length ? 0 : 2 + rand()*5; w.idle.reset().fadeIn(0.2).play(); w.walk.fadeOut(0.2); }
@@ -1420,8 +1615,12 @@ renderer.setAnimationLoop(() => {
   plaza.update(t);
   if (cola.update(dt, player)) { if (Math.random() < 0.4) { backpack.add('ring-pull'); setTimeout(() => toast('You kept the ring pull. It is in your backpack.', 2600), 2700); } colaBoost = 15; game.burst(player.pos, 16, '#3fd3c3'); toast('Ahh! Vibe rush: you run faster for 15 s.', 2600); }
   colaBoost = Math.max(0, colaBoost - dt);
+  mp?.update(dt, player.cur || 'idle');
+  lights.update(dt, t, player.pos, nightK);
+  if (frameNo % 30 === 0) for (const id of ['park', 'lighthouse', 'cove']) { const p = PLACES[id]; if (Math.hypot(p.center.x - player.pos.x, p.center.z - player.pos.z) < p.radius * 0.6) game.event('isle', id); }
+  if (nightK > 0.6 && PLACES.park.root.visible) { parkFireworksT -= dt; if (parkFireworksT <= 0) { parkFireworksT = 45; fireworks.show(PLACES.park.center.clone().setY(L + 1), 6); } } ambience.update(dt, t); updateDaylight(dt);
   if (started) {
-    game.update(dt, t, player.pos, gameIslands, { hq: HQ_CENTER, arcade: ARC_CENTER, places: Object.values(PLACES).map(p => ({ x: p.center.x, z: p.center.z, color: p.color, short: p.short })) });
+    game.update(dt, t, player.pos, gameIslands, { hq: HQ_CENTER, arcade: ARC_CENTER, places: [...Object.values(PLACES).map(p => ({ x: p.center.x, z: p.center.z, color: p.color, short: p.short })), { x: LAUNCH_CENTER.x, z: LAUNCH_CENTER.z, color: '#e5484d', short: 'SPC' }] });
     if (Math.abs(player.pos.x - PC.x) < 1.6 && Math.abs(player.pos.z - PC.z) < 0.7) game.event('arch', 'walk');
   }
   HQ.root.visible = mapMode || inView(HQ_CENTER.x, 10, HQ_CENTER.z, 45, 420);
@@ -1452,11 +1651,110 @@ const laptop = createLaptop({ store, sfx: game.sfx, toast,
     keys.clear();
     if (on && !heldLaptop && cache.laptop) { heldLaptop = spawn('laptop'); heldLaptop.rotation.y = Math.PI; toonify(heldLaptop); }
     if (!heldLaptop || !player.obj) return;
-    if (on) { player.obj.add(heldLaptop); heldLaptop.scale.setScalar(1.15 / 2.1); heldLaptop.position.set(0, 0.27, 0.25); }   // in the character's own units, in front of the chest
+    if (on) { player.obj.add(heldLaptop); heldLaptop.scale.setScalar(1.15 / 2.5); heldLaptop.position.set(0, 0.27, 0.25); }   // in the character's own units, in front of the chest
     else heldLaptop.removeFromParent();
   } });
+// ------------------------------------------------------------------ judge console (J): the brief as a live checklist
+const judgeRoom = () => handles.get('tommyyipxyz')?.h || [...handles.values()].find(v => v.h.id !== 'my-room')?.h;
+function judgeProfile(tab, after) { const h = judgeRoom(); if (!h) return; closeProfile(); travelTo(h.id); openProfile(h.room);
+  if (tab) setTimeout(() => { $('pMore').querySelector(`[data-ptab="${tab}"]`)?.click(); after?.(); }, LIVE ? 700 : 50); else after?.(); }
+const judge = createJudge({ live: LIVE, signedIn: () => !!(LIVE && me.user), toast,
+  show: k => ({
+    arch: () => { goToCenter(); toast('Tribe Center and its gold arch: the first landmark. Every island grows outward from here.', 5000); },
+    map: () => { if (!mapMode) toggleMap(); toast('Map view: drag to pan, scroll or pinch to zoom. Hover a room: it lifts and shows its name. Click it to move closer. Dashed rings are the open edges where the next approved room grows.', 8000); },
+    votes: () => judgeProfile(null, () => toast('Upvote or downvote here. Every 10 net votes add a tile under the room: watch the tower rise or fall.', 6000)),
+    profile: () => judgeProfile('story'),
+    link: () => { const h = judgeRoom(); if (!h) return; closeProfile(); location.hash = '#/p/' + h.id; openFromHash(); toast(`This is what a shared link does: ${LIVE ? location.origin + '/p/' + h.id : location.href} opens the map on the room with its profile open.`, 7000); },
+    reopen: () => { const h = judgeRoom(); if (!h) return; closeProfile(); travelTo(h.id); toast('Profile closed, you are at the room. Walk to the mainframe (the computer with the live screen) and press E to reopen it.', 7000); },
+    mobile: () => toast('On a phone: swipe to pan, pinch to zoom, tap a room to enter. A joystick and Talk/Jump buttons appear on touch screens; the page never scrolls.', 7000),
+    room: () => { const h = judgeRoom(); if (h) travelTo(h.id); toast('Every room has the same 8×8 footprint, camera and light. The agent chooses floor, walls, props and the building style (room.building).', 7000); },
+    motion: () => { const h = judgeRoom(); if (h) travelTo(h.id); toast('Motion drawn in code, no models: pulsing ON AIR signs, typing code, charts and timers on the screens, blinking server racks.', 7000); },
+    studio: () => openBuilder(), admin: () => flow.open('admin'),
+    follow: () => judgeProfile(null, () => toast('Press + Follow on any profile. Followed projects show up in your phone (News).', 5000)),
+    share: () => judgeProfile(null, () => $('pShare').click()),
+    support: () => judgeProfile('support'), story: () => judgeProfile('story'), demo: () => judgeProfile('demo'), community: () => judgeProfile('community'),
+    goal: () => { player.pos.set(PC.x - 10.4, groundAt(PC.x - 10.4, PC.z - 3.6, 3), PC.z - 3.6); toast('The community goal jar by the Tribe Center board: pool coins; reaching a goal sets off fireworks over the arch.', 6000); },
+    history: () => { phone.openApp('backpack'); setTimeout(() => document.querySelector('#phBody [data-t="history"]')?.click(), 60); },
+    online: () => { goToCenter(); toast(LIVE ? `${Math.max(1, online)} online now: visitors walk around the plaza, and the board shows who is here.` : 'On the live server, online visitors walk around the plaza and the board counts them.', 6000); },
+    snapshot: () => { snapRequested = true; }, search: () => toggleSearch(true), random: () => $('bRandom').click(), tour: () => toggleTour(),
+    chat: () => { if (mp) { mp.openChat(); toast('Type and press Enter: everyone online sees it over your head, tagged with the room you are in.', 6000); } else toast('Chat runs on the live server.'); },
+    poll: () => openPollPanel('tribe', 'Tribe poll'),
+    places: () => phone.openApp('travel'), founders: () => { const h = handles.get('tommyyipxyz')?.h; if (h) travelTo(h.id); }, phone: () => phone.toggle(true),
+  })[k]?.() });
+$('bJudge').onclick = () => judge.toggle();
+// ------------------------------------------------------------------ talking to people
+const nearestSpot = kind => activities.spots().filter(s => s.kind === kind).sort((a, b) => a.pos.distanceTo(player.pos) - b.pos.distanceTo(player.pos))[0];
+const dialogue = createDialogue({ sfx: game.sfx, playerPos: () => player.pos,
+  travel: id => id === 'arcade' ? shuttle(ARC.dock, Math.atan2(-ARC_DIR.x, -ARC_DIR.z) + Math.PI, 'Welcome to the Vibe Arcade!') : PLACES[id]?.go(),
+  builder: () => openBuilder(), judge: () => judge.toggle(true), tickets: () => tickets, prizes: () => { const a = plazaActions.find(x => x.action === 'prizes'); if (a) { player.pos.copy(a.pos); interact(); } },
+  intro: r => projects.speak(r), follow: r => projects.toggleFollow(r), following: r => projects.isFollowing(r.id),
+  profile: (r, tab) => { openProfile(r); if (tab) setTimeout(() => $('pMore').querySelector(`[data-ptab="${tab}"]`)?.click(), LIVE ? 700 : 50); },
+  start: kind => { const s = nearestSpot(kind); if (s) activities.start(s, player); },
+  ride: id => { for (const p of Object.values(PLACES)) { const r = p.rides?.find(x => x.id === id); if (r) { startRide(p, r); return; } } },
+  mcpUrl: () => location.origin + '/mcp',
+  onToggle: on => { keys.clear(); if (on) emoteT = 0; } });
+scanNpcs();
+// ------------------------------------------------------------------ live multiplayer, polls, sound bed
+const roomAt = p => { for (const [id, { h }] of handles) if (Math.hypot(h.center.x - p.x, h.center.z - p.z) < ISLAND_R + 1) return id; return null; };
+const mp = LIVE ? createMultiplayer({ scene, spawn, cache, paint: paintCharacter, tag, AVATARS, player, look, toast, sfx: game.sfx, roomAt, roomName: id => handles.get(id)?.h.room.name || id }) : null;
+const polls = LIVE ? createPolls({ sid: mp.sid(), toast, game }) : null;
+if (mp && liveOn) {
+  liveOn('players', mp.onPlayers); liveOn('leave', mp.onLeave); liveOn('poll', polls.onPoll);
+  liveOn('chat', m => { mp.onChat(m); if (m.sid === mp.sid()) game.event('chat'); });
+  fetch('api/players').then(r => r.json()).then(j => mp.onPlayers(j.players || [])).catch(() => {});
+}
+// ------------------------------------------------------------------ rides (Vibe Land, the lighthouse gallery)
+let riding = null, parkFireworksT = 5;
+function startRide(place, ride){
+  if (riding) return;
+  if (activities.isActive()) { toast('Finish what you are doing first.'); return; }
+  if (Math.hypot(place.center.x - player.pos.x, place.center.z - player.pos.z) > place.radius * 1.4) { toast(`${ride.name[0].toUpperCase() + ride.name.slice(1)} is at ${place.name}. Take the shuttle first.`); return; }
+  cola.dropHeld?.();
+  const st = ride.board(place.time());
+  riding = { place, ride, st }; ride.state = st; st.started = clock.elapsedTime;
+  game.event(place.id === 'park' ? 'ride' : 'climb', ride.id); game.sfx.whoosh?.();
+  toast(place.id === 'park' ? `You're on ${ride.name}. Hold on! (E to get off)` : 'Up the spiral stairs to the gallery. Look at that view. (E to come down)', 3500);
+}
+function updateRide(dt){
+  const { place, ride, st } = riding, s = place.seat(ride, st);
+  player.pos.copy(s.pos); player.vy = 0; player.ground = true; player.face = s.face;
+  player.obj.visible = true; player.obj.position.copy(s.pos); player.obj.rotation.set(0, s.face, 0);
+  play(ride.anim || 'sit'); player.mixer.update(dt);
+  if (camDist < 13) camDist += (13 - camDist) * Math.min(1, dt * 2);
+  if (s.done || clock.elapsedTime - st.started > ride.duration) endRide(false);
+}
+function endRide(early){
+  if (!riding) return;
+  const { ride } = riding; ride.state = null; riding = null;
+  player.pos.copy(ride.exitW); player.pos.y = groundAt(player.pos.x, player.pos.z, player.pos.y + 2); player.vy = 0;
+  player.obj.position.copy(player.pos);
+  toast(early ? 'You hopped off.' : `That was ${ride.name}! ${ride.id === 'lighthouse' ? '' : 'Again?'}`, 2600);
+}
+// the space flight: board at the kiosk, watch, come back to Tribe Center in the suit
+function startFlight(){
+  if (flight.active()) return;
+  if (riding || activities.isActive()) { toast('Finish what you are doing first.'); return; }
+  if (vehicles.driving) { toast('Get out of the boat first.'); return; }
+  phone.toggle(false); cola.dropHeld?.(); game.event('launch');
+  flight.start(() => {
+    player.pos.set(PC.x, groundAt(PC.x, PC.z + 12, 5), PC.z + 12); player.vy = 0; player.face = Math.PI; camYaw = 0;
+    camera.position.set(player.pos.x, player.pos.y + 1.5 + Math.sin(camPitch) * camDist, player.pos.z + Math.cos(camPitch) * camDist);
+    suit.set(true); setAvatar(look.body); backpack.addOnce('flight:suit', 'astronaut-suit');
+    game.event('space'); game.burst?.(player.pos, 30, '#F2C06B'); emoteT = 2.5;
+    toast('Welcome home, astronaut! The suit is in your backpack: take it off or put it back on any time.', 6000);
+  });
+}
+function openPollPanel(slug, title){
+  if (!polls) { toast('Polls run on the live server.'); return; }
+  let p = $('pollPanel'); if (!p) { p = document.createElement('div'); p.id = 'pollPanel'; document.body.appendChild(p); }
+  p.innerHTML = `<div class="row" style="justify-content:space-between"><b style="font-size:17px">${esc(title)}</b><button id="pollClose" aria-label="Close">×</button></div><small style="color:var(--g-muted)">One vote each; results update live for everyone.</small><div id="pollBody" style="margin-top:10px"></div>`;
+  p.style.display = 'block'; p.querySelector('#pollClose').onclick = () => { p.style.display = 'none'; };
+  polls.render(p.querySelector('#pollBody'), slug, { canCreate: slug === 'tribe' && me.user?.role === 'admin' });
+}
+const ambience = createAmbience({ game, islands, player, club: PLACES.club?.center, planes: () => PLACES.airport?.planes || [], nightAmount: () => nightK });
 if (window.chrome && CSS.supports('backdrop-filter', 'blur(1px)')) document.body.classList.add('lg-refract');
-window.__vt = { scene, player, handles, flow, vehicles, cola, backpack, phone, laptop, activities, PLACES, groundAt, islands, fireworks, openProfile, closeProfile, projects, openCollection, vendingSpots: () => vendingSpots, blocked };
+window.__THREE = THREE;
+window.__vt = { flight, suit, startFlight, setNight, lights, space, camera, fogNow: () => [scene.fog.near, scene.fog.far, wideOn], riding: () => riding, startRide, endRide, PLACES, ISLETS, mp: () => mp, polls: () => polls, ambience: () => ambience, nightK: () => nightK, openPollPanel, refreshSession, openAccount, renderMenu, scene, player, handles, flow, vehicles, cola, backpack, phone, laptop, activities, PLACES, groundAt, islands, fireworks, openProfile, closeProfile, projects, openCollection, judge, dialogue, npcs: () => npcList, vendingSpots: () => vendingSpots, blocked };
 </script>
 </body>
 </html>

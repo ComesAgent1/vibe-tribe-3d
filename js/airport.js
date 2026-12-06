@@ -109,7 +109,7 @@ export function buildAirport(ctx) {
     box(2.4, 1.05, 0.9, M('#2f9c95'), x, 0.52, 11.8); solid(x, 11.8, 2.4, 0.9, 1.05);
     box(2.5, 0.06, 1.0, M('#f4f6f8'), x, 1.08, 11.8);
     box(0.5, 0.35, 0.05, new THREE.MeshBasicMaterial({ color: '#72C6BD' }), x + 0.6, 1.3, 11.4);
-    if (i % 2 === 0) npc(i === 0 ? 'avatar_female_b' : 'avatar_worker', x, 10.6, 0, ['idle', 'interact-right'], 175);
+    if (i % 2 === 0) npc(i === 0 ? 'avatar_female_b' : 'avatar_worker', x, 10.6, 0, ['idle', 'interact-right'], 175, { kind: 'agent', name: i === 0 ? 'Sofia' : 'Bram', role: 'Check-in · Tribe International', color: '#4f8fe6' });
     spot('checkin', x, 13.1, Math.PI, { label: 'Check in at the desk' });
   }
   box(11, 0.5, 0.9, M('#2b2f36'), -16, 0.25, 9.3); solid(-16, 9.3, 11, 0.9, 0.5);
@@ -127,7 +127,7 @@ export function buildAirport(ctx) {
   const gateSign = new THREE.Mesh(new THREE.PlaneGeometry(5, 1.9), new THREE.MeshBasicMaterial({ map: gateTex })); gateSign.position.set(16, 4.4, 8.4); gateSign.rotation.y = Math.PI; hall.add(gateSign);
   box(4.5, 1.1, 1, M('#8a5a36'), 20.6, 0.55, 18.6); solid(20.6, 18.6, 4.5, 1, 1.1);
   box(4.6, 0.08, 1.1, M('#d9a04a'), 20.6, 1.12, 18.6);
-  npc('avatar_male_c', 20.6, 19.5, Math.PI, ['idle', 'interact-left'], 30);
+  npc('avatar_male_c', 20.6, 19.5, Math.PI, ['idle', 'interact-left'], 30, { kind: 'barista', name: 'Tomás', role: 'Café · Tribe International', color: '#d9a04a' });
   spot('eat', 20.6, 17.4, 0, { label: 'Buy a sandwich at the café' });
   for (const z of [16.4, 18.6]) { box(0.6, 2.1, 3, M('#c9d1d9'), 8.8, 1.05, z); solid(8.8, z, 0.6, 3, 2.1); for (let k = 0; k < 4; k++) box(0.5, 0.25, 0.5, M(['#ff7cc0', '#72C6BD', '#F2C06B', '#8a6cf0'][k]), 8.8, 0.45 + k * 0.5, z - 0.9 + (k % 2) * 1.2); }
   spot('shop', 10.2, 17.5, -Math.PI / 2, { label: 'Browse the airport shop' });

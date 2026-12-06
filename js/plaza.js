@@ -74,7 +74,7 @@ export function buildPlaza(ctx) {
       const banner = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 2.6), new THREE.MeshStandardMaterial({ map: bannerTex, transparent: true, side: THREE.DoubleSide }));
       banner.position.set(sx * PX, PH - 1.75, 0.78); g.add(banner);
       // lantern at the foot
-      part(new THREE.BoxGeometry(0.42, 0.55, 0.42), new THREE.MeshStandardMaterial({ color: '#ffe3a0', emissive: '#ffcf6b', emissiveIntensity: 0.9 }), sx * (PX + 1.25), 0.3, 1.0);
+      part(new THREE.BoxGeometry(0.42, 0.55, 0.42), new THREE.MeshStandardMaterial({ color: '#ffe3a0', emissive: '#ffcf6b', emissiveIntensity: 0.9 }), sx * (PX + 1.25), 0.3, 1.0).userData.light = { color: '#ffcf6b', power: 10, range: 7 };
       part(new THREE.BoxGeometry(0.55, 0.1, 0.55), gold, sx * (PX + 1.25), 0.62, 1.0);
     }
     // voussoirs: wedges round the semicircle, alternating stone and gold
@@ -220,6 +220,8 @@ export function buildPlaza(ctx) {
   const bulbMat = new THREE.MeshStandardMaterial({ color: '#ffe3a0', emissive: '#ffcf6b', emissiveIntensity: 0.9 });
   const bulbMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 6, 4), bulbMat, bulbs.length), m4 = new THREE.Matrix4();
   bulbs.forEach(([x, y, z], i) => bulbMesh.setMatrixAt(i, m4.makeTranslation(x, y, z))); stat.add(bulbMesh);
+  // the middle of each run of string lights glows onto the paving
+  for (let k = 0; k < 8; k++) { const [x, y, z] = bulbs[k * 9 + 4], o = new THREE.Object3D(); o.position.set(x, y - 0.2, z); o.userData.light = { color: '#ffcf6b', power: 16, range: 10 }; stat.add(o); }
   const wire = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(bulbs.flatMap((b, i) => i % 9 === 8 ? [] : [new THREE.Vector3(...b), new THREE.Vector3(...bulbs[i + 1])])), new THREE.LineBasicMaterial({ color: '#3a3228' }));
   stat.add(wire);
 

@@ -33,6 +33,9 @@ export const KINDS = {
   watch:  { verb: 'Watching the planes', dur: 10, anims: ['sit'], needs: { fun: 1.6, energy: 1.5 }, quest: 'planes' },
   shop:   { verb: 'Browsing the shop', dur: 3, anims: ['interact-left'], needs: { fun: 1.5 }, item: ['toy-plane', 'postcard'] },
   nap:    { verb: 'Napping', dur: 10, anims: ['sit'], needs: { energy: 9 }, fx: 'zzz' },
+  campfire: { verb: 'Roasting marshmallows', dur: 9, anims: ['sit'], needs: { hunger: 6, fun: 2.4, energy: 1 } },
+  volley: { verb: 'Playing beach volleyball', dur: 9, anims: ['jump', 'attack-melee-right', 'idle'], cycle: 0.8, needs: { energy: -1.2, fun: 2.8, hygiene: -0.6 }, skill: 'fitness', fx: 'sweat' },
+  view:   { verb: 'Taking in the view', dur: 8, anims: ['idle'], needs: { fun: 1.8, energy: 1.2 } },
 };
 const levelOf = xp => Math.floor(Math.sqrt(xp / 20)) + 1;
 const xpFor = lv => (lv - 1) * (lv - 1) * 20;
@@ -164,7 +167,7 @@ export function createActivities({ scene, store, sfx, toast, game, backpack, spa
     if (k.prop && player.obj) {
       const arm = player.obj.getObjectByName('arm-right'), prop = makeProp(k.prop);
       if (arm) { arm.add(prop); prop.position.copy(HAND); prop.scale.setScalar(1 / arm.getWorldScale(new THREE.Vector3()).x); }
-      else { player.obj.add(prop); prop.position.set(0.16, 0.3, 0.12); prop.scale.setScalar(1 / 2.1); }
+      else { player.obj.add(prop); prop.position.set(0.16, 0.3, 0.12); prop.scale.setScalar(1 / 2.5); }
       active.prop = prop;
     }
     if (k.custom === 'fish') startFishing(spot);

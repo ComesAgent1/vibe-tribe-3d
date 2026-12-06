@@ -101,7 +101,7 @@ export function createBuilding(parent, opts) {
   // ---- upper floors + roof, shaped by the archetype (they lift away when you are inside)
   const upper = new THREE.Group(); upper.position.y = H; g.add(upper);
   const A = ARCH[opts.archetype] || ARCH.tower;
-  const floors = opts.floors || A.floors + (A.extra ? seed % (A.extra + 1) : 0);
+  const floors = (opts.floors || A.floors + (A.extra ? seed % (A.extra + 1) : 0)) + (opts.extraFloors || 0);   // founders get a few more
   const cladColor = A.clad === 'accent' ? new THREE.Color(accent).lerp(new THREE.Color('#ffffff'), 0.55).getStyle() : A.clad;
   outer.color.set(cladColor); if (A.pattern !== 'plain') { outer.map = patternTex(A.pattern, cladColor); outer.color.set('#ffffff'); }
   const fac = facadeTex(A, cladColor, accent, frameCol); fac.repeat.set(3, 1);
@@ -179,7 +179,7 @@ export function createBuilding(parent, opts) {
   for (const [x, z] of opts.lamps || []) {
     const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.9, 4), frame); cord.position.set(x, H - 0.45, z); g.add(cord);
     const sh = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.4, 14, 1, true), shade); sh.position.set(x, H - 1.05, z); g.add(sh);
-    const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), bulb); b2.position.set(x, H - 1.2, z); g.add(b2);
+    const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), bulb); b2.position.set(x, H - 1.2, z); b2.userData.light = { color: '#ffd98a', power: 12, range: 8 }; g.add(b2);
   }
 
   // cut-away: 0 = closed, 1 = upper floors gone and walls at waist height

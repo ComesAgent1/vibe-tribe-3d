@@ -31,11 +31,17 @@ const QUESTS = [
   { id: 'rsvp', text: 'RSVP to a room meetup', goal: 1, on: 'rsvp' },
   { id: 'testimonial', text: 'Leave a testimonial for a project', goal: 1, on: 'testimonial' },
   { id: 'collection', text: 'Start a collection of projects', goal: 1, on: 'collection' },
+  { id: 'space', text: 'Fly to space from Vibe Space Center', goal: 1, on: 'space' },
+  { id: 'rides', text: 'Ride 3 different rides at Vibe Land', goal: 3, on: 'ride' },
+  { id: 'isles', text: 'Visit Vibe Land, Lighthouse Point and Palm Cove', goal: 3, on: 'isle' },
+  { id: 'climb', text: 'Climb the lighthouse', goal: 1, on: 'climb' },
+  { id: 'chat', text: 'Say hi in the chat (Enter)', goal: 1, on: 'chat' },
+  { id: 'poll', text: 'Vote in a poll', goal: 1, on: 'poll' },
   { id: 'vibecode', text: 'Vibe-code an app on your laptop (L) and ship it', goal: 1, on: 'vibecode' },
   { id: 'dash30', text: 'Score 30 in Vibe Dash', goal: 1, on: 'dash30' },
   { id: 'pongwin', text: 'Win a game of air hockey', goal: 1, on: 'pongwin' },
 ];
-const XP = { arcade: 10, dash30: 30, pongwin: 30, vibe: 5, discover: 25, profile: 10, vote: 15, guestbook: 20, boat: 15, hq: 25, shuttle: 10, buoy: 10, arch: 10, tour: 15, builder: 20, vibecode: 25, demo: 10, follow: 10, rsvp: 15, testimonial: 15, collection: 15, listen: 5, planes: 12, fish: 6, support: 20, goal: 15, workout: 8, shower: 10, perform: 15, dance: 12, clean: 6, quest: 40 };
+const XP = { arcade: 10, dash30: 30, pongwin: 30, vibe: 5, discover: 25, profile: 10, vote: 15, guestbook: 20, boat: 15, hq: 25, shuttle: 10, buoy: 10, arch: 10, tour: 15, builder: 20, vibecode: 25, chat: 10, poll: 10, ride: 15, isle: 25, space: 60, climb: 15, ringtoss: 5, demo: 10, follow: 10, rsvp: 15, testimonial: 15, collection: 15, listen: 5, planes: 12, fish: 6, support: 20, goal: 15, workout: 8, shower: 10, perform: 15, dance: 12, clean: 6, quest: 40 };
 const levelOf = xp => Math.floor(Math.sqrt(xp / 40)) + 1;
 const xpFor = lv => (lv - 1) * (lv - 1) * 40;
 
@@ -278,5 +284,5 @@ export function createGame({ scene, store, toast, camera }) {
     return { level: lv, xp: save.xp, pct: Math.round((save.xp - a) / (b - a) * 100), vibes: got.size, discovered: discovered.size, discoveredIds: [...discovered],
       quests: QUESTS.map(q => ({ text: q.text, goal: q.goal, progress: Math.min(q.goal, progress(q)), done: save.done.includes(q.id) })).sort((p, q) => p.done - q.done) };
   }
-  return { status, event, xp: (n, why) => { gain(n, why); persist(); renderHud(); }, update, setSpots, sfx, music, setMuted, get muted() { return muted; }, unlock: () => { const a = audio(); a?.resume?.(); }, burst };
+  return { audio: () => audio(), master: () => { audio(); return master; }, status, event, xp: (n, why) => { gain(n, why); persist(); renderHud(); }, update, setSpots, sfx, music, setMuted, get muted() { return muted; }, unlock: () => { const a = audio(); a?.resume?.(); }, burst };
 }

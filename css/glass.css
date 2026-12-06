@@ -197,6 +197,29 @@ body #profile .ppane[hidden] { display: none; }
 body #profile .pj-badge { display: inline-block; padding: 5px 10px; border-radius: 9px; background: rgba(114,198,189,.22); color: #c9f1ec; font-weight: 600; font-size: 13px; }
 body #profile ul.pj-time li { border-left: 3px solid var(--gold); border-radius: 4px 12px 12px 4px; }
 body #profile iframe.pj-demo { display: block; width: 100%; height: 420px; margin-top: 10px; border: 0; border-radius: 14px; background: #10151D; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-body #collection { position: fixed; right: 16px; top: 76px; width: min(360px, calc(100vw - 32px)); max-height: calc(100% - 100px); overflow: auto; display: none; z-index: 7; padding: 14px 16px; border-radius: 20px;
+body #collection, body #pollPanel { position: fixed; right: 16px; top: 76px; width: min(360px, calc(100vw - 32px)); max-height: calc(100% - 100px); overflow: auto; display: none; z-index: 7; padding: 14px 16px; border-radius: 20px;
   background: var(--g-tint-strong); -webkit-backdrop-filter: var(--g-blur-strong); backdrop-filter: var(--g-blur-strong); box-shadow: var(--g-shadow); color: #fff; }
-body #collection button[data-colgo] { width: 100%; }
+body #pollPanel button, body #collection button[data-colgo] { width: 100%; }
+
+body .toolbar #bJudge { width: auto; padding: 0 11px; display: flex; gap: 6px; font-weight: 700; font-size: 13px; color: #1a1408; background: var(--gold); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(242,192,107,.6); text-shadow: none; }
+body .toolbar #bJudge:hover { background: #f6cd85; }
+
+/* ---------------------------------------------------------------- main menu (on the title screen, and in game for the account) */
+body #menu { display: grid; gap: 10px; justify-items: center; width: min(420px, 90vw); margin: 6px auto 0; }
+body #menu .go { width: 100%; }
+body #menuMore { width: 100%; display: grid; gap: 8px; }
+body #menu .mrow { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+body #menu .mrow button { flex: 1; min-width: 120px; padding: 11px 14px; border-radius: 12px; font-weight: 600; }
+body #menu .mrow.mlinks button { background: transparent; box-shadow: none; color: rgba(255,255,255,.78); font-weight: 500; padding: 6px; }
+body #menu .mpri { background: var(--teal); color: #10251f; text-shadow: none; }
+body #menu .mwho { margin: 0; color: #fff; font-size: 15px; } body #menu .mwho small { color: rgba(255,255,255,.6); }
+body #menu .mnote { margin: 0; color: rgba(255,255,255,.75); font-size: 13px; }
+body #menu .mform { display: grid; gap: 9px; text-align: left; padding: 16px; border-radius: 18px; background: rgba(13,19,27,.6); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+body #menu .mform > b { font: 22px 'Patrick Hand', system-ui; } body #menu .mform small { color: rgba(255,255,255,.7); font-size: 12.5px; } body #menu .mform a { color: var(--gold); cursor: pointer; }
+body #menu .mform label { display: grid; gap: 4px; font-size: 13px; color: rgba(255,255,255,.8); }
+body #menu .mform input { font: inherit; font-size: 15px; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 10px 12px; user-select: text; }
+body #menu .mform input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+body #menu .merr { margin: 0; min-height: 18px; color: #ff9a8a; font-size: 13px; }
+body #menu .mhow { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: rgba(255,255,255,.88); line-height: 1.6; }
+body #start.ingame { background: rgba(10,14,20,.55); }
+body #start.ingame .emblem, body #start.ingame h1, body #start.ingame .tag2, body #start.ingame .bar, body #start.ingame > .wrap > p, body #start.ingame .foot { display: none; }

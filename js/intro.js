@@ -12,7 +12,7 @@ const CAPTIONS = [
   [0.9, 'Your island is waiting.'],
 ];
 
-export function createIntro({ camera, PC, keyframes, duration = 12.5, sfx, onDone }) {
+export function createIntro({ camera, PC, keyframes, duration = 12.5, sfx, onDone, title = { r: 120, h: 70, lookY: 0 } }) {
   const css = document.createElement('style');
   css.textContent = `
   .cine-bar { position:fixed; left:0; right:0; height:0; background:#000; z-index:13; transition:height .8s cubic-bezier(.6,0,.2,1); pointer-events:none; }
@@ -34,7 +34,7 @@ export function createIntro({ camera, PC, keyframes, duration = 12.5, sfx, onDon
 
   const posCurve = new THREE.CatmullRomCurve3(keyframes.map(k => k.pos), false, 'centripetal');
   const lookCurve = new THREE.CatmullRomCurve3(keyframes.map(k => k.look), false, 'centripetal');
-  let state = 'title', t = 0, orbit = 0, capIdx = -1;
+  let state = 'title', t = 0, orbit = 0.9, capIdx = -1;
   const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   const look = new THREE.Vector3();
 
@@ -46,6 +46,8 @@ export function createIntro({ camera, PC, keyframes, duration = 12.5, sfx, onDon
   function start() {
     if (state !== 'title') return;
     state = 'fly'; t = 0; document.body.classList.add('cine');
+    // the flight starts exactly where the title orbit is
+    posCurve.points[0].copy(camera.position); lookCurve.points[0].set(PC.x, title.lookY, PC.z); posCurve.updateArcLengths(); lookCurve.updateArcLengths();
     sfx?.boom?.(); setTimeout(() => sfx?.whoosh?.(), 400); setTimeout(() => sfx?.whoosh?.(), duration * 0.55 * 1000);
   }
   function finish() {
@@ -62,8 +64,8 @@ export function createIntro({ camera, PC, keyframes, duration = 12.5, sfx, onDon
   function update(dt) {
     if (state === 'title') {
       orbit += dt * 0.05;
-      camera.position.set(PC.x + Math.cos(orbit) * 120, 70 + Math.sin(orbit * 0.7) * 8, PC.z + Math.sin(orbit) * 120);
-      camera.lookAt(PC.x, 0, PC.z);
+      camera.position.set(PC.x + Math.cos(orbit) * title.r, title.h + Math.sin(orbit * 0.7) * title.h * 0.1, PC.z + Math.sin(orbit) * title.r);
+      camera.lookAt(PC.x, title.lookY, PC.z);
       return true;
     }
     if (state === 'fly') {

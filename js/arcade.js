@@ -95,9 +95,10 @@ export function buildArcade(ctx) {
   const reg = spawn('cash_register'); reg.position.set(7.2, 0.84, 6.35); reg.rotation.y = Math.PI; hall.add(reg);
   const staff = [];
   for (const [id, x, z, r, anim] of [['avatar_worker', 7.8, 5.4, 0, 'idle'], ['visitor_c', -7.6, -6.4, Math.PI, 'interact-right'], ['avatar_male_g', 11.6 - 2.2, -0.6, Math.PI / 2, 'idle']]) {
-    const o = spawn(id); o.scale.setScalar(2.1); o.position.set(x, 0.05, z); o.rotation.y = r; hall.add(o); paint?.(o, (x * 47 + 720) % 360, 1.2);
+    const o = spawn(id); o.scale.setScalar(2.5); o.position.set(x, 0.05, z); o.rotation.y = r; hall.add(o); paint?.(o, (x * 47 + 720) % 360, 1.2);
     const mx = new THREE.AnimationMixer(o), clip = THREE.AnimationClip.findByName(cache[id].animations, anim) || THREE.AnimationClip.findByName(cache[id].animations, 'idle');
     mx.clipAction(clip).play(); mx.update(0.01); staff.push({ o, mx });
+    o.userData.npc = [{ kind: 'attendant', name: 'Pip', role: 'Prize counter · Vibe Arcade', color: '#ff7cc0' }, { kind: 'gamer', name: 'Juno', role: 'Regular · Vibe Arcade', color: '#4ff0ff' }, { kind: 'attendant', name: 'Ozzy', role: 'Floor staff · Vibe Arcade', color: '#F2C06B' }][staff.length - 1];
   }
   actions.push({ pos: toWorld(7.5, 7.9), radius: 1.8, label: 'Prize counter · trade tickets for prizes', action: 'prizes' });
   // high-score board on the back wall
